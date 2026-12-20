@@ -54,13 +54,12 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .mpesa b{color:#111;margin-left:10px}
 .premium small{display:block;margin:5px 0 0 12px;font-weight:700}
 .premium button{position:absolute;right:16px;bottom:16px;background:#222;color:#fff;padding:14px 20px;border-radius:14px;font-weight:800}
-.anuncio{background:#111;color:#fff;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #0003}
-.anuncio h2{font-size:21px;line-height:1.3}
-.anuncio p{color:#ddd;margin:8px 0 16px;line-height:1.45}
-.anuncio .botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.anuncio button{padding:15px 10px;border-radius:14px;font-weight:900;font-size:15px;color:#fff}
-.anuncio .b1{background:#009e4d}
-.anuncio .b2{background:#e30613}
+.anuncio{background:#f3f3f3;border:1px solid #e5e5e5;border-radius:16px;padding:12px 14px;margin:14px 0}
+.anuncio p{color:#555;font-size:13px;line-height:1.4}
+.anuncio .botoes{display:flex;gap:8px;margin-top:10px}
+.anuncio button{flex:1;padding:10px 6px;border-radius:999px;font-weight:800;font-size:13px}
+.anuncio .b1{background:#fff;color:#009e4d;border:1px solid #009e4d}
+.anuncio .b2{background:#fff;color:#e30613;border:1px solid #e30613}
 .search{display:flex;gap:9px;margin:14px 0;align-items:center}
 .search .box{flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:0 16px;background:#fff}
 .search .box svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2}
@@ -73,12 +72,12 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
 .sec h2{font-size:20px}.sec button{color:#009e4d;font-weight:800}
 .destaques{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.card{text-align:left;min-width:0}
-.card .thumb{position:relative;border-radius:10px;overflow:hidden}
+.card{text-align:center;min-width:0}
+.card .thumb{position:relative;border-radius:50%;overflow:hidden;border:3px solid #e30613;box-shadow:0 4px 12px #0002}
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
-.card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#e30613;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#e30613;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .card .play i{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #fff;margin-left:2px}
-.card .dur{position:absolute;right:3px;bottom:3px;background:#000000aa;color:#fff;font-size:8px;font-weight:700;padding:1px 4px;border-radius:4px}
+.card .dur{display:none}
 .card h3{font-size:11px;margin-top:6px;line-height:1.2}
 .card p{color:#666;font-size:9px;margin-top:3px;line-height:1.3}
 .circles{display:flex;justify-content:space-around;gap:10px}
@@ -164,14 +163,9 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button onclick="premium()">Aderir Agora</button>
 </div>
 
-<div class="anuncio">
-<h2>Queres a tua música ou o teu vídeo nos Destaques?</h2>
-<p>Põe a tua música ou o teu vídeo em destaque no Cyborg Play. Anuncia aqui o teu negócio.</p>
-<div class="botoes">
-<button class="b1" onclick="anunciarMusica()">Música ou Vídeo nos Destaques</button>
-<button class="b2" onclick="anunciarNegocio()">Anunciar o Meu Negócio</button>
-</div>
-</div>
+<div id="homeContent">
+<div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo</button></div>
+<div class="destaques" id="destaques"></div>
 
 <div class="search">
 <div class="box">
@@ -181,10 +175,6 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button class="mic" onclick="voiceSearch()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
 </div>
 
-<div id="homeContent">
-<div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo</button></div>
-<div class="destaques" id="destaques"></div>
-
 <div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver todos</button></div>
 <div class="circles" id="artistas"></div>
 
@@ -192,6 +182,14 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <span class="cover"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
 <span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos - Atualizada hoje</p><span class="ver">Ver Playlist</span></span>
 </button>
+
+<div class="anuncio">
+<p>Queres a tua música ou o teu vídeo nos Destaques? Anuncia aqui o teu negócio.</p>
+<div class="botoes">
+<button class="b1" onclick="anunciarMusica()">Música ou Vídeo nos Destaques</button>
+<button class="b2" onclick="anunciarNegocio()">Anunciar Negócio</button>
+</div>
+</div>
 </div>
 
 <div id="searchResults" style="display:none">
@@ -284,8 +282,8 @@ const thumb=v=>"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";
 function verSenha(){pass.type=pass.type==="password"?"text":"password"}
 function card(v){
 return '<article class="card" onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
-'<div class="thumb"><img src="'+thumb(v)+'"><span class="play"><i></i></span><span class="dur">'+(v.dur||"")+'</span></div>'+
-'<h3>'+v.artist+' - '+v.title+'</h3><p>'+(v.views?v.views+'<br>':'')+(v.when||"")+'</p></article>';
+'<div class="thumb"><img src="'+thumb(v)+'"><span class="play"><i></i></span></div>'+
+'<h3>'+v.artist+'</h3><p>'+v.title+'</p></article>';
 }
 function gridItem(v){
 return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
