@@ -12,13 +12,11 @@ button{cursor:pointer;border:0;background:none}input{outline:0}
 .logo .mark{position:relative;display:inline-block;font-size:74px;font-weight:900;font-style:italic;color:#00a651}
 .logo .mark:after{content:"▶";position:absolute;right:-34px;top:24px;font-size:42px;color:#e30613;font-style:normal}
 .logo h1{font-size:34px;font-style:italic;letter-spacing:-1px;margin-top:2px}
-.logo h1 span{color:#00a651}
-.logo p{font-size:13px;color:#333;margin-top:5px}
+.logo h1 span{color:#00a651}.logo p{font-size:13px;color:#333;margin-top:5px}
 .logo.small .mark{font-size:42px}.logo.small .mark:after{font-size:24px;right:-20px;top:14px}
 .logo.small h1{font-size:21px}.logo.small p{font-size:9px}
 #splash{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:99}
-.screen{display:none;max-width:560px;margin:auto;padding:14px 16px}
-.screen.on{display:block}
+.screen{display:none;max-width:560px;margin:auto;padding:14px 16px}.screen.on{display:block}
 .loginBox{padding-top:28px;text-align:center}
 .btn{width:100%;padding:17px;border-radius:18px;font-size:17px;font-weight:700;margin:7px 0}
 .google{background:#fff;border:1px solid #ddd;box-shadow:0 3px 12px #0001}
@@ -32,8 +30,7 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .iconBtn{width:44px;height:44px;border-radius:50%;background:#f3f3f3;font-size:21px}
 .premium{background:linear-gradient(120deg,#f7d774,#e9b949,#f9e29c);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #b8860b33;position:relative;overflow:hidden}
 .premium .crown{position:absolute;right:16px;top:8px;font-size:72px}
-.premium h2{font-size:34px;letter-spacing:1px}
-.premium .price{font-size:24px;font-weight:800}
+.premium h2{font-size:34px;letter-spacing:1px}.premium .price{font-size:24px;font-weight:800}
 .mpesa{display:inline-block;background:#fff;border-radius:999px;padding:8px 14px;font-weight:900;color:#e30613;margin-top:14px}
 .mpesa b{color:#111;margin-left:10px}
 .premium small{display:block;margin:5px 0 0 12px;font-weight:700}
@@ -42,6 +39,9 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .search input{flex:1;padding:15px 18px;border:1px solid #ddd;border-radius:999px;font-size:16px;background:#fff}
 .search .mic{width:52px;border-radius:50%;background:linear-gradient(135deg,#00c853,#e30613);color:#fff;font-size:21px}
 .search .go{background:#009e4d;color:#fff;padding:0 18px;border-radius:999px;font-weight:800}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.catBtn{padding:11px 18px;border-radius:999px;font-weight:800;white-space:nowrap;background:#eee;color:#111}
+.catBtn.act{background:#009e4d;color:#fff}
 .sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
 .sec h2{font-size:21px}.sec button{color:#009e4d;font-weight:800}
 .row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
@@ -57,11 +57,12 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .playCard{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #eee;border-radius:20px;padding:14px;margin:22px 0;box-shadow:0 5px 18px #0001;width:100%;text-align:left}
 .playCard .cover{width:112px;height:82px;border-radius:14px;background:linear-gradient(135deg,#003d22,#00a651);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px}
 .playCard h3{font-size:20px}.playCard p{color:#666;margin:5px 0 10px}
-.playCard span{background:#009e4d;color:#fff;padding:9px 16px;border-radius:999px;font-weight:800}
+.playCard .ver{background:#009e4d;color:#fff;padding:9px 16px;border-radius:999px;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid article{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden}
+.grid article{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #0001}
 .grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.grid div{padding:10px}.grid h3{font-size:15px}.grid p{color:#666;font-size:13px}
+.grid .capa{aspect-ratio:16/10;color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px}
+.grid div{padding:10px}.grid h3{font-size:15px}.grid p{color:#666;font-size:13px;margin-top:3px}
 .playItem{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #eee;border-radius:16px;padding:10px;margin:10px 0;text-align:left}
 .playItem img{width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
 .playItem button{margin-left:auto;background:#e30613;color:#fff;padding:10px;border-radius:10px}
@@ -125,6 +126,15 @@ nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:
 <button class="mic" onclick="voiceSearch()">🎤</button>
 </div>
 
+<div class="cats">
+<button class="catBtn act" onclick="filtrarCategoria('tudo',this)">Tudo</button>
+<button class="catBtn" onclick="filtrarCategoria('musicas',this)">Músicas</button>
+<button class="catBtn" onclick="filtrarCategoria('filmes',this)">Filmes</button>
+<button class="catBtn" onclick="filtrarCategoria('videos',this)">Vídeos</button>
+<button class="catBtn" onclick="filtrarCategoria('outros',this)">Outros</button>
+</div>
+<div class="grid" id="catGrid"></div>
+
 <div id="homeContent">
 <div class="sec"><h2>🔥 Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo ›</button></div>
 <div class="row" id="destaques"></div>
@@ -134,7 +144,7 @@ nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:
 
 <button class="playCard" onclick="go('playlist')">
 <span class="cover">♪</span>
-<span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos • Atualizada hoje</p><span>+ Ver Playlist</span></span>
+<span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos • Atualizada hoje</p><span class="ver">+ Ver Playlist</span></span>
 </button>
 </div>
 
@@ -147,6 +157,13 @@ nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:
 
 <main class="screen" id="explorar">
 <div class="sec"><h2>Explorar</h2></div>
+<div class="cats">
+<button class="catBtn act" onclick="filtrarCategoria('tudo',this)">Tudo</button>
+<button class="catBtn" onclick="filtrarCategoria('musicas',this)">Músicas</button>
+<button class="catBtn" onclick="filtrarCategoria('filmes',this)">Filmes</button>
+<button class="catBtn" onclick="filtrarCategoria('videos',this)">Vídeos</button>
+<button class="catBtn" onclick="filtrarCategoria('outros',this)">Outros</button>
+</div>
 <div class="grid" id="novidades"></div>
 </main>
 
@@ -206,6 +223,16 @@ const videos=[
 {id:"dqhkWABanvE",artist:"Lizha James",title:"Quem Te Mandou",views:"Lizha James"},
 {id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe",views:"Dama do Bling"}
 ];
+const categorias=[
+{tipo:"musicas",nome:"Músicas de Moçambique",desc:"Mr Bow, Lizha James, Dama do Bling",busca:"musica mocambique mr bow lizha james dama do bling",cor:"linear-gradient(135deg,#003d22,#00a651)",icone:"♪"},
+{tipo:"filmes",nome:"Filmes Moçambicanos",desc:"Cinema de Moçambique",busca:"filme mocambicano completo",cor:"linear-gradient(135deg,#111,#444)",icone:"🎬"},
+{tipo:"filmes",nome:"Filmes de Ação",desc:"Filmes completos dublados",busca:"filme de acao completo dublado",cor:"linear-gradient(135deg,#5a0000,#e30613)",icone:"🍿"},
+{tipo:"videos",nome:"Vídeos em Alta",desc:"Os mais vistos agora",busca:"videos em alta mocambique",cor:"linear-gradient(135deg,#7a3b00,#f59e0b)",icone:"▶"},
+{tipo:"videos",nome:"Comédia Moçambicana",desc:"Vídeos para rir",busca:"comedia mocambicana",cor:"linear-gradient(135deg,#4c1d95,#8b5cf6)",icone:"😂"},
+{tipo:"outros",nome:"Notícias de Moçambique",desc:"Atualidade",busca:"noticias mocambique hoje",cor:"linear-gradient(135deg,#0c4a6e,#0284c7)",icone:"📰"},
+{tipo:"outros",nome:"Desporto",desc:"Futebol e mais",busca:"futebol mocambique mocambola",cor:"linear-gradient(135deg,#14532d,#22c55e)",icone:"⚽"},
+{tipo:"outros",nome:"Novelas",desc:"Capítulos completos",busca:"novela capitulo completo",cor:"linear-gradient(135deg,#831843,#ec4899)",icone:"📺"}
+];
 const $=id=>document.getElementById(id);
 const thumb=v=>"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";
 function card(v){
@@ -217,6 +244,25 @@ function gridItem(v){
 return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
 '<img loading="lazy" src="'+thumb(v)+'"><div><h3>'+v.artist+'</h3><p>'+v.title+'</p></div></article>';
 }
+function catItem(c){
+return '<article onclick="abrirBusca(\''+c.busca+'\')">'+
+'<div class="capa" style="background:'+c.cor+'">'+c.icone+'</div>'+
+'<div><h3>'+c.nome+'</h3><p>'+c.desc+'</p></div></article>';
+}
+function abrirBusca(texto){
+window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(texto),"_blank");
+}
+function mostrarCategorias(tipo){
+const lista=categorias.filter(c=>tipo==="tudo"||c.tipo===tipo);
+const musica=tipo==="tudo"||tipo==="musicas"?videos.map(gridItem).join(""):"";
+$("catGrid").innerHTML=musica+lista.map(catItem).join("");
+$("novidades").innerHTML=musica+lista.map(catItem).join("");
+}
+function filtrarCategoria(tipo,btn){
+document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));
+if(btn)btn.classList.add("act");
+mostrarCategorias(tipo);
+}
 function render(){
 $("destaques").innerHTML=videos.filter(v=>v.star).map(card).join("");
 const order=["Mr Bow","Dama do Bling","Lizha James"];
@@ -224,28 +270,30 @@ $("artistas").innerHTML=order.map(name=>{
 const v=videos.find(x=>x.artist===name);
 return '<button class="circle" onclick="artistSearch(\''+name+'\')"><img src="'+thumb(v)+'"><span>'+name+'</span></button>';
 }).join("");
-$("novidades").innerHTML=videos.map(gridItem).join("");
+mostrarCategorias("tudo");
 }
-function artistSearch(name){q.value=name;searchVideos()}
+function artistSearch(name){go("inicio");q.value=name;searchVideos()}
 function searchVideos(){
 const t=q.value.toLowerCase().trim();
 if(!t){clearSearch();return}
 const found=videos.filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t));
 $("homeContent").style.display="none";
+$("catGrid").style.display="none";
 $("searchResults").style.display="block";
 $("searchTitle").textContent="Resultados: "+found.length;
 $("results").innerHTML=found.map(gridItem).join("");
-$("noResult").innerHTML='<div class="empty">Não encontraste a música?<br><br>'+
-'<button class="btn" style="background:#e30613;color:#fff;border-radius:999px" onclick="window.open(\'https://www.youtube.com/results?search_query=\'+encodeURIComponent(q.value+\' musica mocambique\'),\'_blank\')">Ver mais no YouTube</button></div>';
+$("noResult").innerHTML='<div class="empty">Não encontraste?<br><br>'+
+'<button class="btn" style="background:#e30613;color:#fff;border-radius:999px" onclick="abrirBusca(q.value+\' mocambique\')">Ver mais no YouTube</button></div>';
 window.scrollTo({top:0,behavior:"smooth"});
 }
 function clearSearch(){
-q.value="";$("homeContent").style.display="block";$("searchResults").style.display="none";
+q.value="";$("homeContent").style.display="block";
+$("catGrid").style.display="grid";$("searchResults").style.display="none";
 }
 q.addEventListener("keydown",e=>{if(e.key==="Enter")searchVideos()});
 function voiceSearch(){
 const R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R){q.focus();alert("Escreve o nome da música.");return}
+if(!R){q.focus();alert("Escreve o nome da música, filme ou vídeo.");return}
 const r=new R();r.lang="pt-PT";
 r.onresult=e=>{q.value=e.results[0][0].transcript;searchVideos()};
 r.start();
