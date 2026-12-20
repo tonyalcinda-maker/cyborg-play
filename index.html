@@ -9,68 +9,93 @@
 body{background:#fbfbfb;color:#111;padding-bottom:82px}
 button{cursor:pointer;border:0;background:none}input{outline:0}
 .logo{text-align:center;line-height:1}
-.logo .mark{position:relative;display:inline-block;font-size:74px;font-weight:900;font-style:italic;color:#00a651}
-.logo .mark:after{content:"▶";position:absolute;right:-34px;top:24px;font-size:42px;color:#e30613;font-style:normal}
-.logo h1{font-size:34px;font-style:italic;letter-spacing:-1px;margin-top:2px}
-.logo h1 span{color:#00a651}.logo p{font-size:13px;color:#333;margin-top:5px}
+.logo .mark{position:relative;display:inline-block;font-size:96px;font-weight:900;font-style:italic;color:#00a651;text-shadow:3px 3px 0 #007a3d}
+.logo .mark:after{content:"▶";position:absolute;right:-46px;top:32px;font-size:54px;color:#e30613;font-style:normal;text-shadow:2px 2px 0 #a8000d}
+.logo h1{font-size:38px;font-style:italic;letter-spacing:-1px;margin-top:4px;color:#111}
+.logo h1 span{color:#00a651}
+.logo p{font-size:14px;color:#333;margin-top:8px}
+.logo p:before,.logo p:after{content:" — ";color:#00a651;font-weight:900}
+.logo .risk{display:block;width:90px;height:3px;margin:7px auto 0;background:linear-gradient(90deg,#00a651 70%,#e30613 70%);border-radius:99px}
 .logo.small .mark{font-size:42px}.logo.small .mark:after{font-size:24px;right:-20px;top:14px}
-.logo.small h1{font-size:21px}.logo.small p{font-size:9px}
+.logo.small h1{font-size:21px}.logo.small p{font-size:9px;margin-top:4px}
+.logo.small .risk{display:none}
 #splash{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:99}
 .screen{display:none;max-width:560px;margin:auto;padding:14px 16px}.screen.on{display:block}
-.loginBox{padding-top:28px;text-align:center}
-.btn{width:100%;padding:17px;border-radius:18px;font-size:17px;font-weight:700;margin:7px 0}
-.google{background:#fff;border:1px solid #ddd;box-shadow:0 3px 12px #0001}
-.green{background:linear-gradient(90deg,#00c853,#009e4d);color:#fff;border-radius:999px}
-.redText{color:#e30613;font-size:19px;font-weight:900;padding:8px}
-.field{width:100%;padding:17px;border:1px solid #ddd;border-radius:16px;font-size:16px;margin:7px 0;background:#fafafa}
-.or{color:#777;margin:16px 0}
-.forgot{color:#009e4d;font-weight:700;display:block;text-align:right;margin:6px 2px 14px}
+#login{position:relative;min-height:100vh;overflow:hidden;background:#fff}
+.loginBox{padding:42px 14px 120px;text-align:center;position:relative;z-index:2}
+.btn{width:100%;padding:18px;border-radius:18px;font-size:17px;font-weight:700;margin:7px 0}
+.google{background:#fff;border:1px solid #e3e3e3;box-shadow:0 4px 16px #0001;font-size:18px}
+.green{background:linear-gradient(90deg,#22d36b,#009e4d);color:#fff;border-radius:999px;position:relative;box-shadow:0 10px 24px #00a65144}
+.green .arrow{position:absolute;right:26px;font-size:24px}
+.redText{color:#e30613;font-size:21px;font-weight:900;padding:8px}
+.fieldWrap{display:flex;align-items:center;gap:12px;border:1px solid #e3e3e3;border-radius:16px;padding:0 16px;margin:12px 0;background:#fcfcfc}
+.fieldWrap svg{width:24px;height:24px;fill:none;stroke:#009e4d;stroke-width:2;flex:none}
+.fieldWrap input{flex:1;padding:18px 0;border:0;font-size:17px;background:transparent}
+.fieldWrap .eye{stroke:#777}
+.or{display:flex;align-items:center;gap:16px;color:#777;margin:22px 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#e5e5e5}
+.forgot{color:#009e4d;font-weight:700;display:block;text-align:right;margin:6px 2px 16px;font-size:16px}
 #msg{color:#e30613;min-height:22px;margin-top:10px;font-weight:700}
+.waves{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:1}
+.waves:before{content:"";position:absolute;left:-30%;bottom:-105px;width:85%;height:190px;border-radius:50%;background:linear-gradient(135deg,#00c85333,#00a65188);transform:rotate(-8deg)}
+.waves:after{content:"";position:absolute;right:-30%;bottom:-105px;width:85%;height:190px;border-radius:50%;background:linear-gradient(225deg,#e3061333,#e3061388);transform:rotate(8deg)}
 header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0001}
-.iconBtn{width:44px;height:44px;border-radius:50%;background:#f3f3f3;font-size:21px}
-.premium{background:linear-gradient(120deg,#f7d774,#e9b949,#f9e29c);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #b8860b33;position:relative;overflow:hidden}
-.premium .crown{position:absolute;right:16px;top:8px;font-size:72px}
-.premium h2{font-size:34px;letter-spacing:1px}.premium .price{font-size:24px;font-weight:800}
+.iconBtn{width:44px;height:44px;border-radius:50%;background:#f3f3f3;display:flex;align-items:center;justify-content:center;position:relative}
+.iconBtn svg{width:23px;height:23px;fill:none;stroke:#111;stroke-width:2}
+.iconBtn .dot{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#e30613}
+.premium{background:linear-gradient(120deg,#f7d774,#e9b949,#f9e29c);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #b8860b33;position:relative;overflow:hidden;min-height:168px}
+.premium .crownBig{position:absolute;right:22px;top:14px;width:118px;height:82px;fill:#b8860b;opacity:.9}
+.premium .crownSmall{display:inline-flex;width:52px;height:52px;border-radius:50%;background:#fff8;align-items:center;justify-content:center;vertical-align:middle;margin-right:10px}
+.premium .crownSmall svg{width:32px;height:24px;fill:#5a4300}
+.premium h2{display:inline-block;font-size:34px;letter-spacing:1px;vertical-align:middle}
+.premium .price{font-size:24px;font-weight:800;margin-left:64px}
 .mpesa{display:inline-block;background:#fff;border-radius:999px;padding:8px 14px;font-weight:900;color:#e30613;margin-top:14px}
 .mpesa b{color:#111;margin-left:10px}
 .premium small{display:block;margin:5px 0 0 12px;font-weight:700}
 .premium button{position:absolute;right:16px;bottom:16px;background:#222;color:#fff;padding:14px 20px;border-radius:14px;font-weight:800}
-.search{display:flex;gap:9px;margin:14px 0}
-.search input{flex:1;padding:15px 18px;border:1px solid #ddd;border-radius:999px;font-size:16px;background:#fff}
-.search .mic{width:52px;border-radius:50%;background:linear-gradient(135deg,#00c853,#e30613);color:#fff;font-size:21px}
-.search .go{background:#009e4d;color:#fff;padding:0 18px;border-radius:999px;font-weight:800}
+.search{display:flex;gap:9px;margin:14px 0;align-items:center}
+.search .box{flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:0 16px;background:#fff}
+.search .box svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2}
+.search input{flex:1;padding:15px 0;border:0;font-size:16px;background:transparent}
+.search .mic{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#00c853,#e30613);color:#fff;display:flex;align-items:center;justify-content:center}
+.search .mic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
 .catBtn{padding:11px 18px;border-radius:999px;font-weight:800;white-space:nowrap;background:#eee;color:#111}
 .catBtn.act{background:#009e4d;color:#fff}
 .sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
-.sec h2{font-size:21px}.sec button{color:#009e4d;font-weight:800}
-.row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
-.card{min-width:72%;text-align:left}
-.card .thumb{position:relative;border-radius:18px;overflow:hidden}
-.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#e30613;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;border:3px solid #fff}
-.card h3{font-size:17px;margin-top:9px}.card p{color:#666;font-size:13px;margin-top:3px}
+.sec h2{font-size:20px}.sec button{color:#009e4d;font-weight:800}
+.destaques{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{text-align:left;min-width:0}
+.card .thumb{position:relative;border-radius:14px;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/11;object-fit:cover;display:block}
+.card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#e30613;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;border:3px solid #fff}
+.card .dur{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px}
+.card h3{font-size:14px;margin-top:8px;line-height:1.25}
+.card p{color:#666;font-size:11px;margin-top:4px;line-height:1.35}
 .circles{display:flex;justify-content:space-around;gap:10px}
 .circle{text-align:center}
 .circle img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #00a651;box-shadow:0 5px 16px #0002}
 .circle span{display:block;margin-top:8px;font-weight:800}
-.playCard{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #eee;border-radius:20px;padding:14px;margin:22px 0;box-shadow:0 5px 18px #0001;width:100%;text-align:left}
-.playCard .cover{width:112px;height:82px;border-radius:14px;background:linear-gradient(135deg,#003d22,#00a651);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px}
+.playCard{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #eee;border-radius:20px;padding:14px;margin:22px 0;box-shadow:0 5px 18px #0001;width:100%;text-align:left;position:relative;overflow:hidden}
+.playCard .cover{width:112px;height:82px;border-radius:14px;background:linear-gradient(135deg,#003d22,#00a651);color:#fff;display:flex;align-items:center;justify-content:center}
+.playCard .cover svg{width:46px;height:46px;fill:#fff}
 .playCard h3{font-size:20px}.playCard p{color:#666;margin:5px 0 10px}
 .playCard .ver{background:#009e4d;color:#fff;padding:9px 16px;border-radius:999px;font-weight:800}
+.playCard .note{position:absolute;right:14px;top:8px;font-size:84px;color:#eee;font-weight:900}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid article{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #0001}
 .grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.grid .capa{aspect-ratio:16/10;color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px}
+.grid .capa{aspect-ratio:16/10;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;letter-spacing:1px}
 .grid div{padding:10px}.grid h3{font-size:15px}.grid p{color:#666;font-size:13px;margin-top:3px}
 .playItem{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #eee;border-radius:16px;padding:10px;margin:10px 0;text-align:left}
 .playItem img{width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
 .playItem button{margin-left:auto;background:#e30613;color:#fff;padding:10px;border-radius:10px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:none;z-index:10}
 nav.on{display:grid;grid-template-columns:repeat(4,1fr)}
-nav button{padding:9px 2px;font-size:12px;font-weight:700;color:#555}
+nav button{padding:9px 2px;font-size:12px;font-weight:700;color:#555;position:relative}
 nav button.act{color:#009e4d}
 nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:2}
+nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:50%;background:#e30613}
 #player{position:fixed;inset:0;background:#000e;display:none;z-index:50;padding:18px}
 #player.on{display:block}
 #player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-top:52px}
@@ -85,34 +110,43 @@ nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:
 </style>
 </head>
 <body>
-<div id="splash"><div class="logo"><span class="mark">C</span><h1>CYBORG <span>PLAY</span></h1><p>— Faça playlist dos teus vídeos favoritos —</p></div></div>
+<div id="splash"><div class="logo"><span class="mark">C</span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div></div>
 
 <section id="login" class="screen">
 <div class="loginBox">
-<div class="logo"><span class="mark">C</span><h1>CYBORG <span>PLAY</span></h1><p>— Faça playlist dos teus vídeos favoritos —</p></div>
-<br>
+<div class="logo"><span class="mark">C</span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div>
+<br><br>
 <button class="btn google" onclick="loginGoogle()"><b style="color:#4285f4">G</b>&nbsp; Continuar com Google</button>
-<div class="or">— ou —</div>
-<input id="email" class="field" type="email" placeholder="✉  E-mail">
-<input id="pass" class="field" type="password" placeholder="🔒  Senha">
+<div class="or">ou</div>
+<div class="fieldWrap">
+<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+<input id="email" type="email" placeholder="E-mail">
+</div>
+<div class="fieldWrap">
+<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+<input id="pass" type="password" placeholder="Senha">
+<button onclick="verSenha()"><svg class="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
 <button class="forgot" onclick="forgotPass()">Esqueci a minha senha</button>
-<button class="btn green" onclick="loginEmail()">Entrar &nbsp; →</button>
-<p style="margin-top:20px;color:#555">Ainda não tens conta?</p>
+<button class="btn green" onclick="loginEmail()">Entrar <span class="arrow">→</span></button>
+<p style="margin-top:26px;color:#555;font-size:17px">Ainda não tens conta?</p>
 <button class="redText" onclick="createEmail()">Criar conta nova</button>
 <p id="msg"></p>
 </div>
+<div class="waves"></div>
 </section>
 
 <div id="app" style="display:none">
 <header>
-<button class="iconBtn" onclick="go('perfil')">👤</button>
-<div class="logo small"><span class="mark">C</span><h1>CYBORG <span>PLAY</span></h1><p>— Faça playlist dos teus vídeos favoritos —</p></div>
-<button class="iconBtn" onclick="alert('Sem notificações novas.')">🔔</button>
+<button class="iconBtn" onclick="go('perfil')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg></button>
+<div class="logo small"><span class="mark">C</span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p></div>
+<button class="iconBtn" onclick="alert('Sem notificações novas.')"><svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 3h16z"/><path d="M10 21a2 2 0 004 0"/></svg><span class="dot"></span></button>
 </header>
 
 <main class="screen on" id="inicio">
 <div class="premium" id="premiumBox">
-<div class="crown">👑</div>
+<svg class="crownBig" viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg>
+<span class="crownSmall"><svg viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg></span>
 <h2>PREMIUM</h2>
 <div class="price">50 MT <small style="display:inline;margin:0">/ mês</small></div>
 <span class="mpesa">M-Pesa <b>844785208</b></span>
@@ -121,30 +155,24 @@ nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:
 </div>
 
 <div class="search">
-<input id="q" placeholder="🔍  Pesquisar no YouTube...">
-<button class="go" onclick="searchVideos()">Buscar</button>
-<button class="mic" onclick="voiceSearch()">🎤</button>
+<div class="box">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+<input id="q" placeholder="Pesquisar no YouTube...">
 </div>
-
-<div class="cats">
-<button class="catBtn act" onclick="filtrarCategoria('tudo',this)">Tudo</button>
-<button class="catBtn" onclick="filtrarCategoria('musicas',this)">Músicas</button>
-<button class="catBtn" onclick="filtrarCategoria('filmes',this)">Filmes</button>
-<button class="catBtn" onclick="filtrarCategoria('videos',this)">Vídeos</button>
-<button class="catBtn" onclick="filtrarCategoria('outros',this)">Outros</button>
+<button class="mic" onclick="voiceSearch()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
 </div>
-<div class="grid" id="catGrid"></div>
 
 <div id="homeContent">
-<div class="sec"><h2>🔥 Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo ›</button></div>
-<div class="row" id="destaques"></div>
+<div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo &nbsp;›</button></div>
+<div class="destaques" id="destaques"></div>
 
-<div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver todos ›</button></div>
+<div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver todos &nbsp;›</button></div>
 <div class="circles" id="artistas"></div>
 
 <button class="playCard" onclick="go('playlist')">
-<span class="cover">♪</span>
-<span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos • Atualizada hoje</p><span class="ver">+ Ver Playlist</span></span>
+<span class="cover"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+<span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos • Atualizada hoje</p><span class="ver">+ Ver Playlist &nbsp;›</span></span>
+<span class="note">♪</span>
 </button>
 </div>
 
@@ -187,7 +215,7 @@ nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:
 <nav id="nav">
 <button class="act" onclick="go('inicio',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Início</button>
 <button onclick="go('explorar',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/></svg>Explorar</button>
-<button onclick="go('playlist',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Playlist</button>
+<button onclick="go('playlist',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="dot"></span>Playlist</button>
 <button onclick="go('perfil',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg>Perfil</button>
 </nav>
 </div>
@@ -196,7 +224,7 @@ nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:
 <button id="close" onclick="closePlayer()">×</button>
 <iframe id="frame" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>
 <h3 id="playerTitle"></h3>
-<button id="addPlay" onclick="addToPlaylist()">+ Adicionar à Playlist</button>
+<button id="addPlay" onclick="addToPlaylist()">Adicionar à Playlist</button>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -215,30 +243,31 @@ const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN="tonyalcinda@gmail.com",WHATS="258844785208";
 let user=null,current=null;
 const videos=[
-{id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Combination",views:"2,4 mil visualizações • há 2 dias",star:1},
-{id:"i2XzYOVjkiU",artist:"Lizha James",title:"Alida",views:"1,8 mil visualizações • há 1 semana",star:1},
-{id:"gpJEl3vJ788",artist:"Dama do Bling",title:"É Matadouro",views:"3,1 mil visualizações • há 3 dias",star:1},
-{id:"1lDPRpXytD4",artist:"Mr Bow",title:"Mbilu Ya Mina Yi Happy",views:"Mr Bow"},
-{id:"h9HpK2MnhB0",artist:"Mr Bow",title:"Akuna Munwane",views:"Mr Bow"},
-{id:"dqhkWABanvE",artist:"Lizha James",title:"Quem Te Mandou",views:"Lizha James"},
-{id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe",views:"Dama do Bling"}
+{id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Combination",views:"2,4 mil visualizações",when:"há 2 dias",dur:"3:47",star:1},
+{id:"i2XzYOVjkiU",artist:"Lizha James",title:"Alida",views:"1,8 mil visualizações",when:"há 1 semana",dur:"4:12",star:1},
+{id:"gpJEl3vJ788",artist:"Dama do Bling",title:"É Matadouro",views:"3,1 mil visualizações",when:"há 3 dias",dur:"3:25",star:1},
+{id:"1lDPRpXytD4",artist:"Mr Bow",title:"Mbilu Ya Mina Yi Happy",views:"Mr Bow",when:"",dur:""},
+{id:"h9HpK2MnhB0",artist:"Mr Bow",title:"Akuna Munwane",views:"Mr Bow",when:"",dur:""},
+{id:"dqhkWABanvE",artist:"Lizha James",title:"Quem Te Mandou",views:"Lizha James",when:"",dur:""},
+{id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe",views:"Dama do Bling",when:"",dur:""}
 ];
 const categorias=[
-{tipo:"musicas",nome:"Músicas de Moçambique",desc:"Mr Bow, Lizha James, Dama do Bling",busca:"musica mocambique mr bow lizha james dama do bling",cor:"linear-gradient(135deg,#003d22,#00a651)",icone:"♪"},
-{tipo:"filmes",nome:"Filmes Moçambicanos",desc:"Cinema de Moçambique",busca:"filme mocambicano completo",cor:"linear-gradient(135deg,#111,#444)",icone:"🎬"},
-{tipo:"filmes",nome:"Filmes de Ação",desc:"Filmes completos dublados",busca:"filme de acao completo dublado",cor:"linear-gradient(135deg,#5a0000,#e30613)",icone:"🍿"},
-{tipo:"videos",nome:"Vídeos em Alta",desc:"Os mais vistos agora",busca:"videos em alta mocambique",cor:"linear-gradient(135deg,#7a3b00,#f59e0b)",icone:"▶"},
-{tipo:"videos",nome:"Comédia Moçambicana",desc:"Vídeos para rir",busca:"comedia mocambicana",cor:"linear-gradient(135deg,#4c1d95,#8b5cf6)",icone:"😂"},
-{tipo:"outros",nome:"Notícias de Moçambique",desc:"Atualidade",busca:"noticias mocambique hoje",cor:"linear-gradient(135deg,#0c4a6e,#0284c7)",icone:"📰"},
-{tipo:"outros",nome:"Desporto",desc:"Futebol e mais",busca:"futebol mocambique mocambola",cor:"linear-gradient(135deg,#14532d,#22c55e)",icone:"⚽"},
-{tipo:"outros",nome:"Novelas",desc:"Capítulos completos",busca:"novela capitulo completo",cor:"linear-gradient(135deg,#831843,#ec4899)",icone:"📺"}
+{tipo:"musicas",nome:"Músicas de Moçambique",desc:"Mr Bow, Lizha James, Dama do Bling",busca:"musica mocambique mr bow lizha james dama do bling",cor:"linear-gradient(135deg,#003d22,#00a651)",icone:"MUSICA"},
+{tipo:"filmes",nome:"Filmes Moçambicanos",desc:"Cinema de Moçambique",busca:"filme mocambicano completo",cor:"linear-gradient(135deg,#111,#444)",icone:"FILME"},
+{tipo:"filmes",nome:"Filmes de Ação",desc:"Filmes completos dublados",busca:"filme de acao completo dublado",cor:"linear-gradient(135deg,#5a0000,#e30613)",icone:"ACAO"},
+{tipo:"videos",nome:"Vídeos em Alta",desc:"Os mais vistos agora",busca:"videos em alta mocambique",cor:"linear-gradient(135deg,#7a3b00,#f59e0b)",icone:"VIDEO"},
+{tipo:"videos",nome:"Comédia Moçambicana",desc:"Vídeos para rir",busca:"comedia mocambicana",cor:"linear-gradient(135deg,#4c1d95,#8b5cf6)",icone:"COMEDIA"},
+{tipo:"outros",nome:"Notícias de Moçambique",desc:"Atualidade",busca:"noticias mocambique hoje",cor:"linear-gradient(135deg,#0c4a6e,#0284c7)",icone:"NOTICIAS"},
+{tipo:"outros",nome:"Desporto",desc:"Futebol e mais",busca:"futebol mocambique mocambola",cor:"linear-gradient(135deg,#14532d,#22c55e)",icone:"DESPORTO"},
+{tipo:"outros",nome:"Novelas",desc:"Capítulos completos",busca:"novela capitulo completo",cor:"linear-gradient(135deg,#831843,#ec4899)",icone:"NOVELA"}
 ];
 const $=id=>document.getElementById(id);
 const thumb=v=>"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";
+function verSenha(){pass.type=pass.type==="password"?"text":"password"}
 function card(v){
 return '<article class="card" onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
-'<div class="thumb"><img src="'+thumb(v)+'"><span class="play">▶</span></div>'+
-'<h3>'+v.artist+' - '+v.title+'</h3><p>'+v.artist+' • '+v.views+'</p></article>';
+'<div class="thumb"><img src="'+thumb(v)+'"><span class="play">▶</span><span class="dur">'+v.dur+'</span></div>'+
+'<h3>'+v.artist+' - '+v.title+'</h3><p>'+v.artist+' • '+v.views+'<br>• '+v.when+'</p></article>';
 }
 function gridItem(v){
 return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
@@ -255,7 +284,6 @@ window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(t
 function mostrarCategorias(tipo){
 const lista=categorias.filter(c=>tipo==="tudo"||c.tipo===tipo);
 const musica=tipo==="tudo"||tipo==="musicas"?videos.map(gridItem).join(""):"";
-$("catGrid").innerHTML=musica+lista.map(catItem).join("");
 $("novidades").innerHTML=musica+lista.map(catItem).join("");
 }
 function filtrarCategoria(tipo,btn){
@@ -278,7 +306,6 @@ const t=q.value.toLowerCase().trim();
 if(!t){clearSearch();return}
 const found=videos.filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t));
 $("homeContent").style.display="none";
-$("catGrid").style.display="none";
 $("searchResults").style.display="block";
 $("searchTitle").textContent="Resultados: "+found.length;
 $("results").innerHTML=found.map(gridItem).join("");
@@ -287,8 +314,7 @@ $("noResult").innerHTML='<div class="empty">Não encontraste?<br><br>'+
 window.scrollTo({top:0,behavior:"smooth"});
 }
 function clearSearch(){
-q.value="";$("homeContent").style.display="block";
-$("catGrid").style.display="grid";$("searchResults").style.display="none";
+q.value="";$("homeContent").style.display="block";$("searchResults").style.display="none";
 }
 q.addEventListener("keydown",e=>{if(e.key==="Enter")searchVideos()});
 function voiceSearch(){
@@ -314,8 +340,8 @@ renderPlaylist();
 function addToPlaylist(){
 let p=getPlaylist();
 if(!p.find(v=>v.id===current.id))p.unshift(current);
-savePlaylist(p);$("addPlay").textContent="✓ Guardado na Playlist";
-setTimeout(()=>$("addPlay").textContent="+ Adicionar à Playlist",1500);
+savePlaylist(p);$("addPlay").textContent="Guardado na Playlist";
+setTimeout(()=>$("addPlay").textContent="Adicionar à Playlist",1500);
 }
 function removeVideo(id){savePlaylist(getPlaylist().filter(v=>v.id!==id))}
 function renderPlaylist(){
