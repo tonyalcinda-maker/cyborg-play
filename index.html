@@ -3,45 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tony Music</title>
+<title>Cyborg Play</title>
 <style>
-body{font-family:Arial,sans-serif;background:#111;color:#fff;margin:0;padding:20px}
-input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:0;font-size:16px}
-button{background:#e50914;color:#fff;font-weight:bold}
-.card{background:#222;padding:16px;margin:10px 0;border-radius:12px}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;color:#111;margin:0;padding:24px}
 .hidden{display:none}
+.logo{width:220px;max-width:80%;display:block;margin:20px auto}
+input,button{width:100%;padding:16px;margin:8px 0;border-radius:14px;font-size:16px}
+input{border:1px solid #ddd;background:#fafafa}
+button{border:0;font-weight:bold;cursor:pointer;background:#111;color:#fff}
+.verde{background:linear-gradient(90deg,#00c853,#64dd17);color:#fff;border-radius:30px}
+.vermelho{background:#e50914;color:#fff}
+.google{background:#fff;border:1px solid #ddd;color:#111}
+.link{background:none;color:#e50914}
+.card{background:#f7f7f7;padding:16px;margin:10px 0;border-radius:14px}
+.card img{width:100%;border-radius:10px}
+.topo{display:flex;justify-content:space-between;align-items:center}
+a{color:#00a651;text-decoration:none;font-size:14px}
+.centro{text-align:center}
 </style>
 </head>
 <body>
 
-<div id="login">
-  <h1>Tony Music</h1>
+<!-- LOGIN -->
+<div id="login" class="centro">
+  <img class="logo" src="logo.png" alt="Cyborg Play">
+  <button id="btnGoogle" class="google">Continuar com Google</button>
+  <p>ou</p>
   <input id="email" type="email" placeholder="E-mail">
   <input id="senha" type="password" placeholder="Senha">
-  <button id="btnLogin">Entrar</button>
-  <button id="btnCriar">Criar conta</button>
+  <div style="text-align:right"><a href="#" id="btnEsqueci">Esqueci a minha senha</a></div>
+  <button id="btnLogin" class="verde">Entrar</button>
+  <p>Ainda não tens conta?</p>
+  <button id="btnCriar" class="link">Criar conta nova</button>
 </div>
 
+<!-- PAINEL PÚBLICO -->
 <div id="publico" class="hidden">
-  <h1>Destaques</h1>
+  <div class="topo">
+    <h2>Cyborg Play</h2>
+    <button style="width:auto" onclick="sair()">Sair</button>
+  </div>
+
+  <input id="pesquisa" placeholder="Pesquisar artista...">
+
+  <h3>⭐ Destaques</h3>
   <div id="lista"></div>
-  <button id="btnMais">Ver mais</button>
-  <button onclick="sair()">Sair</button>
+  <button id="btnMais" class="verde">Ver mais</button>
+
+  <div class="card centro">
+    <h3>Queres estar nos Destaques?</h3>
+    <p>Paga por M-Pesa e manda o comprovativo.</p>
+    <button id="btnDestaque" class="vermelho">Quero Destaque</button>
+  </div>
+
+  <div class="card centro">
+    <h3>Premium</h3>
+    <p>Sem publicidades.</p>
+    <button id="btnPremium" class="verde">Ser Premium</button>
+  </div>
+
+  <!-- Publicidade AdMob entra aqui depois -->
+  <div class="card centro">Publicidade</div>
 </div>
 
+<!-- PAINEL ADMIN: só tonyalcinda@gmail.com -->
 <div id="admin" class="hidden">
-  <h1>Painel de Administração</h1>
+  <div class="topo">
+    <h2>Painel de Administração</h2>
+    <button style="width:auto" onclick="sair()">Sair</button>
+  </div>
   <p>Bem-vindo, Tony</p>
+
   <input id="nomeArtista" placeholder="Nome do artista">
-  <button id="btnAdicionar">Adicionar aos Destaques</button>
+  <input id="fotoArtista" placeholder="Link da foto do artista">
+  <input id="linkArtista" placeholder="Link da música ou vídeo">
+  <button id="btnAdicionar" class="verde">Adicionar aos Destaques</button>
+
+  <h3>Artistas nos Destaques</h3>
   <div id="listaAdmin"></div>
+
   <button id="btnVerPublico">Ver como público</button>
-  <button onclick="sair()">Sair</button>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -56,10 +103,14 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
 const ADMIN = "tonyalcinda@gmail.com";
+const NUMERO_MPESA = "84 XXX XXXX";
+const PRECO_DESTAQUE = "500 MT por semana";
+const PRECO_PREMIUM = "150 MT por mês";
+
 let artistas = [];
 let mostrar = 5;
-
 const $ = id => document.getElementById(id);
 
 $("btnLogin").onclick = () =>
@@ -69,6 +120,19 @@ $("btnLogin").onclick = () =>
 $("btnCriar").onclick = () =>
   createUserWithEmailAndPassword(auth, $("email").value.trim(), $("senha").value)
   .catch(e => alert(e.message));
+
+$("btnGoogle").onclick = () =>
+  signInWithPopup(auth, new GoogleAuthProvider())
+  .catch(e => alert(e.message));
+
+$("btnEsqueci").onclick = e => {
+  e.preventDefault();
+  const email = $("email").value.trim();
+  if (!email) return alert("Escreve primeiro o teu e-mail");
+  sendPasswordResetEmail(auth, email)
+    .then(() => alert("Enviámos o link para o teu e-mail"))
+    .catch(err => alert(err.message));
+};
 
 window.sair = () => signOut(auth);
 
@@ -90,15 +154,26 @@ onSnapshot(query(collection(db, "Destaques"), orderBy("criadoEm", "desc")), snap
 });
 
 function desenhar() {
-  $("lista").innerHTML = artistas.slice(0, mostrar)
-    .map(a => `<div class="card"><h3>${a.nome}</h3></div>`).join("");
-  $("btnMais").style.display = artistas.length > mostrar ? "block" : "none";
+  const termo = $("pesquisa").value.toLowerCase();
+  const filtrados = artistas.filter(a => a.nome.toLowerCase().includes(termo));
 
-  $("listaAdmin").innerHTML = artistas
-    .map(a => `<div class="card"><h3>${a.nome}</h3>
-      <button onclick="apagar('${a.id}')">Apagar</button></div>`).join("");
+  $("lista").innerHTML = filtrados.slice(0, mostrar).map(a => `
+    <div class="card">
+      ${a.foto ? `<img src="${a.foto}">` : ""}
+      <h3>${a.nome}</h3>
+      ${a.link ? `<a href="${a.link}" target="_blank">Ouvir / Ver</a>` : ""}
+    </div>`).join("");
+
+  $("btnMais").style.display = filtrados.length > mostrar ? "block" : "none";
+
+  $("listaAdmin").innerHTML = artistas.map(a => `
+    <div class="card">
+      <h3>${a.nome}</h3>
+      <button class="vermelho" onclick="apagar('${a.id}')">Apagar</button>
+    </div>`).join("");
 }
 
+$("pesquisa").oninput = () => { mostrar = 5; desenhar(); };
 $("btnMais").onclick = () => { mostrar += 5; desenhar(); };
 
 $("btnAdicionar").onclick = async () => {
@@ -106,10 +181,14 @@ $("btnAdicionar").onclick = async () => {
   if (!nome) return alert("Escreve o nome do artista");
   await addDoc(collection(db, "Destaques"), {
     nome: nome,
-    busca: nome,
+    foto: $("fotoArtista").value.trim(),
+    link: $("linkArtista").value.trim(),
     criadoEm: serverTimestamp()
   });
   $("nomeArtista").value = "";
+  $("fotoArtista").value = "";
+  $("linkArtista").value = "";
+  alert("Artista adicionado aos Destaques");
 };
 
 window.apagar = id => deleteDoc(doc(db, "Destaques", id));
@@ -118,6 +197,12 @@ $("btnVerPublico").onclick = () => {
   $("admin").classList.add("hidden");
   $("publico").classList.remove("hidden");
 };
+
+$("btnDestaque").onclick = () =>
+  alert("Destaque: " + PRECO_DESTAQUE + "\nM-Pesa: " + NUMERO_MPESA + "\nDepois manda o comprovativo no WhatsApp.");
+
+$("btnPremium").onclick = () =>
+  alert("Premium: " + PRECO_PREMIUM + "\nM-Pesa: " + NUMERO_MPESA + "\nDepois manda o comprovativo no WhatsApp.");
 </script>
 </body>
 </html>
