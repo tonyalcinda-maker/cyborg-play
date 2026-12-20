@@ -173,8 +173,8 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <div class="premium">
 <svg class="crownBig" viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg>
 <span class="crownSmall"><svg viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg></span>
-<h2>PREMIUM</h2><div class="price">50 MT <small style="display:inline;margin:0">/ mês</small></div>
-<span class="mpesa">M-Pesa <b>844785208</b></span><small>António</small>
+<h2>PREMIUM</h2><div class="price">50 MT <small style="display:inline;margin:0">/ dia</small></div>
+<span class="mpesa">M-Pesa <b>+258 84 478 5208</b></span><small>António Sitoe</small>
 <button onclick="premium()">Aderir Agora</button>
 </div>
 <div id="homeContent">
@@ -351,7 +351,7 @@ function openCurrentReel(){if(currentReel)window.open(currentReel.link,"_blank")
 function closeReel(){$("reelFrame").innerHTML="";$("reelPlayer").classList.remove("on")}
 function go(id,btn){document.querySelectorAll("main.screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");else{const map={inicio:0,explorar:1,reels:2,playlist:3,perfil:4,anunciante:0};document.querySelectorAll("nav button")[map[id]].classList.add("act")}window.scrollTo({top:0,behavior:"smooth"});if(id==="playlist")renderPlaylist();if(id==="reels")renderReels()}
 function whats(texto){window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto),"_blank")}
-function premium(){whats("Olá António, paguei o Cyborg Premium de 50 MT por M-Pesa. O meu e-mail é "+(user?user.email:""))}
+function premium(){whats("Olá António Sitoe, paguei o Cyborg Premium de 50 MT por dia por M-Pesa +258 84 478 5208. O meu e-mail é "+(user?user.email:""))}
 function anunciarMusica(){whats("Olá, quero pôr a minha música/vídeo nos Destaques do Cyborg Play.\n\nNome do artista:\nNome da música/vídeo:\nLink da música/vídeo:")}
 function anunciarNegocio(){whats("Olá, quero anunciar o meu negócio no Cyborg Play.\n\nNome do negócio:\nO que vendo:\nLink ou foto do anúncio:")}
 function erro(e){const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"Senha incorreta.","auth/user-not-found":"Este e-mail não tem conta. Clica em Criar conta nova.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google.","auth/unauthorized-domain":"Domínio não autorizado no Firebase."};$("msg").textContent=(m[e.code]||"Não foi possível entrar.")+" ("+e.code+")"}
