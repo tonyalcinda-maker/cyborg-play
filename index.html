@@ -54,6 +54,12 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .mpesa b{color:#111;margin-left:10px}
 .premium small{display:block;margin:5px 0 0 12px;font-weight:700}
 .premium button{position:absolute;right:16px;bottom:16px;background:#222;color:#fff;padding:14px 20px;border-radius:14px;font-weight:800}
+#adTop{display:none;width:100%;text-align:left;background:#111;color:#fff;border-radius:20px;overflow:hidden;margin:14px 0;box-shadow:0 8px 24px #0003}
+#adTop img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+#adTop .adInfo{padding:14px 16px}
+#adTop .tag{display:inline-block;background:#e30613;color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:99px;letter-spacing:1px}
+#adTop h3{font-size:20px;margin-top:8px}
+#adTop p{color:#ddd;margin-top:4px;font-size:14px}
 .anuncio{background:#f3f3f3;border:1px solid #e5e5e5;border-radius:16px;padding:12px 14px;margin:14px 0}
 .anuncio p{color:#555;font-size:13px;line-height:1.4}
 .anuncio .botoes{display:flex;gap:8px;margin-top:10px}
@@ -77,7 +83,6 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
 .card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#e30613;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .card .play i{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #fff;margin-left:2px}
-.card .dur{display:none}
 .card h3{font-size:11px;margin-top:6px;line-height:1.2}
 .card p{color:#666;font-size:9px;margin-top:3px;line-height:1.3}
 .circles{display:flex;justify-content:space-around;gap:10px}
@@ -105,10 +110,19 @@ nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:
 nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:50%;background:#e30613}
 #player{position:fixed;inset:0;background:#000000ee;display:none;z-index:50;padding:18px}
 #player.on{display:block}
-#player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-top:52px}
+#ytWrap{margin-top:52px;border-radius:16px;overflow:hidden}
+#ytWrap iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 #player h3{color:#fff;margin:16px 0}
-#close{position:absolute;right:18px;top:14px;background:#e30613;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;font-weight:900}
-#addPlay{background:#009e4d;color:#fff;width:100%;padding:15px;border-radius:999px;font-weight:800}
+#close{position:absolute;right:18px;top:14px;background:#e30613;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;font-weight:900;z-index:2}
+#addPlay{background:#009e4d;color:#fff;width:100%;padding:15px;border-radius:999px;font-weight:800;margin-top:10px}
+#nextBtn{background:#fff;color:#111;width:100%;padding:15px;border-radius:999px;font-weight:800;margin-top:10px;display:none}
+#adOverlay{position:fixed;inset:0;background:#000;display:none;z-index:60;padding:18px;color:#fff;text-align:center}
+#adOverlay.on{display:block}
+#adOverlay img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-top:40px}
+#adOverlay iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-top:40px}
+#adOverlay h2{margin:16px 0 6px}
+#adCount{display:inline-block;background:#e30613;padding:8px 16px;border-radius:999px;font-weight:900;margin-top:14px}
+#adVisit{background:#009e4d;color:#fff;width:100%;padding:16px;border-radius:999px;font-weight:900;margin-top:18px;font-size:16px}
 .profile{text-align:center;padding:24px 0}
 .avatar{width:84px;height:84px;border-radius:50%;background:#009e4d;color:#fff;font-weight:900;font-size:34px}
 .empty{text-align:center;color:#777;padding:24px 10px}
@@ -116,6 +130,9 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 .adminBox .price{font-size:36px;font-weight:900}
 .adminBox input{width:100%;padding:15px;border:1px solid #0002;border-radius:12px;margin:6px 0;font-size:15px;background:#fff}
 .adminBox .addBtn{width:100%;padding:15px;border-radius:999px;background:#111;color:#fff;font-weight:900;margin-top:8px}
+.advProfile img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+.advProfile h2{font-size:28px;margin:16px 0 6px}
+.advProfile p{color:#555;line-height:1.5}
 </style>
 </head>
 <body>
@@ -167,6 +184,8 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo</button></div>
 <div class="destaques" id="destaques"></div>
 
+<button id="adTop" onclick="openAdvertiser(currentAd)"></button>
+
 <div class="search">
 <div class="box">
 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
@@ -213,7 +232,13 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 
 <main class="screen" id="playlist">
 <div class="sec"><h2>A minha Playlist</h2></div>
+<button class="btn green" onclick="playPlaylist()">Tocar Playlist Seguida</button>
 <div id="playlistItems"></div>
+</main>
+
+<main class="screen" id="anunciante">
+<div class="sec"><h2>Anunciante</h2><button onclick="go('inicio')">Voltar</button></div>
+<div class="advProfile" id="advProfile"></div>
 </main>
 
 <main class="screen" id="perfil">
@@ -238,11 +263,21 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 
 <div id="player">
 <button id="close" onclick="closePlayer()">X</button>
-<iframe id="frame" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>
+<div id="ytWrap"><div id="ytPlayer"></div></div>
 <h3 id="playerTitle"></h3>
 <button id="addPlay" onclick="addToPlaylist()">Adicionar à Playlist</button>
+<button id="nextBtn" onclick="nextSong()">Próxima Música</button>
 </div>
 
+<div id="adOverlay">
+<div id="adMedia"></div>
+<h2 id="adName"></h2>
+<p id="adDesc"></p>
+<span id="adCount">Anúncio: 30s</span>
+<button id="adVisit" onclick="openAdvertiser(currentAd)">Ver Perfil do Anunciante</button>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -257,15 +292,16 @@ appId:"1:664963710789:web:9b4c2b9bbee06b9b74482c"
 });
 const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN="tonyalcinda@gmail.com",WHATS="258844785208";
-let user=null,current=null,extraDestaques=[];
+let user=null,current=null,extraDestaques=[],anunciantes=[],currentAd=null,adIndex=0;
+let isPremium=false,queue=[],queuePos=0,songsPlayed=0,inPlaylistMode=false,yt=null,adTimer=null;
 const videos=[
-{id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Combination",views:"2,4 mil",when:"há 2 dias",dur:"3:47",star:1},
-{id:"i2XzYOVjkiU",artist:"Lizha James",title:"Alida",views:"1,8 mil",when:"há 1 semana",dur:"4:12",star:1},
-{id:"gpJEl3vJ788",artist:"Dama do Bling",title:"É Matadouro",views:"3,1 mil",when:"há 3 dias",dur:"3:25",star:1},
-{id:"1lDPRpXytD4",artist:"Mr Bow",title:"Mbilu Ya Mina",views:"",when:"Novo",dur:"",star:1},
-{id:"dqhkWABanvE",artist:"Lizha James",title:"Quem Te Mandou",views:"",when:"Novo",dur:"",star:1},
-{id:"h9HpK2MnhB0",artist:"Mr Bow",title:"Akuna Munwane",views:"Mr Bow",when:"",dur:""},
-{id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe",views:"Dama do Bling",when:"",dur:""}
+{id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Combination",star:1},
+{id:"i2XzYOVjkiU",artist:"Lizha James",title:"Alida",star:1},
+{id:"gpJEl3vJ788",artist:"Dama do Bling",title:"É Matadouro",star:1},
+{id:"1lDPRpXytD4",artist:"Mr Bow",title:"Mbilu Ya Mina",star:1},
+{id:"dqhkWABanvE",artist:"Lizha James",title:"Quem Te Mandou",star:1},
+{id:"h9HpK2MnhB0",artist:"Mr Bow",title:"Akuna Munwane"},
+{id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe"}
 ];
 const categorias=[
 {tipo:"musicas",nome:"Músicas de Moçambique",desc:"Mr Bow, Lizha James, Dama do Bling",busca:"musica mocambique mr bow lizha james dama do bling",cor:"linear-gradient(135deg,#003d22,#00a651)",icone:"MUSICA"},
@@ -294,9 +330,7 @@ return '<article onclick="abrirBusca(\''+c.busca+'\')">'+
 '<div class="capa" style="background:'+c.cor+'">'+c.icone+'</div>'+
 '<div><h3>'+c.nome+'</h3><p>'+c.desc+'</p></div></article>';
 }
-function abrirBusca(texto){
-window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(texto),"_blank");
-}
+function abrirBusca(texto){window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(texto),"_blank")}
 function mostrarCategorias(tipo){
 const lista=categorias.filter(c=>tipo==="tudo"||c.tipo===tipo);
 const musica=tipo==="tudo"||tipo==="musicas"?videos.concat(extraDestaques).map(gridItem).join(""):"";
@@ -307,6 +341,19 @@ document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));
 if(btn)btn.classList.add("act");
 mostrarCategorias(tipo);
 }
+function adImage(a){
+if(a.image)return a.image;
+const id=youtubeId(a.video||"");
+return id?"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg":"";
+}
+function showTopAd(){
+if(isPremium||!anunciantes.length){$("adTop").style.display="none";return}
+currentAd=anunciantes[adIndex%anunciantes.length];
+$("adTop").style.display="block";
+$("adTop").innerHTML=(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'')+
+'<div class="adInfo"><span class="tag">ANUNCIO</span><h3>'+currentAd.name+'</h3><p>'+(currentAd.desc||"")+'</p></div>';
+}
+setInterval(()=>{if(anunciantes.length){adIndex++;showTopAd()}},30000);
 function render(){
 $("destaques").innerHTML=extraDestaques.concat(videos.filter(v=>v.star)).slice(0,5).map(card).join("");
 const order=["Mr Bow","Dama do Bling","Lizha James"];
@@ -314,46 +361,113 @@ $("artistas").innerHTML=order.map(name=>{
 const v=videos.find(x=>x.artist===name);
 return '<button class="circle" onclick="artistSearch(\''+name+'\')"><img src="'+thumb(v)+'"><span>'+name+'</span></button>';
 }).join("");
-mostrarCategorias("tudo");
+mostrarCategorias("tudo");showTopAd();
 }
-async function loadDestaques(){
+async function loadData(){
 try{
-const snap=await db.collection("destaques").orderBy("createdAt","desc").get();
-extraDestaques=[];
-snap.forEach(d=>{const v=d.data();v.docId=d.id;extraDestaques.push(v)});
+const s1=await db.collection("destaques").orderBy("createdAt","desc").get();
+extraDestaques=[];s1.forEach(d=>{const v=d.data();v.docId=d.id;extraDestaques.push(v)});
+}catch(e){}
+try{
+const s2=await db.collection("anunciantes").orderBy("createdAt","desc").get();
+anunciantes=[];s2.forEach(d=>{const v=d.data();v.docId=d.id;anunciantes.push(v)});
 }catch(e){}
 render();
+}
+function openAdvertiser(a){
+if(!a)return;
+currentAd=a;
+clearInterval(adTimer);$("adOverlay").classList.remove("on");closePlayer();
+$("advProfile").innerHTML=(adImage(a)?'<img src="'+adImage(a)+'">':'')+
+'<h2>'+a.name+'</h2><p>'+(a.desc||"")+'</p>'+
+'<button class="btn green" onclick="contactAdvertiser()">Falar no WhatsApp</button>'+
+(a.link?'<button class="btn" style="background:#111;color:#fff;border-radius:999px" onclick="window.open(\''+a.link+'\',\'_blank\')">Abrir Link</button>':'');
+go("anunciante");
+}
+function contactAdvertiser(){
+const num=(currentAd.whats||"").replace(/\D/g,"");
+const full=num.startsWith("258")?num:"258"+num;
+window.open("https://wa.me/"+full+"?text="+encodeURIComponent("Olá "+currentAd.name+", vi o teu anúncio no Cyborg Play e quero saber mais."),"_blank");
 }
 function artistSearch(name){go("inicio");q.value=name;searchVideos()}
 function searchVideos(){
 const t=q.value.toLowerCase().trim();
 if(!t){clearSearch();return}
 const found=videos.concat(extraDestaques).filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t));
-$("homeContent").style.display="none";
-$("searchResults").style.display="block";
+$("homeContent").style.display="none";$("searchResults").style.display="block";
 $("searchTitle").textContent="Resultados: "+found.length;
 $("results").innerHTML=found.map(gridItem).join("");
 $("noResult").innerHTML='<div class="empty">Não encontraste?<br><br>'+
 '<button class="btn" style="background:#e30613;color:#fff;border-radius:999px" onclick="abrirBusca(q.value+\' mocambique\')">Ver mais no YouTube</button></div>';
-window.scrollTo({top:0,behavior:"smooth"});
 }
-function clearSearch(){
-q.value="";$("homeContent").style.display="block";$("searchResults").style.display="none";
-}
+function clearSearch(){q.value="";$("homeContent").style.display="block";$("searchResults").style.display="none"}
 q.addEventListener("keydown",e=>{if(e.key==="Enter")searchVideos()});
 function voiceSearch(){
 const R=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!R){q.focus();alert("Escreve o nome da música, filme ou vídeo.");return}
 const r=new R();r.lang="pt-PT";
-r.onresult=e=>{q.value=e.results[0][0].transcript;searchVideos()};
-r.start();
+r.onresult=e=>{q.value=e.results[0][0].transcript;searchVideos()};r.start();
 }
+function onYouTubeIframeAPIReady(){}
 function playVideo(v){
-current=v;$("playerTitle").textContent=v.artist+" - "+v.title;
-$("frame").src="https://www.youtube.com/embed/"+v.id+"?autoplay=1&rel=0&playsinline=1";
+current=v;inPlaylistMode=false;$("nextBtn").style.display="none";
+$("playerTitle").textContent=v.artist+" - "+v.title;
 $("player").classList.add("on");
+if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}
+else{
+yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1},
+events:{onStateChange:onPlayerState}});
 }
-function closePlayer(){$("frame").src="";$("player").classList.remove("on")}
+}
+function onPlayerState(e){
+if(e.data===YT.PlayerState.ENDED&&inPlaylistMode)nextSong();
+}
+function playPlaylist(){
+queue=getPlaylist();
+if(!queue.length){alert("A Playlist está vazia. Adiciona músicas primeiro.");return}
+queuePos=0;songsPlayed=0;inPlaylistMode=true;
+playQueueSong();
+}
+function playQueueSong(){
+const v=queue[queuePos];
+if(!v){closePlayer();alert("Fim da Playlist.");return}
+current=v;$("nextBtn").style.display="block";
+$("playerTitle").textContent=(queuePos+1)+"/"+queue.length+" - "+v.artist+" - "+v.title;
+$("player").classList.add("on");
+if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}
+else{
+yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1},
+events:{onStateChange:onPlayerState}});
+}
+}
+function nextSong(){
+songsPlayed++;queuePos++;
+if(queuePos>=queue.length){closePlayer();alert("Fim da Playlist.");return}
+if(!isPremium&&anunciantes.length&&songsPlayed%3===0){showAd()}
+else playQueueSong();
+}
+function showAd(){
+currentAd=anunciantes[Math.floor(Math.random()*anunciantes.length)];
+if(yt&&yt.pauseVideo)yt.pauseVideo();
+const vid=youtubeId(currentAd.video||"");
+$("adMedia").innerHTML=vid?
+'<iframe src="https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0&playsinline=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>':
+(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'');
+$("adName").textContent=currentAd.name;
+$("adDesc").textContent=currentAd.desc||"";
+$("adOverlay").classList.add("on");
+let sec=30;$("adCount").textContent="Anúncio: "+sec+"s";
+clearInterval(adTimer);
+adTimer=setInterval(()=>{
+sec--;$("adCount").textContent="Anúncio: "+sec+"s";
+if(sec<=0){clearInterval(adTimer);$("adOverlay").classList.remove("on");$("adMedia").innerHTML="";playQueueSong()}
+},1000);
+}
+function closePlayer(){
+inPlaylistMode=false;clearInterval(adTimer);$("adOverlay").classList.remove("on");
+if(yt&&yt.stopVideo)yt.stopVideo();
+$("player").classList.remove("on");
+}
 function playlistKey(){return "playlist_"+(user?user.email:"guest")}
 function getPlaylist(){return JSON.parse(localStorage.getItem(playlistKey())||"[]")}
 function savePlaylist(p){
@@ -383,22 +497,16 @@ $(id).classList.add("on");
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));
 if(btn)btn.classList.add("act");
 else{
-const map={inicio:0,explorar:1,playlist:2,perfil:3};
+const map={inicio:0,explorar:1,playlist:2,perfil:3,anunciante:0};
 document.querySelectorAll("nav button")[map[id]].classList.add("act");
 }
 window.scrollTo({top:0,behavior:"smooth"});
 if(id==="playlist")renderPlaylist();
 }
 function whats(texto){window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto),"_blank")}
-function premium(){
-whats("Olá António, paguei o Cyborg Premium de 50 MT por M-Pesa. O meu e-mail é "+(user?user.email:""));
-}
-function anunciarMusica(){
-whats("Olá, quero pôr a minha música/vídeo nos Destaques do Cyborg Play.\n\nNome do artista:\nNome da música/vídeo:\nLink da música/vídeo:");
-}
-function anunciarNegocio(){
-whats("Olá, quero anunciar o meu negócio no Cyborg Play.\n\nNome do negócio:\nO que vendo:\nLink ou foto do anúncio:");
-}
+function premium(){whats("Olá António, paguei o Cyborg Premium de 50 MT por M-Pesa. O meu e-mail é "+(user?user.email:""))}
+function anunciarMusica(){whats("Olá, quero pôr a minha música/vídeo nos Destaques do Cyborg Play.\n\nNome do artista:\nNome da música/vídeo:\nLink da música/vídeo:")}
+function anunciarNegocio(){whats("Olá, quero anunciar o meu negócio no Cyborg Play.\n\nNome do negócio:\nO que vendo:\nLink ou foto do anúncio:")}
 function erro(e){
 const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"Senha incorreta.","auth/user-not-found":"Este e-mail não tem conta. Clica em Criar conta nova.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google.","auth/unauthorized-domain":"Domínio não autorizado no Firebase."};
 $("msg").textContent=(m[e.code]||"Não foi possível entrar.")+" ("+e.code+")";
@@ -409,55 +517,77 @@ function createEmail(){auth.createUserWithEmailAndPassword(email.value.trim(),pa
 function forgotPass(){
 if(!email.value.trim()){$("msg").textContent="Escreve o teu e-mail primeiro.";return}
 auth.sendPasswordResetEmail(email.value.trim())
-.then(()=>$("msg").textContent="Enviámos um e-mail para recuperares a senha.")
-.catch(erro);
+.then(()=>$("msg").textContent="Enviámos um e-mail para recuperares a senha.").catch(erro);
 }
 function logout(){auth.signOut()}
 function youtubeId(link){
-const m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
-return m?m[1]:(link.trim().length===11?link.trim():"");
+const m=(link||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+return m?m[1]:((link||"").trim().length===11?link.trim():"");
 }
 async function addDestaque(){
 const id=youtubeId($("dLink").value);
 if(!id){alert("Link do YouTube inválido.");return}
 try{
-await db.collection("destaques").add({
-id:id,
-artist:$("dArtist").value.trim()||"Artista",
-title:$("dTitle").value.trim()||"Sem título",
-views:"",when:"Novo",dur:"",
-createdAt:new Date()
-});
-$("dLink").value="";$("dArtist").value="";$("dTitle").value="";
-await loadDestaques();loadAdmin();
-alert("Adicionado aos Destaques.");
-}catch(e){alert("Sem permissão. Publica as Rules dos destaques no Firestore.")}
+await db.collection("destaques").add({id:id,artist:$("dArtist").value.trim()||"Artista",
+title:$("dTitle").value.trim()||"Sem título",createdAt:new Date()});
+await loadData();loadAdmin();alert("Adicionado aos Destaques.");
+}catch(e){alert("Sem permissão. Publica as Rules no Firestore.")}
 }
 async function removeDestaque(docId){
 if(!confirm("Remover dos Destaques?"))return;
-try{await db.collection("destaques").doc(docId).delete();await loadDestaques();loadAdmin();}
+try{await db.collection("destaques").doc(docId).delete();await loadData();loadAdmin();}
+catch(e){alert("Sem permissão.")}
+}
+async function addAnunciante(){
+if(!$("aName").value.trim()||!$("aWhats").value.trim()){alert("Preenche nome e WhatsApp do anunciante.");return}
+try{
+await db.collection("anunciantes").add({
+name:$("aName").value.trim(),desc:$("aDesc").value.trim(),
+whats:$("aWhats").value.trim(),image:$("aImage").value.trim(),
+video:$("aVideo").value.trim(),link:$("aLink").value.trim(),createdAt:new Date()});
+await loadData();loadAdmin();alert("Anunciante adicionado.");
+}catch(e){alert("Sem permissão. Publica as Rules dos anunciantes no Firestore.")}
+}
+async function removeAnunciante(docId){
+if(!confirm("Remover este anunciante?"))return;
+try{await db.collection("anunciantes").doc(docId).delete();await loadData();loadAdmin();}
+catch(e){alert("Sem permissão.")}
+}
+async function togglePremium(uid,atual){
+try{await db.collection("users").doc(uid).set({premium:!atual},{merge:true});loadAdmin();}
 catch(e){alert("Sem permissão.")}
 }
 async function loadAdmin(){
 let html='<div class="adminBox"><h2>Painel Admin - Privado</h2>'+
-'<p style="margin:10px 0">Adicionar aos Destaques</p>'+
+'<p style="margin:14px 0 6px"><b>Adicionar aos Destaques</b></p>'+
 '<input id="dArtist" placeholder="Nome do artista">'+
 '<input id="dTitle" placeholder="Nome da música ou vídeo">'+
 '<input id="dLink" placeholder="Link do YouTube">'+
 '<button class="addBtn" onclick="addDestaque()">Adicionar aos Destaques</button>';
-if(extraDestaques.length){
-html+='<p style="margin:18px 0 6px"><b>Os teus Destaques</b></p>';
 extraDestaques.forEach(v=>{
 html+='<div class="playItem"><img src="'+thumb(v)+'"><div><b>'+v.artist+'</b><p>'+v.title+'</p></div>'+
 '<button onclick="removeDestaque(\''+v.docId+'\')">Remover</button></div>';
 });
-}
+html+='<p style="margin:22px 0 6px"><b>Adicionar Anunciante Pago</b></p>'+
+'<input id="aName" placeholder="Nome do negócio">'+
+'<input id="aDesc" placeholder="O que vende">'+
+'<input id="aWhats" placeholder="WhatsApp do anunciante. Ex: 84xxxxxxx">'+
+'<input id="aImage" placeholder="Link da foto do anúncio (opcional)">'+
+'<input id="aVideo" placeholder="Link do vídeo no YouTube (opcional)">'+
+'<input id="aLink" placeholder="Link do perfil/site (opcional)">'+
+'<button class="addBtn" onclick="addAnunciante()">Adicionar Anunciante</button>';
+anunciantes.forEach(a=>{
+html+='<div class="playItem">'+(adImage(a)?'<img src="'+adImage(a)+'">':'')+
+'<div><b>'+a.name+'</b><p>'+(a.whats||"")+'</p></div>'+
+'<button onclick="removeAnunciante(\''+a.docId+'\')">Remover</button></div>';
+});
 html+='</div>';
 try{
 const snap=await db.collection("users").get();
 html+='<div class="adminBox"><div class="price">'+snap.size+'</div><p>utilizadores cadastrados</p></div>';
 snap.forEach(d=>{const u=d.data();
-html+='<div class="playItem"><div><b>'+(u.name||"Sem nome")+'</b><p>'+(u.email||"")+'</p></div></div>'});
+html+='<div class="playItem"><div><b>'+(u.name||"Sem nome")+'</b><p>'+(u.email||"")+(u.premium?' - PREMIUM':'')+'</p></div>'+
+'<button style="background:'+(u.premium?'#e30613':'#009e4d')+'" onclick="togglePremium(\''+d.id+'\','+!!u.premium+')">'+(u.premium?'Tirar Premium':'Dar Premium')+'</button></div>'});
 }catch(e){}
 $("adminPanel").innerHTML=html;
 }
@@ -469,13 +599,15 @@ $("userName").textContent=u.displayName||"Utilizador Cyborg";
 $("userEmail").textContent=u.email;
 $("adminTag").textContent=u.email===ADMIN?"ADMINISTRADOR":"";
 $("avatar").textContent=(u.displayName||u.email||"C")[0].toUpperCase();
-await loadDestaques();
 try{
 const doc=await db.collection("users").doc(u.uid).get();
-if(doc.exists&&doc.data().playlist)localStorage.setItem(playlistKey(),JSON.stringify(doc.data().playlist));
+if(doc.exists){
+isPremium=!!doc.data().premium;
+if(doc.data().playlist)localStorage.setItem(playlistKey(),JSON.stringify(doc.data().playlist));
+}
 await db.collection("users").doc(u.uid).set({name:u.displayName||"",email:u.email,lastLogin:new Date()},{merge:true});
 }catch(e){}
-renderPlaylist();
+await loadData();renderPlaylist();
 if(u.email===ADMIN)loadAdmin();else $("adminPanel").innerHTML="";
 }else{
 $("app").style.display="none";$("nav").classList.remove("on");$("login").classList.add("on");
