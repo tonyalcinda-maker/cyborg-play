@@ -4,47 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyborg Play</title>
-<script>
-const LOGO="data:image/webp;base64,"+
-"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";
-</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
-body{background:#fff;color:#111;padding-bottom:76px}
+body{background:#fff;color:#111;padding-bottom:78px}
 button{cursor:pointer;border:0}input{outline:0}
+.logo{display:inline-flex;align-items:center;gap:8px;font-style:italic;font-weight:900;letter-spacing:-1px}
+.logo i{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#078a3c 55%,#e30613 55%);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-style:normal}
+.logo b{font-size:27px}.logo .g{color:#078a3c}.logo .r{color:#e30613}
+.logo.big i{width:64px;height:64px;border-radius:18px;font-size:30px}
+.logo.big b{font-size:44px}
 #splash{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:99}
-#splash img{width:min(78vw,340px)}
 .screen{display:none;max-width:560px;margin:auto;padding:18px 16px}
 .screen.on{display:block}
-.loginBox{padding-top:26px;text-align:center}
-.loginBox img{width:min(72vw,300px)}
-.sub{color:#444;margin:8px 0 26px;font-size:16px}
+.loginBox{padding-top:34px;text-align:center}
+.sub{color:#444;margin:14px 0 26px;font-size:16px}
 .btn{width:100%;padding:16px;border-radius:999px;font-size:17px;font-weight:700;margin:7px 0}
 .google{background:#fff;border:1px solid #ddd}
 .green{background:#078a3c;color:#fff}.red{background:#e30613;color:#fff}
 .field{width:100%;padding:16px;border:1px solid #ccc;border-radius:999px;font-size:16px;margin:7px 0}
 .or{color:#777;margin:16px 0}
 #msg{color:#e30613;min-height:22px;margin-top:10px;font-weight:700}
-header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
-header img{height:52px}
-.badge{background:linear-gradient(135deg,#b8860b,#f6e27a);color:#211a00;font-weight:900;padding:9px 14px;border-radius:999px;font-size:13px}
+header{position:sticky;top:0;background:#fff;z-index:5;padding:10px 16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.badge{background:linear-gradient(135deg,#b8860b,#f6e27a);color:#211a00;font-weight:900;padding:10px 15px;border-radius:999px;font-size:13px}
 .search{display:flex;gap:8px;margin:14px 0 4px}
 .search input{flex:1;padding:14px 18px;border:1px solid #ddd;border-radius:999px;font-size:16px;background:#f7f7f7}
-.search button{background:#078a3c;color:#fff;padding:0 18px;border-radius:999px;font-weight:700}
-h2{font-size:22px;margin:20px 0 12px}
-.row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.card{position:relative;min-width:78%;scroll-snap-align:start;border-radius:20px;overflow:hidden;text-align:left;box-shadow:0 6px 20px #0002}
-.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.card .info{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;color:#fff;background:linear-gradient(transparent,#000d)}
-.card h3{font-size:21px}.card p{opacity:.9}
-.playBtn{position:absolute;right:14px;bottom:52px;width:52px;height:52px;border-radius:50%;background:#e30613;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+.search button{background:#078a3c;color:#fff;padding:0 20px;border-radius:999px;font-weight:700}
+h2{font-size:22px;margin:20px 0 14px}
+.circles{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 10px}
+.circle{min-width:92px;text-align:center;background:#fff}
+.circle img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #078a3c;box-shadow:0 4px 14px #0002}
+.circle span{display:block;margin-top:7px;font-weight:800;font-size:13px}
+.circle small{color:#666;font-size:11px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid article{border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #0001}
 .grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
@@ -68,15 +58,15 @@ nav svg{width:24px;height:24px;display:block;margin:0 auto 3px;fill:none;stroke:
 #addPlay{background:#078a3c;color:#fff;width:100%;padding:15px;border-radius:999px;font-weight:800}
 .profile{text-align:center;padding:24px 0}
 .avatar{width:84px;height:84px;border-radius:50%;background:#078a3c;color:#fff;font-weight:900;font-size:34px}
-.empty{text-align:center;color:#777;padding:28px 10px}
+.empty{text-align:center;color:#777;padding:24px 10px}
 </style>
 </head>
 <body>
-<div id="splash"><img class="logoImg" alt="Cyborg Play"></div>
+<div id="splash"><span class="logo big"><i>▶</i><b><span class="g">CYBORG</span> <span class="r">PLAY</span></b></span></div>
 
 <section id="login" class="screen">
 <div class="loginBox">
-<img class="logoImg" alt="Cyborg Play">
+<span class="logo big"><i>▶</i><b><span class="g">CYBORG</span> <span class="r">PLAY</span></b></span>
 <p class="sub">Faça playlist dos teus vídeos favoritos</p>
 <button class="btn google" onclick="loginGoogle()">Continuar com Google</button>
 <div class="or">ou</div>
@@ -90,17 +80,18 @@ nav svg{width:24px;height:24px;display:block;margin:0 auto 3px;fill:none;stroke:
 
 <div id="app" style="display:none">
 <header>
-<img class="logoImg" alt="Cyborg Play">
+<span class="logo"><i>▶</i><b><span class="g">CYBORG</span> <span class="r">PLAY</span></b></span>
 <button class="badge" onclick="premiumBox.scrollIntoView({behavior:'smooth'})">PREMIUM</button>
 </header>
 
 <main class="screen on" id="inicio">
 <div class="search">
-<input id="q" placeholder="Pesquisar artista ou música" oninput="searchVideos()">
+<input id="q" placeholder="Pesquisar artista ou música">
 <button onclick="searchVideos()">Buscar</button>
 </div>
+<div id="homeTop">
 <h2>Destaques</h2>
-<div class="row" id="destaques"></div>
+<div class="circles" id="destaques"></div>
 <div class="premium" id="premiumBox">
 <h2>Cyborg Premium</h2>
 <p>Sem limites, playlist completa e novidades primeiro.</p>
@@ -108,7 +99,8 @@ nav svg{width:24px;height:24px;display:block;margin:0 auto 3px;fill:none;stroke:
 <p>Pagamento por M-Pesa. Confirma depois no WhatsApp.</p><br>
 <button onclick="premium()">Ativar Premium</button>
 </div>
-<h2>Novidades</h2>
+</div>
+<h2 id="listTitle">Novidades</h2>
 <div class="grid" id="novidades"></div>
 <div id="noResult"></div>
 </main>
@@ -150,17 +142,14 @@ nav svg{width:24px;height:24px;display:block;margin:0 auto 3px;fill:none;stroke:
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-document.querySelectorAll(".logoImg").forEach(i=>i.src=LOGO);
-const firebaseConfig={
+firebase.initializeApp({
 apiKey:"AIzaSyBmk27oQc0dOIfpmiIE0gq_Q5lt99bT4PA",
 authDomain:"cyborg-play-1f8bd.firebaseapp.com",
 projectId:"cyborg-play-1f8bd",
 storageBucket:"cyborg-play-1f8bd.firebasestorage.app",
 messagingSenderId:"664963710789",
-appId:"1:664963710789:web:9b4c2b9bbee06b9b74482c",
-measurementId:"G-6L31YVHNDH"
-};
-firebase.initializeApp(firebaseConfig);
+appId:"1:664963710789:web:9b4c2b9bbee06b9b74482c"
+});
 const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN="tonyalcinda@gmail.com",WHATS="258844785208";
 let user=null,current=null;
@@ -177,26 +166,33 @@ const videos=[
 {id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe"}
 ];
 const $=id=>document.getElementById(id);
-const thumb=v=>`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
-function render(list=videos){
-$("destaques").innerHTML=videos.filter(v=>v.star).map(v=>`
-<article class="card" onclick='playVideo(${JSON.stringify(v)})'>
-<img src="${thumb(v)}"><span class="playBtn">▶</span>
-<div class="info"><h3>${v.artist}</h3><p>${v.title}</p></div></article>`).join("");
-$("novidades").innerHTML=list.map(v=>`
-<article onclick='playVideo(${JSON.stringify(v)})'>
-<img loading="lazy" src="${thumb(v)}">
-<div><h3>${v.artist}</h3><p>${v.title}</p></div></article>`).join("");
-$("noResult").innerHTML=list.length?"":`<div class="empty">Nenhum vídeo encontrado aqui.<br><br>
-<button class="btn green" onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q.value),'_blank')">Procurar no YouTube</button></div>`;
+const thumb=v=>"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";
+function render(list){
+list=list||videos;
+$("destaques").innerHTML=videos.filter(v=>v.star).map(v=>
+'<button class="circle" onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
+'<img src="'+thumb(v)+'"><span>'+v.artist+'</span><small>'+v.title+'</small></button>').join("");
+$("novidades").innerHTML=list.map(v=>
+'<article onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
+'<img loading="lazy" src="'+thumb(v)+'">'+
+'<div><h3>'+v.artist+'</h3><p>'+v.title+'</p></div></article>').join("");
 }
 function searchVideos(){
 const t=q.value.toLowerCase().trim();
-render(videos.filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t)));
+if(!t){$("homeTop").style.display="block";$("listTitle").textContent="Novidades";$("noResult").innerHTML="";render();return}
+const found=videos.filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t));
+$("homeTop").style.display="none";
+$("listTitle").textContent="Resultados: "+found.length;
+render(found);
+$("noResult").innerHTML='<div class="empty">Não encontraste a música?<br><br>'+
+'<button class="btn red" onclick="window.open(\'https://www.youtube.com/results?search_query=\'+encodeURIComponent(q.value+\' musica mocambique\'),\'_blank\')">Ver mais no YouTube</button>'+
+'<button class="btn green" onclick="q.value=\'\';searchVideos()">Voltar ao início</button></div>';
+window.scrollTo({top:0,behavior:"smooth"});
 }
+q.addEventListener("keydown",e=>{if(e.key==="Enter")searchVideos()});
 function playVideo(v){
 current=v;$("playerTitle").textContent=v.artist+" - "+v.title;
-$("frame").src=`https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`;
+$("frame").src="https://www.youtube.com/embed/"+v.id+"?autoplay=1&rel=0&playsinline=1";
 $("player").classList.add("on");
 }
 function closePlayer(){$("frame").src="";$("player").classList.remove("on")}
@@ -216,10 +212,10 @@ setTimeout(()=>$("addPlay").textContent="Adicionar à playlist",1500);
 function removeVideo(id){savePlaylist(getPlaylist().filter(v=>v.id!==id))}
 function renderPlaylist(){
 const p=getPlaylist();
-$("playlistItems").innerHTML=p.length?p.map(v=>`
-<div class="playItem" onclick='playVideo(${JSON.stringify(v)})'>
-<img src="${thumb(v)}"><div><b>${v.artist}</b><p>${v.title}</p></div>
-<button onclick="event.stopPropagation();removeVideo('${v.id}')">Remover</button></div>`).join("")
+$("playlistItems").innerHTML=p.length?p.map(v=>
+'<div class="playItem" onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
+'<img src="'+thumb(v)+'"><div><b>'+v.artist+'</b><p>'+v.title+'</p></div>'+
+'<button onclick="event.stopPropagation();removeVideo(\''+v.id+'\')">Remover</button></div>').join("")
 :'<div class="empty">A playlist está vazia. Abre um vídeo e adiciona.</div>';
 }
 function go(id,btn){
@@ -232,7 +228,7 @@ if(id==="playlist")renderPlaylist();
 }
 function premium(){
 const text=encodeURIComponent("Olá, quero ativar o Cyborg Premium de 50 MT. O meu e-mail é "+(user?user.email:""));
-window.open(`https://wa.me/${WHATS}?text=${text}`,"_blank");
+window.open("https://wa.me/"+WHATS+"?text="+text,"_blank");
 }
 function erro(e){
 const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google."};
@@ -245,17 +241,14 @@ function logout(){auth.signOut()}
 async function loadAdmin(){
 try{
 const snap=await db.collection("users").get();
-let html=`<div class="premium"><h2>Painel Admin</h2>
-<div class="price">${snap.size}</div><p>utilizadores cadastrados</p></div>`;
-snap.forEach(d=>{
-const u=d.data();
-html+=`<div class="playItem"><div><b>${u.name||"Sem nome"}</b><p>${u.email||""}</p></div></div>`;
-});
+let html='<div class="premium"><h2>Painel Admin</h2><div class="price">'+snap.size+'</div><p>utilizadores cadastrados</p></div>';
+snap.forEach(d=>{const u=d.data();
+html+='<div class="playItem"><div><b>'+(u.name||"Sem nome")+'</b><p>'+(u.email||"")+'</p></div></div>'});
 $("adminPanel").innerHTML=html;
 }catch(e){$("adminPanel").innerHTML='<div class="empty">Sem permissão ainda. Falta publicar as Rules no Firestore.</div>'}
 }
 auth.onAuthStateChanged(async u=>{
-user=u;setTimeout(()=>$("splash").style.display="none",1200);
+user=u;setTimeout(()=>$("splash").style.display="none",1000);
 if(u){
 $("login").classList.remove("on");$("app").style.display="block";$("nav").classList.add("on");
 $("userName").textContent=u.displayName||"Utilizador Cyborg";
