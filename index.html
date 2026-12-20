@@ -148,88 +148,58 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 </head>
 <body>
 <div id="splash"><div class="logo"><span class="markWrap"><span class="mark">C</span><span class="tri"></span></span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div></div>
-
 <section id="login" class="screen">
 <div class="loginBox">
 <div class="logo"><span class="markWrap"><span class="mark">C</span><span class="tri"></span></span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div>
 <br><br>
 <button class="btn google" onclick="loginGoogle()"><b style="color:#4285f4">G</b> Continuar com Google</button>
 <div class="or">ou</div>
-<div class="fieldWrap">
-<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-<input id="email" type="email" placeholder="E-mail">
-</div>
-<div class="fieldWrap">
-<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-<input id="pass" type="password" placeholder="Senha">
-<button onclick="verSenha()"><svg class="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-</div>
+<div class="fieldWrap"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="email" type="email" placeholder="E-mail"></div>
+<div class="fieldWrap"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input id="pass" type="password" placeholder="Senha"><button onclick="verSenha()"><svg class="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <button class="forgot" onclick="forgotPass()">Esqueci a minha senha</button>
 <button class="btn green" onclick="loginEmail()">Entrar <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
 <p style="margin-top:26px;color:#555;font-size:17px">Ainda não tens conta?</p>
 <button class="redText" onclick="createEmail()">Criar conta nova</button>
 <p id="msg"></p>
-</div>
-<div class="waves"></div>
+</div><div class="waves"></div>
 </section>
-
 <div id="app" style="display:none">
 <header>
 <button class="iconBtn" onclick="go('perfil')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg></button>
 <div class="logo small"><span class="markWrap"><span class="mark">C</span><span class="tri"></span></span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p></div>
 <button class="iconBtn" onclick="alert('Sem notificações novas.')"><svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 3h16z"/><path d="M10 21a2 2 0 004 0"/></svg><span class="dot"></span></button>
 </header>
-
 <main class="screen on" id="inicio">
 <div class="premium">
 <svg class="crownBig" viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg>
 <span class="crownSmall"><svg viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg></span>
-<h2>PREMIUM</h2>
-<div class="price">50 MT <small style="display:inline;margin:0">/ mês</small></div>
-<span class="mpesa">M-Pesa <b>844785208</b></span>
-<small>António</small>
+<h2>PREMIUM</h2><div class="price">50 MT <small style="display:inline;margin:0">/ mês</small></div>
+<span class="mpesa">M-Pesa <b>844785208</b></span><small>António</small>
 <button onclick="premium()">Aderir Agora</button>
 </div>
-
 <div id="homeContent">
 <div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo</button></div>
 <div class="destaques" id="destaques"></div>
-
 <button id="adTop" onclick="openAdvertiser(currentAd)"></button>
-
 <div class="search">
-<div class="box">
-<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-<input id="q" placeholder="Pesquisar no YouTube...">
-</div>
+<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Pesquisar no YouTube..."></div>
 <button class="mic" id="micBtn" onclick="voiceSearch()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
 <button class="goBtn" id="searchBtn" onclick="searchVideos()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
 </div>
-
 <div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver todos</button></div>
 <div class="circles" id="artistas"></div>
-
 <button class="playCard" onclick="go('playlist')">
 <span class="cover"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
 <span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos - Atualizada hoje</p><span class="ver">Ver Playlist</span></span>
 </button>
-
-<div class="anuncio">
-<p>Queres a tua música ou o teu vídeo nos Destaques? Anuncia aqui o teu negócio.</p>
-<div class="botoes">
-<button class="b1" onclick="anunciarMusica()">Música ou Vídeo nos Destaques</button>
-<button class="b2" onclick="anunciarNegocio()">Anunciar Negócio</button>
+<div class="anuncio"><p>Queres a tua música ou o teu vídeo nos Destaques? Anuncia aqui o teu negócio.</p>
+<div class="botoes"><button class="b1" onclick="anunciarMusica()">Música ou Vídeo nos Destaques</button><button class="b2" onclick="anunciarNegocio()">Anunciar Negócio</button></div></div>
 </div>
-</div>
-</div>
-
 <div id="searchResults" style="display:none">
 <div class="sec"><h2 id="searchTitle">Resultados</h2><button onclick="clearSearch()">Voltar</button></div>
-<div class="grid" id="results"></div>
-<div id="noResult"></div>
+<div class="grid" id="results"></div><div id="noResult"></div>
 </div>
 </main>
-
 <main class="screen" id="explorar">
 <div class="sec"><h2>Explorar</h2></div>
 <div class="cats">
@@ -238,45 +208,33 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button class="catBtn" onclick="filtrarCategoria('filmes',this)">Filmes</button>
 <button class="catBtn" onclick="filtrarCategoria('videos',this)">Vídeos</button>
 <button class="catBtn" onclick="filtrarCategoria('outros',this)">Outros</button>
-</div>
-<div class="grid" id="novidades"></div>
+</div><div class="grid" id="novidades"></div>
 </main>
-
 <main class="screen" id="reels">
 <div class="sec"><h2>Reels - Facebook e Instagram</h2></div>
-<div class="formBox">
-<p>Cola o link de um vídeo engraçado, reel ou outro vídeo do Facebook ou Instagram e guarda na tua playlist de Reels.</p>
+<div class="formBox"><p>Cola o link de um vídeo engraçado, reel ou outro vídeo do Facebook ou Instagram e guarda na tua playlist de Reels.</p>
 <input id="reelLink" placeholder="Cola aqui o link do Facebook ou Instagram">
 <input id="reelTitle" placeholder="Nome do vídeo. Ex: Vídeo engraçado">
-<button class="btn green" onclick="addReel()">Adicionar à Playlist de Reels</button>
-</div>
+<button class="btn green" onclick="addReel()">Adicionar à Playlist de Reels</button></div>
 <button class="btn" style="background:#111;color:#fff;border-radius:999px" onclick="playReels()">Tocar Reels Seguidos</button>
 <div id="reelItems"></div>
 </main>
-
 <main class="screen" id="playlist">
 <div class="sec"><h2>A minha Playlist</h2></div>
 <button class="btn green" onclick="playPlaylist()">Tocar Playlist Seguida</button>
 <div id="playlistItems"></div>
 </main>
-
 <main class="screen" id="anunciante">
 <div class="sec"><h2>Anunciante</h2><button onclick="go('inicio')">Voltar</button></div>
 <div class="advProfile" id="advProfile"></div>
 </main>
-
 <main class="screen" id="perfil">
-<div class="profile">
-<button class="avatar" id="avatar">C</button>
-<h2 id="userName" style="margin-top:12px">Utilizador</h2>
-<p id="userEmail"></p>
-<p id="adminTag" style="color:#009e4d;font-weight:900;margin-top:8px"></p>
-<div id="adminPanel"></div>
-</div>
+<div class="profile"><button class="avatar" id="avatar">C</button>
+<h2 id="userName" style="margin-top:12px">Utilizador</h2><p id="userEmail"></p>
+<p id="adminTag" style="color:#009e4d;font-weight:900;margin-top:8px"></p><div id="adminPanel"></div></div>
 <button class="btn green" onclick="go('playlist')">Ver Playlist</button>
 <button class="btn" style="background:#e30613;color:#fff;border-radius:999px" onclick="logout()">Sair da conta</button>
 </main>
-
 <nav id="nav">
 <button class="act" onclick="go('inicio',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Início</button>
 <button onclick="go('explorar',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/></svg>Explorar</button>
@@ -285,46 +243,26 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button onclick="go('perfil',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg>Perfil</button>
 </nav>
 </div>
-
-<div id="player">
-<button class="closeBtn" onclick="closePlayer()">X</button>
-<div id="ytWrap"><div id="ytPlayer"></div></div>
-<h3 id="playerTitle"></h3>
+<div id="player"><button class="closeBtn" onclick="closePlayer()">X</button>
+<div id="ytWrap"><div id="ytPlayer"></div></div><h3 id="playerTitle"></h3>
 <button id="addPlay" onclick="addToPlaylist()">Adicionar à Playlist</button>
-<button id="nextBtn" onclick="nextSong()">Próxima Música</button>
-</div>
-
-<div id="reelPlayer">
-<button class="closeBtn" onclick="closeReel()">X</button>
-<div id="reelFrame"></div>
-<h3 id="reelPlayerTitle"></h3>
+<button id="nextBtn" onclick="nextSong()">Próxima Música</button></div>
+<div id="reelPlayer"><button class="closeBtn" onclick="closeReel()">X</button>
+<div id="reelFrame"></div><h3 id="reelPlayerTitle"></h3>
 <button id="nextReel" onclick="nextReel()">Próximo Reel</button>
-<button class="btn" style="background:#1877f2;color:#fff;border-radius:999px" onclick="openCurrentReel()">Abrir no Facebook / Instagram</button>
-</div>
-
-<div id="adOverlay">
-<div id="adMedia"></div>
-<h2 id="adName"></h2>
-<p id="adDesc"></p>
+<button class="btn" style="background:#1877f2;color:#fff;border-radius:999px" onclick="openCurrentReel()">Abrir no Facebook / Instagram</button></div>
+<div id="adOverlay"><div id="adMedia"></div><h2 id="adName"></h2><p id="adDesc"></p>
 <span id="adCount">Anúncio: 30s</span>
-<button id="adVisit" onclick="openAdvertiser(currentAd)">Ver Perfil do Anunciante</button>
-</div>
-
+<button id="adVisit" onclick="openAdvertiser(currentAd)">Ver Perfil do Anunciante</button></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({
-apiKey:"AIzaSyBmk27oQc0dOIfpmiIE0gq_Q5lt99bT4PA",
-authDomain:"cyborg-play-1f8bd.firebaseapp.com",
-projectId:"cyborg-play-1f8bd",
-storageBucket:"cyborg-play-1f8bd.firebasestorage.app",
-messagingSenderId:"664963710789",
-appId:"1:664963710789:web:9b4c2b9bbee06b9b74482c"
-});
+firebase.initializeApp({apiKey:"AIzaSyBmk27oQc0dOIfpmiIE0gq_Q5lt99bT4PA",authDomain:"cyborg-play-1f8bd.firebaseapp.com",projectId:"cyborg-play-1f8bd",storageBucket:"cyborg-play-1f8bd.firebasestorage.app",messagingSenderId:"664963710789",appId:"1:664963710789:web:9b4c2b9bbee06b9b74482c"});
 const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN="tonyalcinda@gmail.com",WHATS="258844785208";
+const YT_KEY="AIzaSyAwWKc9ZpdE5qHen5wSQSC1q8oa7trqtSA";
 let user=null,current=null,extraDestaques=[],anunciantes=[],currentAd=null,adIndex=0;
 let isPremium=false,queue=[],queuePos=0,songsPlayed=0,inPlaylistMode=false,yt=null,adTimer=null;
 let reelQueue=[],reelPos=0,currentReel=null;
@@ -335,8 +273,7 @@ const videos=[
 {id:"1lDPRpXytD4",artist:"Mr Bow",title:"Mbilu Ya Mina",star:1},
 {id:"dqhkWABanvE",artist:"Lizha James",title:"Quem Te Mandou",star:1},
 {id:"h9HpK2MnhB0",artist:"Mr Bow",title:"Akuna Munwane"},
-{id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe"}
-];
+{id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe"}];
 const categorias=[
 {tipo:"musicas",nome:"Músicas de Moçambique",desc:"Mr Bow, Lizha James, Dama do Bling",busca:"musica mocambique mr bow lizha james dama do bling",cor:"linear-gradient(135deg,#003d22,#00a651)",icone:"MUSICA"},
 {tipo:"filmes",nome:"Filmes Moçambicanos",desc:"Cinema de Moçambique",busca:"filme mocambicano completo",cor:"linear-gradient(135deg,#111,#444)",icone:"FILME"},
@@ -345,369 +282,109 @@ const categorias=[
 {tipo:"videos",nome:"Comédia Moçambicana",desc:"Vídeos para rir",busca:"comedia mocambicana",cor:"linear-gradient(135deg,#4c1d95,#8b5cf6)",icone:"COMEDIA"},
 {tipo:"outros",nome:"Notícias de Moçambique",desc:"Atualidade",busca:"noticias mocambique hoje",cor:"linear-gradient(135deg,#0c4a6e,#0284c7)",icone:"NOTICIAS"},
 {tipo:"outros",nome:"Desporto",desc:"Futebol e mais",busca:"futebol mocambique mocambola",cor:"linear-gradient(135deg,#14532d,#22c55e)",icone:"DESPORTO"},
-{tipo:"outros",nome:"Novelas",desc:"Capítulos completos",busca:"novela capitulo completo",cor:"linear-gradient(135deg,#831843,#ec4899)",icone:"NOVELA"}
-];
+{tipo:"outros",nome:"Novelas",desc:"Capítulos completos",busca:"novela capitulo completo",cor:"linear-gradient(135deg,#831843,#ec4899)",icone:"NOVELA"}];
 const $=id=>document.getElementById(id);
 const thumb=v=>"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";
+const esc=s=>(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 function verSenha(){pass.type=pass.type==="password"?"text":"password"}
-function card(v){
-return '<article class="card" onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
-'<div class="thumb"><img src="'+thumb(v)+'"><span class="play"><i></i></span></div>'+
-'<h3>'+v.artist+'</h3><p>'+v.title+'</p></article>';
-}
-function gridItem(v){
-return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
-'<img loading="lazy" src="'+thumb(v)+'"><div><h3>'+v.artist+'</h3><p>'+v.title+'</p></div></article>';
-}
-function catItem(c){
-return '<article onclick="abrirBusca(\''+c.busca+'\')">'+
-'<div class="capa" style="background:'+c.cor+'">'+c.icone+'</div>'+
-'<div><h3>'+c.nome+'</h3><p>'+c.desc+'</p></div></article>';
-}
-function abrirBusca(texto){window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(texto),"_blank")}
-function mostrarCategorias(tipo){
-const lista=categorias.filter(c=>tipo==="tudo"||c.tipo===tipo);
-const musica=tipo==="tudo"||tipo==="musicas"?videos.concat(extraDestaques).map(gridItem).join(""):"";
-$("novidades").innerHTML=musica+lista.map(catItem).join("");
-}
-function filtrarCategoria(tipo,btn){
-document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));
-if(btn)btn.classList.add("act");
-mostrarCategorias(tipo);
-}
-function adImage(a){
-if(a.image)return a.image;
-const id=youtubeId(a.video||"");
-return id?"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg":"";
-}
-function showTopAd(){
-if(isPremium||!anunciantes.length){$("adTop").style.display="none";return}
-currentAd=anunciantes[adIndex%anunciantes.length];
-$("adTop").style.display="block";
-$("adTop").innerHTML=(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'')+
-'<div class="adInfo"><span class="tag">ANUNCIO</span><h3>'+currentAd.name+'</h3><p>'+(currentAd.desc||"")+'</p></div>';
-}
+function card(v){return '<article class="card" onclick=\'playVideo('+JSON.stringify(v)+')\'><div class="thumb"><img src="'+thumb(v)+'"><span class="play"><i></i></span></div><h3>'+esc(v.artist)+'</h3><p>'+esc(v.title)+'</p></article>'}
+function gridItem(v){return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'><img loading="lazy" src="'+thumb(v)+'"><div><h3>'+esc(v.title)+'</h3><p>'+esc(v.artist)+'</p></div></article>'}
+function catItem(c){return '<article onclick="searchTerm(\''+c.busca+'\')"><div class="capa" style="background:'+c.cor+'">'+c.icone+'</div><div><h3>'+c.nome+'</h3><p>'+c.desc+'</p></div></article>'}
+function searchTerm(texto){go("inicio");q.value=texto;toggleSearchBtn();searchVideos()}
+function mostrarCategorias(tipo){const lista=categorias.filter(c=>tipo==="tudo"||c.tipo===tipo);const musica=tipo==="tudo"||tipo==="musicas"?videos.concat(extraDestaques).map(gridItem).join(""):"";$("novidades").innerHTML=musica+lista.map(catItem).join("")}
+function filtrarCategoria(tipo,btn){document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");mostrarCategorias(tipo)}
+function adImage(a){if(a.image)return a.image;const id=youtubeId(a.video||"");return id?"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg":""}
+function showTopAd(){if(isPremium||!anunciantes.length){$("adTop").style.display="none";return}currentAd=anunciantes[adIndex%anunciantes.length];$("adTop").style.display="block";$("adTop").innerHTML=(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'')+'<div class="adInfo"><span class="tag">ANUNCIO</span><h3>'+esc(currentAd.name)+'</h3><p>'+esc(currentAd.desc||"")+'</p></div>'}
 setInterval(()=>{if(anunciantes.length){adIndex++;showTopAd()}},30000);
-function render(){
-$("destaques").innerHTML=extraDestaques.concat(videos.filter(v=>v.star)).slice(0,5).map(card).join("");
-const order=["Mr Bow","Dama do Bling","Lizha James"];
-$("artistas").innerHTML=order.map(name=>{
-const v=videos.find(x=>x.artist===name);
-return '<button class="circle" onclick="artistSearch(\''+name+'\')"><img src="'+thumb(v)+'"><span>'+name+'</span></button>';
-}).join("");
-mostrarCategorias("tudo");showTopAd();
-}
+function render(){$("destaques").innerHTML=extraDestaques.concat(videos.filter(v=>v.star)).slice(0,5).map(card).join("");const order=["Mr Bow","Dama do Bling","Lizha James"];$("artistas").innerHTML=order.map(name=>{const v=videos.find(x=>x.artist===name);return '<button class="circle" onclick="artistSearch(\''+name+'\')"><img src="'+thumb(v)+'"><span>'+name+'</span></button>'}).join("");mostrarCategorias("tudo");showTopAd()}
 async function loadData(){
-try{
-const s1=await db.collection("destaques").orderBy("createdAt","desc").get();
-extraDestaques=[];s1.forEach(d=>{const v=d.data();v.docId=d.id;extraDestaques.push(v)});
-}catch(e){}
-try{
-const s2=await db.collection("anunciantes").orderBy("createdAt","desc").get();
-anunciantes=[];s2.forEach(d=>{const v=d.data();v.docId=d.id;anunciantes.push(v)});
-}catch(e){}
-render();
-}
-function openAdvertiser(a){
-if(!a)return;
-currentAd=a;
-clearInterval(adTimer);$("adOverlay").classList.remove("on");closePlayer();
-$("advProfile").innerHTML=(adImage(a)?'<img src="'+adImage(a)+'">':'')+
-'<h2>'+a.name+'</h2><p>'+(a.desc||"")+'</p>'+
-'<button class="btn green" onclick="contactAdvertiser()">Falar no WhatsApp</button>'+
-(a.link?'<button class="btn" style="background:#111;color:#fff;border-radius:999px" onclick="window.open(\''+a.link+'\',\'_blank\')">Abrir Link</button>':'');
-go("anunciante");
-}
-function contactAdvertiser(){
-const num=(currentAd.whats||"").replace(/\D/g,"");
-const full=num.startsWith("258")?num:"258"+num;
-window.open("https://wa.me/"+full+"?text="+encodeURIComponent("Olá "+currentAd.name+", vi o teu anúncio no Cyborg Play e quero saber mais."),"_blank");
-}
-function artistSearch(name){go("inicio");q.value=name;toggleSearchBtn();searchVideos()}
-function toggleSearchBtn(){
-const has=q.value.trim().length>0;
-$("micBtn").style.display=has?"none":"flex";
-$("searchBtn").style.display=has?"flex":"none";
-}
+try{const s1=await db.collection("destaques").orderBy("createdAt","desc").get();extraDestaques=[];s1.forEach(d=>{const v=d.data();v.docId=d.id;extraDestaques.push(v)})}catch(e){}
+try{const s2=await db.collection("anunciantes").orderBy("createdAt","desc").get();anunciantes=[];s2.forEach(d=>{const v=d.data();v.docId=d.id;anunciantes.push(v)})}catch(e){}
+render()}
+function openAdvertiser(a){if(!a)return;currentAd=a;clearInterval(adTimer);$("adOverlay").classList.remove("on");closePlayer();$("advProfile").innerHTML=(adImage(a)?'<img src="'+adImage(a)+'">':'')+'<h2>'+esc(a.name)+'</h2><p>'+esc(a.desc||"")+'</p><button class="btn green" onclick="contactAdvertiser()">Falar no WhatsApp</button>'+(a.link?'<button class="btn" style="background:#111;color:#fff;border-radius:999px" onclick="window.open(\''+a.link+'\',\'_blank\')">Abrir Link</button>':'');go("anunciante")}
+function contactAdvertiser(){const num=(currentAd.whats||"").replace(/\D/g,"");const full=num.startsWith("258")?num:"258"+num;window.open("https://wa.me/"+full+"?text="+encodeURIComponent("Olá "+currentAd.name+", vi o teu anúncio no Cyborg Play e quero saber mais."),"_blank")}
+function artistSearch(name){searchTerm(name+" mocambique")}
+function toggleSearchBtn(){const has=q.value.trim().length>0;$("micBtn").style.display=has?"none":"flex";$("searchBtn").style.display=has?"flex":"none"}
 q.addEventListener("input",toggleSearchBtn);
-function searchVideos(){
-const t=q.value.toLowerCase().trim();
-if(!t){clearSearch();return}
-const found=videos.concat(extraDestaques).filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t));
+async function searchVideos(){
+const t=q.value.trim();if(!t){clearSearch();return}
 $("homeContent").style.display="none";$("searchResults").style.display="block";
+$("searchTitle").textContent="A pesquisar...";$("results").innerHTML="";$("noResult").innerHTML='<div class="empty">A procurar no YouTube...</div>';
+try{
+const url="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=24&regionCode=MZ&q="+encodeURIComponent(t)+"&key="+YT_KEY;
+const res=await fetch(url);const data=await res.json();
+if(data.error)throw new Error(data.error.message);
+const found=(data.items||[]).filter(i=>i.id&&i.id.videoId).map(i=>({id:i.id.videoId,artist:i.snippet.channelTitle,title:i.snippet.title}));
 $("searchTitle").textContent="Resultados: "+found.length;
 $("results").innerHTML=found.map(gridItem).join("");
-$("noResult").innerHTML='<div class="empty">Não encontraste?<br><br>'+
-'<button class="btn" style="background:#e30613;color:#fff;border-radius:999px" onclick="abrirBusca(q.value+\' mocambique\')">Ver mais no YouTube</button></div>';
-}
+$("noResult").innerHTML=found.length?"":'<div class="empty">Nada encontrado. Tenta outro nome.</div>';
+}catch(e){$("searchTitle").textContent="Resultados: 0";$("noResult").innerHTML='<div class="empty">A pesquisa falhou.<br>'+esc(e.message)+'</div>'}}
 function clearSearch(){q.value="";toggleSearchBtn();$("homeContent").style.display="block";$("searchResults").style.display="none"}
 q.addEventListener("keydown",e=>{if(e.key==="Enter")searchVideos()});
-function voiceSearch(){
-const R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R){q.focus();alert("Escreve o nome da música, filme ou vídeo.");return}
-const r=new R();r.lang="pt-PT";
-r.onresult=e=>{q.value=e.results[0][0].transcript;toggleSearchBtn();searchVideos()};r.start();
-}
+function voiceSearch(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){q.focus();alert("Escreve o nome da música, filme ou vídeo.");return}const r=new R();r.lang="pt-PT";r.onresult=e=>{q.value=e.results[0][0].transcript;toggleSearchBtn();searchVideos()};r.start()}
 function onYouTubeIframeAPIReady(){}
-function playVideo(v){
-current=v;inPlaylistMode=false;$("nextBtn").style.display="none";
-$("playerTitle").textContent=v.artist+" - "+v.title;
-$("player").classList.add("on");
-if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}
-else{
-yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1},
-events:{onStateChange:onPlayerState}});
-}
-}
-function onPlayerState(e){
-if(e.data===YT.PlayerState.ENDED&&inPlaylistMode)nextSong();
-}
-function playPlaylist(){
-queue=getPlaylist();
-if(!queue.length){alert("A Playlist está vazia. Adiciona músicas primeiro.");return}
-queuePos=0;songsPlayed=0;inPlaylistMode=true;
-playQueueSong();
-}
-function playQueueSong(){
-const v=queue[queuePos];
-if(!v){closePlayer();alert("Fim da Playlist.");return}
-current=v;$("nextBtn").style.display="block";
-$("playerTitle").textContent=(queuePos+1)+"/"+queue.length+" - "+v.artist+" - "+v.title;
-$("player").classList.add("on");
-if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}
-else{
-yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1},
-events:{onStateChange:onPlayerState}});
-}
-}
-function nextSong(){
-songsPlayed++;queuePos++;
-if(queuePos>=queue.length){closePlayer();alert("Fim da Playlist.");return}
-if(!isPremium&&anunciantes.length&&songsPlayed%3===0){showAd()}
-else playQueueSong();
-}
-function showAd(){
-currentAd=anunciantes[Math.floor(Math.random()*anunciantes.length)];
-if(yt&&yt.pauseVideo)yt.pauseVideo();
-const vid=youtubeId(currentAd.video||"");
-$("adMedia").innerHTML=vid?
-'<iframe src="https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0&playsinline=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>':
-(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'');
-$("adName").textContent=currentAd.name;
-$("adDesc").textContent=currentAd.desc||"";
-$("adOverlay").classList.add("on");
-let sec=30;$("adCount").textContent="Anúncio: "+sec+"s";
-clearInterval(adTimer);
-adTimer=setInterval(()=>{
-sec--;$("adCount").textContent="Anúncio: "+sec+"s";
-if(sec<=0){clearInterval(adTimer);$("adOverlay").classList.remove("on");$("adMedia").innerHTML="";playQueueSong()}
-},1000);
-}
-function closePlayer(){
-inPlaylistMode=false;clearInterval(adTimer);$("adOverlay").classList.remove("on");
-if(yt&&yt.stopVideo)yt.stopVideo();
-$("player").classList.remove("on");
-}
+function playVideo(v){current=v;inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1},events:{onStateChange:onPlayerState}})}}
+function onPlayerState(e){if(e.data===YT.PlayerState.ENDED&&inPlaylistMode)nextSong()}
+function playPlaylist(){queue=getPlaylist();if(!queue.length){alert("A Playlist está vazia. Adiciona músicas primeiro.");return}queuePos=0;songsPlayed=0;inPlaylistMode=true;playQueueSong()}
+function playQueueSong(){const v=queue[queuePos];if(!v){closePlayer();alert("Fim da Playlist.");return}current=v;$("nextBtn").style.display="block";$("playerTitle").textContent=(queuePos+1)+"/"+queue.length+" - "+v.artist+" - "+v.title;$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1},events:{onStateChange:onPlayerState}})}}
+function nextSong(){songsPlayed++;queuePos++;if(queuePos>=queue.length){closePlayer();alert("Fim da Playlist.");return}if(!isPremium&&anunciantes.length&&songsPlayed%3===0){showAd()}else playQueueSong()}
+function showAd(){currentAd=anunciantes[Math.floor(Math.random()*anunciantes.length)];if(yt&&yt.pauseVideo)yt.pauseVideo();const vid=youtubeId(currentAd.video||"");$("adMedia").innerHTML=vid?'<iframe src="https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0&playsinline=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>':(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'');$("adName").textContent=currentAd.name;$("adDesc").textContent=currentAd.desc||"";$("adOverlay").classList.add("on");let sec=30;$("adCount").textContent="Anúncio: "+sec+"s";clearInterval(adTimer);adTimer=setInterval(()=>{sec--;$("adCount").textContent="Anúncio: "+sec+"s";if(sec<=0){clearInterval(adTimer);$("adOverlay").classList.remove("on");$("adMedia").innerHTML="";playQueueSong()}},1000)}
+function closePlayer(){inPlaylistMode=false;clearInterval(adTimer);$("adOverlay").classList.remove("on");if(yt&&yt.stopVideo)yt.stopVideo();$("player").classList.remove("on")}
 function playlistKey(){return "playlist_"+(user?user.email:"guest")}
 function getPlaylist(){return JSON.parse(localStorage.getItem(playlistKey())||"[]")}
-function savePlaylist(p){
-localStorage.setItem(playlistKey(),JSON.stringify(p));
-if(user)db.collection("users").doc(user.uid).set({playlist:p},{merge:true}).catch(()=>{});
-renderPlaylist();
-}
-function addToPlaylist(){
-let p=getPlaylist();
-if(!p.find(v=>v.id===current.id))p.unshift(current);
-savePlaylist(p);$("addPlay").textContent="Guardado na Playlist";
-setTimeout(()=>$("addPlay").textContent="Adicionar à Playlist",1500);
-}
+function savePlaylist(p){localStorage.setItem(playlistKey(),JSON.stringify(p));if(user)db.collection("users").doc(user.uid).set({playlist:p},{merge:true}).catch(()=>{});renderPlaylist()}
+function addToPlaylist(){let p=getPlaylist();if(!p.find(v=>v.id===current.id))p.unshift(current);savePlaylist(p);$("addPlay").textContent="Guardado na Playlist";setTimeout(()=>$("addPlay").textContent="Adicionar à Playlist",1500)}
 function removeVideo(id){savePlaylist(getPlaylist().filter(v=>v.id!==id))}
-function renderPlaylist(){
-const p=getPlaylist();
-$("playlistCount").textContent=p.length+" vídeos - Atualizada hoje";
-$("playlistItems").innerHTML=p.length?p.map(v=>
-'<div class="playItem" onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
-'<img src="'+thumb(v)+'"><div><b>'+v.artist+'</b><p>'+v.title+'</p></div>'+
-'<button onclick="event.stopPropagation();removeVideo(\''+v.id+'\')">Remover</button></div>').join("")
-:'<div class="empty">A Playlist está vazia. Abre um vídeo e adiciona.</div>';
-}
+function renderPlaylist(){const p=getPlaylist();$("playlistCount").textContent=p.length+" vídeos - Atualizada hoje";$("playlistItems").innerHTML=p.length?p.map(v=>'<div class="playItem" onclick=\'playVideo('+JSON.stringify(v)+')\'><img src="'+thumb(v)+'"><div><b>'+esc(v.title)+'</b><p>'+esc(v.artist)+'</p></div><button onclick="event.stopPropagation();removeVideo(\''+v.id+'\')">Remover</button></div>').join(""):'<div class="empty">A Playlist está vazia. Abre um vídeo e adiciona.</div>'}
 function reelsKey(){return "reels_"+(user?user.email:"guest")}
 function getReels(){return JSON.parse(localStorage.getItem(reelsKey())||"[]")}
-function saveReels(p){
-localStorage.setItem(reelsKey(),JSON.stringify(p));
-if(user)db.collection("users").doc(user.uid).set({reels:p},{merge:true}).catch(()=>{});
-renderReels();
-}
-function addReel(){
-const link=$("reelLink").value.trim();
-if(!link.includes("facebook.com")&&!link.includes("fb.watch")&&!link.includes("instagram.com")){
-alert("Cola um link válido do Facebook ou Instagram.");return;
-}
-const tipo=link.includes("instagram.com")?"Instagram":"Facebook";
-let p=getReels();
-p.unshift({link:link,title:$("reelTitle").value.trim()||"Vídeo do "+tipo,tipo:tipo});
-saveReels(p);
-$("reelLink").value="";$("reelTitle").value="";
-alert("Guardado na Playlist de Reels.");
-}
+function saveReels(p){localStorage.setItem(reelsKey(),JSON.stringify(p));if(user)db.collection("users").doc(user.uid).set({reels:p},{merge:true}).catch(()=>{});renderReels()}
+function addReel(){const link=$("reelLink").value.trim();if(!link.includes("facebook.com")&&!link.includes("fb.watch")&&!link.includes("instagram.com")){alert("Cola um link válido do Facebook ou Instagram.");return}const tipo=link.includes("instagram.com")?"Instagram":"Facebook";let p=getReels();p.unshift({link:link,title:$("reelTitle").value.trim()||"Vídeo do "+tipo,tipo:tipo});saveReels(p);$("reelLink").value="";$("reelTitle").value="";alert("Guardado na Playlist de Reels.")}
 function removeReel(i){let p=getReels();p.splice(i,1);saveReels(p)}
-function renderReels(){
-const p=getReels();
-$("reelItems").innerHTML=p.length?p.map((r,i)=>
-'<div class="playItem" onclick="playReelAt('+i+')">'+
-'<div class="reelCover '+(r.tipo==="Instagram"?"ig":"fb")+'">'+r.tipo+'</div>'+
-'<div><b>'+r.title+'</b><p>'+r.tipo+'</p></div>'+
-'<button onclick="event.stopPropagation();removeReel('+i+')">Remover</button></div>').join("")
-:'<div class="empty">Ainda não tens Reels. Cola um link do Facebook ou Instagram acima.</div>';
-}
-function reelEmbed(r){
-if(r.tipo==="Instagram"){
-const m=r.link.match(/instagram\.com\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
-if(m)return "https://www.instagram.com/reel/"+m[1]+"/embed/";
-return r.link;
-}
-return "https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(r.link)+"&show_text=false&width=400";
-}
-function playReels(){
-reelQueue=getReels();
-if(!reelQueue.length){alert("A Playlist de Reels está vazia.");return}
-reelPos=0;showReel();
-}
+function renderReels(){const p=getReels();$("reelItems").innerHTML=p.length?p.map((r,i)=>'<div class="playItem" onclick="playReelAt('+i+')"><div class="reelCover '+(r.tipo==="Instagram"?"ig":"fb")+'">'+r.tipo+'</div><div><b>'+esc(r.title)+'</b><p>'+r.tipo+'</p></div><button onclick="event.stopPropagation();removeReel('+i+')">Remover</button></div>').join(""):'<div class="empty">Ainda não tens Reels. Cola um link do Facebook ou Instagram acima.</div>'}
+function reelEmbed(r){if(r.tipo==="Instagram"){const m=r.link.match(/instagram\.com\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);if(m)return "https://www.instagram.com/reel/"+m[1]+"/embed/";return r.link}return "https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(r.link)+"&show_text=false&width=400"}
+function playReels(){reelQueue=getReels();if(!reelQueue.length){alert("A Playlist de Reels está vazia.");return}reelPos=0;showReel()}
 function playReelAt(i){reelQueue=getReels();reelPos=i;showReel()}
-function showReel(){
-currentReel=reelQueue[reelPos];
-if(!currentReel){closeReel();alert("Fim dos Reels.");return}
-$("reelPlayerTitle").textContent=(reelPos+1)+"/"+reelQueue.length+" - "+currentReel.title;
-$("reelFrame").innerHTML='<iframe src="'+reelEmbed(currentReel)+'" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen scrolling="no"></iframe>';
-$("reelPlayer").classList.add("on");
-}
+function showReel(){currentReel=reelQueue[reelPos];if(!currentReel){closeReel();alert("Fim dos Reels.");return}$("reelPlayerTitle").textContent=(reelPos+1)+"/"+reelQueue.length+" - "+currentReel.title;$("reelFrame").innerHTML='<iframe src="'+reelEmbed(currentReel)+'" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen scrolling="no"></iframe>';$("reelPlayer").classList.add("on")}
 function nextReel(){reelPos++;showReel()}
 function openCurrentReel(){if(currentReel)window.open(currentReel.link,"_blank")}
 function closeReel(){$("reelFrame").innerHTML="";$("reelPlayer").classList.remove("on")}
-function go(id,btn){
-document.querySelectorAll("main.screen").forEach(s=>s.classList.remove("on"));
-$(id).classList.add("on");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));
-if(btn)btn.classList.add("act");
-else{
-const map={inicio:0,explorar:1,reels:2,playlist:3,perfil:4,anunciante:0};
-document.querySelectorAll("nav button")[map[id]].classList.add("act");
-}
-window.scrollTo({top:0,behavior:"smooth"});
-if(id==="playlist")renderPlaylist();
-if(id==="reels")renderReels();
-}
+function go(id,btn){document.querySelectorAll("main.screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");else{const map={inicio:0,explorar:1,reels:2,playlist:3,perfil:4,anunciante:0};document.querySelectorAll("nav button")[map[id]].classList.add("act")}window.scrollTo({top:0,behavior:"smooth"});if(id==="playlist")renderPlaylist();if(id==="reels")renderReels()}
 function whats(texto){window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto),"_blank")}
 function premium(){whats("Olá António, paguei o Cyborg Premium de 50 MT por M-Pesa. O meu e-mail é "+(user?user.email:""))}
 function anunciarMusica(){whats("Olá, quero pôr a minha música/vídeo nos Destaques do Cyborg Play.\n\nNome do artista:\nNome da música/vídeo:\nLink da música/vídeo:")}
 function anunciarNegocio(){whats("Olá, quero anunciar o meu negócio no Cyborg Play.\n\nNome do negócio:\nO que vendo:\nLink ou foto do anúncio:")}
-function erro(e){
-const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"Senha incorreta.","auth/user-not-found":"Este e-mail não tem conta. Clica em Criar conta nova.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google.","auth/unauthorized-domain":"Domínio não autorizado no Firebase."};
-$("msg").textContent=(m[e.code]||"Não foi possível entrar.")+" ("+e.code+")";
-}
+function erro(e){const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"Senha incorreta.","auth/user-not-found":"Este e-mail não tem conta. Clica em Criar conta nova.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google.","auth/unauthorized-domain":"Domínio não autorizado no Firebase."};$("msg").textContent=(m[e.code]||"Não foi possível entrar.")+" ("+e.code+")"}
 function loginGoogle(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(erro)}
 function loginEmail(){auth.signInWithEmailAndPassword(email.value.trim(),pass.value).catch(erro)}
 function createEmail(){auth.createUserWithEmailAndPassword(email.value.trim(),pass.value).catch(erro)}
-function forgotPass(){
-if(!email.value.trim()){$("msg").textContent="Escreve o teu e-mail primeiro.";return}
-auth.sendPasswordResetEmail(email.value.trim())
-.then(()=>$("msg").textContent="Enviámos um e-mail para recuperares a senha.").catch(erro);
-}
+function forgotPass(){if(!email.value.trim()){$("msg").textContent="Escreve o teu e-mail primeiro.";return}auth.sendPasswordResetEmail(email.value.trim()).then(()=>$("msg").textContent="Enviámos um e-mail para recuperares a senha.").catch(erro)}
 function logout(){auth.signOut()}
-function youtubeId(link){
-const m=(link||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
-return m?m[1]:((link||"").trim().length===11?link.trim():"");
-}
-async function addDestaque(){
-const id=youtubeId($("dLink").value);
-if(!id){alert("Link do YouTube inválido.");return}
-try{
-await db.collection("destaques").add({id:id,artist:$("dArtist").value.trim()||"Artista",
-title:$("dTitle").value.trim()||"Sem título",createdAt:new Date()});
-await loadData();loadAdmin();alert("Adicionado aos Destaques.");
-}catch(e){alert("Sem permissão. Publica as Rules no Firestore.")}
-}
-async function removeDestaque(docId){
-if(!confirm("Remover dos Destaques?"))return;
-try{await db.collection("destaques").doc(docId).delete();await loadData();loadAdmin();}
-catch(e){alert("Sem permissão.")}
-}
-async function addAnunciante(){
-if(!$("aName").value.trim()||!$("aWhats").value.trim()){alert("Preenche nome e WhatsApp do anunciante.");return}
-try{
-await db.collection("anunciantes").add({
-name:$("aName").value.trim(),desc:$("aDesc").value.trim(),
-whats:$("aWhats").value.trim(),image:$("aImage").value.trim(),
-video:$("aVideo").value.trim(),link:$("aLink").value.trim(),createdAt:new Date()});
-await loadData();loadAdmin();alert("Anunciante adicionado.");
-}catch(e){alert("Sem permissão. Publica as Rules dos anunciantes no Firestore.")}
-}
-async function removeAnunciante(docId){
-if(!confirm("Remover este anunciante?"))return;
-try{await db.collection("anunciantes").doc(docId).delete();await loadData();loadAdmin();}
-catch(e){alert("Sem permissão.")}
-}
-async function togglePremium(uid,atual){
-try{await db.collection("users").doc(uid).set({premium:!atual},{merge:true});loadAdmin();}
-catch(e){alert("Sem permissão.")}
-}
+function youtubeId(link){const m=(link||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);return m?m[1]:((link||"").trim().length===11?link.trim():"")}
+async function addDestaque(){const id=youtubeId($("dLink").value);if(!id){alert("Link do YouTube inválido.");return}try{await db.collection("destaques").add({id:id,artist:$("dArtist").value.trim()||"Artista",title:$("dTitle").value.trim()||"Sem título",createdAt:new Date()});await loadData();loadAdmin();alert("Adicionado aos Destaques.")}catch(e){alert("Sem permissão. Publica as Rules no Firestore.")}}
+async function removeDestaque(docId){if(!confirm("Remover dos Destaques?"))return;try{await db.collection("destaques").doc(docId).delete();await loadData();loadAdmin()}catch(e){alert("Sem permissão.")}}
+async function addAnunciante(){if(!$("aName").value.trim()||!$("aWhats").value.trim()){alert("Preenche nome e WhatsApp do anunciante.");return}try{await db.collection("anunciantes").add({name:$("aName").value.trim(),desc:$("aDesc").value.trim(),whats:$("aWhats").value.trim(),image:$("aImage").value.trim(),video:$("aVideo").value.trim(),link:$("aLink").value.trim(),createdAt:new Date()});await loadData();loadAdmin();alert("Anunciante adicionado.")}catch(e){alert("Sem permissão. Publica as Rules dos anunciantes no Firestore.")}}
+async function removeAnunciante(docId){if(!confirm("Remover este anunciante?"))return;try{await db.collection("anunciantes").doc(docId).delete();await loadData();loadAdmin()}catch(e){alert("Sem permissão.")}}
+async function togglePremium(uid,atual){try{await db.collection("users").doc(uid).set({premium:!atual},{merge:true});loadAdmin()}catch(e){alert("Sem permissão.")}}
 async function loadAdmin(){
-let html='<div class="adminBox"><h2>Painel Admin - Privado</h2>'+
-'<p style="margin:14px 0 6px"><b>Adicionar aos Destaques</b></p>'+
-'<input id="dArtist" placeholder="Nome do artista">'+
-'<input id="dTitle" placeholder="Nome da música ou vídeo">'+
-'<input id="dLink" placeholder="Link do YouTube">'+
-'<button class="addBtn" onclick="addDestaque()">Adicionar aos Destaques</button>';
-extraDestaques.forEach(v=>{
-html+='<div class="playItem"><img src="'+thumb(v)+'"><div><b>'+v.artist+'</b><p>'+v.title+'</p></div>'+
-'<button onclick="removeDestaque(\''+v.docId+'\')">Remover</button></div>';
-});
-html+='<p style="margin:22px 0 6px"><b>Adicionar Anunciante Pago</b></p>'+
-'<input id="aName" placeholder="Nome do negócio">'+
-'<input id="aDesc" placeholder="O que vende">'+
-'<input id="aWhats" placeholder="WhatsApp do anunciante. Ex: 84xxxxxxx">'+
-'<input id="aImage" placeholder="Link da foto do anúncio (opcional)">'+
-'<input id="aVideo" placeholder="Link do vídeo no YouTube (opcional)">'+
-'<input id="aLink" placeholder="Link do perfil/site (opcional)">'+
-'<button class="addBtn" onclick="addAnunciante()">Adicionar Anunciante</button>';
-anunciantes.forEach(a=>{
-html+='<div class="playItem">'+(adImage(a)?'<img src="'+adImage(a)+'">':'')+
-'<div><b>'+a.name+'</b><p>'+(a.whats||"")+'</p></div>'+
-'<button onclick="removeAnunciante(\''+a.docId+'\')">Remover</button></div>';
-});
+let html='<div class="adminBox"><h2>Painel Admin - Privado</h2><p style="margin:14px 0 6px"><b>Adicionar aos Destaques</b></p><input id="dArtist" placeholder="Nome do artista"><input id="dTitle" placeholder="Nome da música ou vídeo"><input id="dLink" placeholder="Link do YouTube"><button class="addBtn" onclick="addDestaque()">Adicionar aos Destaques</button>';
+extraDestaques.forEach(v=>{html+='<div class="playItem"><img src="'+thumb(v)+'"><div><b>'+esc(v.artist)+'</b><p>'+esc(v.title)+'</p></div><button onclick="removeDestaque(\''+v.docId+'\')">Remover</button></div>'});
+html+='<p style="margin:22px 0 6px"><b>Adicionar Anunciante Pago</b></p><input id="aName" placeholder="Nome do negócio"><input id="aDesc" placeholder="O que vende"><input id="aWhats" placeholder="WhatsApp do anunciante. Ex: 84xxxxxxx"><input id="aImage" placeholder="Link da foto do anúncio (opcional)"><input id="aVideo" placeholder="Link do vídeo no YouTube (opcional)"><input id="aLink" placeholder="Link do perfil/site (opcional)"><button class="addBtn" onclick="addAnunciante()">Adicionar Anunciante</button>';
+anunciantes.forEach(a=>{html+='<div class="playItem">'+(adImage(a)?'<img src="'+adImage(a)+'">':'')+'<div><b>'+esc(a.name)+'</b><p>'+esc(a.whats||"")+'</p></div><button onclick="removeAnunciante(\''+a.docId+'\')">Remover</button></div>'});
 html+='</div>';
-try{
-const snap=await db.collection("users").get();
-html+='<div class="adminBox"><div class="price">'+snap.size+'</div><p>utilizadores cadastrados</p></div>';
-snap.forEach(d=>{const u=d.data();
-html+='<div class="playItem"><div><b>'+(u.name||"Sem nome")+'</b><p>'+(u.email||"")+(u.premium?' - PREMIUM':'')+'</p></div>'+
-'<button style="background:'+(u.premium?'#e30613':'#009e4d')+'" onclick="togglePremium(\''+d.id+'\','+!!u.premium+')">'+(u.premium?'Tirar Premium':'Dar Premium')+'</button></div>'});
-}catch(e){}
-$("adminPanel").innerHTML=html;
-}
+try{const snap=await db.collection("users").get();html+='<div class="adminBox"><div class="price">'+snap.size+'</div><p>utilizadores cadastrados</p></div>';snap.forEach(d=>{const u=d.data();html+='<div class="playItem"><div><b>'+esc(u.name||"Sem nome")+'</b><p>'+esc(u.email||"")+(u.premium?' - PREMIUM':'')+'</p></div><button style="background:'+(u.premium?'#e30613':'#009e4d')+'" onclick="togglePremium(\''+d.id+'\','+!!u.premium+')">'+(u.premium?'Tirar Premium':'Dar Premium')+'</button></div>'})}catch(e){}
+$("adminPanel").innerHTML=html}
 auth.onAuthStateChanged(async u=>{
 user=u;setTimeout(()=>$("splash").style.display="none",1000);
 if(u){
 $("login").classList.remove("on");$("app").style.display="block";$("nav").classList.add("on");
-$("userName").textContent=u.displayName||"Utilizador Cyborg";
-$("userEmail").textContent=u.email;
+$("userName").textContent=u.displayName||"Utilizador Cyborg";$("userEmail").textContent=u.email;
 $("adminTag").textContent=u.email===ADMIN?"ADMINISTRADOR":"";
 $("avatar").textContent=(u.displayName||u.email||"C")[0].toUpperCase();
-try{
-const doc=await db.collection("users").doc(u.uid).get();
-if(doc.exists){
-isPremium=!!doc.data().premium;
-if(doc.data().playlist)localStorage.setItem(playlistKey(),JSON.stringify(doc.data().playlist));
-if(doc.data().reels)localStorage.setItem(reelsKey(),JSON.stringify(doc.data().reels));
-}
-await db.collection("users").doc(u.uid).set({name:u.displayName||"",email:u.email,lastLogin:new Date()},{merge:true});
-}catch(e){}
+try{const doc=await db.collection("users").doc(u.uid).get();if(doc.exists){isPremium=!!doc.data().premium;if(doc.data().playlist)localStorage.setItem(playlistKey(),JSON.stringify(doc.data().playlist));if(doc.data().reels)localStorage.setItem(reelsKey(),JSON.stringify(doc.data().reels))}await db.collection("users").doc(u.uid).set({name:u.displayName||"",email:u.email,lastLogin:new Date()},{merge:true})}catch(e){}
 await loadData();renderPlaylist();renderReels();
 if(u.email===ADMIN)loadAdmin();else $("adminPanel").innerHTML="";
-}else{
-$("app").style.display="none";$("nav").classList.remove("on");$("login").classList.add("on");
-}
-});
+}else{$("app").style.display="none";$("nav").classList.remove("on");$("login").classList.add("on")}});
 render();
 </script>
 </body>
