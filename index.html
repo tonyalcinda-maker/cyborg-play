@@ -6,84 +6,200 @@
 <title>Cyborg Play</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#fff;color:#111;margin:0;padding:24px}
+body{font-family:Arial,sans-serif;background:#fff;color:#111;margin:0;padding:20px;min-height:100vh}
 .hidden{display:none}
-.logo{width:220px;max-width:80%;display:block;margin:20px auto}
-input,button{width:100%;padding:16px;margin:8px 0;border-radius:14px;font-size:16px}
-input{border:1px solid #ddd;background:#fafafa}
+button,input,select{width:100%;padding:16px;margin:8px 0;border-radius:16px;font-size:16px}
 button{border:0;font-weight:bold;cursor:pointer;background:#111;color:#fff}
-.verde{background:linear-gradient(90deg,#00c853,#64dd17);color:#fff;border-radius:30px}
+input,select{border:1px solid #e3e3e3;background:#fcfcfc}
+a{color:#00a651;text-decoration:none}
+.centro{text-align:center}
+.logo{width:300px;max-width:88%;display:block;margin:24px auto 4px}
+.slogan{text-align:center;margin:0 0 30px}
+.google{background:#fff;border:1px solid #e3e3e3;color:#111;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.g{font-weight:900;background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;color:transparent;font-size:20px}
+.divisor{display:flex;align-items:center;gap:14px;color:#777;margin:16px 0}
+.divisor::before,.divisor::after{content:"";flex:1;height:1px;background:#e5e5e5}
+.campo{position:relative}
+.campo span{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
+.campo input{padding-left:48px}
+.olho{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:auto;background:none;padding:8px;margin:0}
+.esqueci{text-align:right;font-size:14px}
+.verde{background:linear-gradient(90deg,#00b248,#64dd17);color:#fff;border-radius:30px}
 .vermelho{background:#e50914;color:#fff}
-.google{background:#fff;border:1px solid #ddd;color:#111}
-.link{background:none;color:#e50914}
+.link{background:none;color:#e50914;font-size:19px}
 .card{background:#f7f7f7;padding:16px;margin:10px 0;border-radius:14px}
 .card img{width:100%;border-radius:10px}
-.topo{display:flex;justify-content:space-between;align-items:center}
-a{color:#00a651;text-decoration:none;font-size:14px}
-.centro{text-align:center}
+.topoApp{display:flex;justify-content:space-between;align-items:center}
+.logoTopo{width:165px}
+.iconeTopo{background:#f2f2f2;border-radius:50%;padding:11px}
+.premium{background:linear-gradient(120deg,#f6d365,#d4af37,#f9e29c);border-radius:20px;padding:18px;display:flex;justify-content:space-between;align-items:end;margin:16px 0}
+.premium h2{margin:0;font-size:29px}
+.premium p{margin:4px 0}
+.premium button{width:auto;background:#222;border-radius:12px;padding:12px 15px}
+.mpesa{background:#fff;color:#e50914;border-radius:20px;padding:3px 10px;font-weight:bold}
+.busca{display:flex;gap:8px;align-items:center}
+.busca input{border-radius:30px}
+.busca button{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#00c853,#e50914);margin:0;flex:none}
+.tituloSecao{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.filaVideos{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.video{min-width:150px;max-width:150px}
+.miniatura{position:relative}
+.miniatura img{width:150px;height:92px;object-fit:cover;border-radius:14px;background:#ddd}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e50914;color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+.video h4{margin:8px 0 2px;font-size:14px}
+.video p{margin:0;color:#777;font-size:12px}
+.filaArtistas{display:flex;gap:22px;overflow-x:auto;text-align:center}
+.artista img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #00c853;background:#ddd}
+.artista p{margin:6px 0;font-size:13px;font-weight:bold}
+.minhaPlaylist{display:flex;gap:14px;align-items:center;border:1px solid #eee;border-radius:18px;padding:14px;margin-top:20px}
+.capaPlaylist{background:linear-gradient(135deg,#111,#00c853);color:#fff;border-radius:14px;padding:24px 16px}
+.minhaPlaylist h3{margin:0}
+.minhaPlaylist p{margin:4px 0;color:#777;font-size:13px}
+.minhaPlaylist button{width:auto;background:#00c853;border-radius:20px;padding:8px 14px;margin:0}
+.aba,.abaP{padding-bottom:95px}
+.menu{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;z-index:10}
+.menu button{flex:1;background:none;color:#666;font-size:12px;border-radius:0;margin:0;padding:10px 2px}
+.menu button.ativo{color:#00a651}
+label{font-size:14px;color:#555}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
-<div id="login" class="centro">
+<div id="login">
   <img class="logo" src="logo.png" alt="Cyborg Play">
-  <button id="btnGoogle" class="google">Continuar com Google</button>
-  <p>ou</p>
-  <input id="email" type="email" placeholder="E-mail">
-  <input id="senha" type="password" placeholder="Senha">
-  <div style="text-align:right"><a href="#" id="btnEsqueci">Esqueci a minha senha</a></div>
-  <button id="btnLogin" class="verde">Entrar</button>
-  <p>Ainda não tens conta?</p>
+  <p class="slogan">Faça playlist dos teus vídeos favoritos</p>
+  <button id="btnGoogle" class="google"><span class="g">G</span>&nbsp; Continuar com Google</button>
+  <div class="divisor">ou</div>
+  <div class="campo"><span>✉️</span><input id="email" type="email" placeholder="E-mail"></div>
+  <div class="campo"><span>🔒</span><input id="senha" type="password" placeholder="Senha">
+    <button class="olho" id="btnOlho" type="button">👁️</button></div>
+  <div class="esqueci"><a href="#" id="btnEsqueci">Esqueci a minha senha</a></div>
+  <button id="btnLogin" class="verde">Entrar →</button>
+  <p class="centro" style="margin-top:32px">Ainda não tens conta?</p>
   <button id="btnCriar" class="link">Criar conta nova</button>
 </div>
 
-<!-- PAINEL PÚBLICO -->
 <div id="publico" class="hidden">
-  <div class="topo">
-    <h2>Cyborg Play</h2>
-    <button style="width:auto" onclick="sair()">Sair</button>
-  </div>
+  <section class="abaP" id="abaP-inicio">
+    <div class="topoApp"><span class="iconeTopo">👤</span>
+      <img src="logo.png" class="logoTopo" alt="Cyborg Play"><span class="iconeTopo">🔔</span></div>
+    <div class="premium">
+      <div><small>👑</small><h2>PREMIUM</h2><p><b>50 MT</b> / mês</p>
+        <p><span class="mpesa">M-Pesa</span> <b>844785208</b><br>António</p></div>
+      <button class="btnPremium">Aderir Agora &gt;</button>
+    </div>
+    <div class="busca"><input id="pesquisaTopo" placeholder="🔎 Pesquisar no YouTube...">
+      <button id="btnVoz" type="button">🎤</button></div>
+    <div class="tituloSecao"><h3>🔥 Destaques - Novidades</h3>
+      <a href="#" id="btnMais">Ver tudo &gt;</a></div>
+    <div style="display:flex;gap:8px">
+      <button class="filtro verde" data-tipo="todos">Todos</button>
+      <button class="filtro" data-tipo="video">🎬 Vídeos</button>
+      <button class="filtro" data-tipo="musica">🎵 Músicas</button>
+    </div>
+    <div id="lista" class="filaVideos"></div>
+    <div class="tituloSecao"><h3>Artistas</h3>
+      <a href="#" id="btnTodosArtistas">Ver todos &gt;</a></div>
+    <div id="filaArtistas" class="filaArtistas"></div>
+    <div class="minhaPlaylist"><div class="capaPlaylist">🎵▶</div>
+      <div><h3>A minha Playlist</h3><p id="totalPlaylist">0 playlists</p>
+      <button id="btnVerPlaylist">+ Ver Playlist &gt;</button></div></div>
+    <div id="anuncio" class="card centro">Publicidade</div>
+  </section>
 
-  <input id="pesquisa" placeholder="Pesquisar artista...">
+  <section class="abaP hidden" id="abaP-explorar">
+    <h3>Explorar</h3>
+    <input id="pesquisa" placeholder="Pesquisar artista, vídeo ou música...">
+    <div id="listaPesquisa" class="filaVideos"></div>
+  </section>
 
-  <h3>⭐ Destaques</h3>
-  <div id="lista"></div>
-  <button id="btnMais" class="verde">Ver mais</button>
+  <section class="abaP hidden" id="abaP-playlists">
+    <h3>As minhas Playlists</h3>
+    <input id="nomePlaylist" placeholder="Nome da playlist">
+    <button id="btnPlaylist" class="verde">Criar playlist</button>
+    <div id="listaPlaylists"></div>
+  </section>
 
-  <div class="card centro">
-    <h3>Queres estar nos Destaques?</h3>
-    <p>Paga por M-Pesa e manda o comprovativo.</p>
-    <button id="btnDestaque" class="vermelho">Quero Destaque</button>
-  </div>
+  <section class="abaP hidden" id="abaP-perfil">
+    <h3>Perfil</h3>
+    <div class="card" id="meuEmail"></div>
+    <div class="card centro">
+      <h3>🎬 Queres o teu vídeo ou música nos Destaques?</h3>
+      <p>1. Fala comigo no WhatsApp<br>2. Paga por M-Pesa <b>844785208</b> (António)<br>
+      3. Envia o pedido aqui na app e aguarda aprovação</p>
+      <button id="btnWhatsDestaque" class="verde">💬 Falar no WhatsApp</button>
+      <button id="btnWhatsPub">📣 Publicidade: falar no WhatsApp</button>
+    </div>
+    <div class="card">
+      <h3>🎵 Pedir Destaque</h3>
+      <input id="pedNome" placeholder="Teu nome de artista">
+      <input id="pedTitulo" placeholder="Título do vídeo ou música">
+      <select id="pedTipo"><option value="video">🎬 Vídeo</option>
+        <option value="musica">🎵 Música</option></select>
+      <input id="pedFoto" placeholder="Link da foto">
+      <input id="pedLink" placeholder="Link do vídeo ou música">
+      <button id="btnPedirDestaque" class="verde">Enviar pedido de Destaque</button>
+    </div>
+    <div class="card">
+      <h3>📣 Pedir Publicidade</h3>
+      <input id="pubEmpresa" placeholder="Nome da empresa">
+      <input id="pubImagem" placeholder="Link da imagem do anúncio">
+      <input id="pubLink" placeholder="Link para onde o anúncio leva">
+      <input id="pubDias" type="number" placeholder="Quantos dias">
+      <button id="btnPedirPub" class="vermelho">Enviar pedido de Publicidade</button>
+    </div>
+    <div class="card centro"><h3>Premium</h3><p>50 MT / mês, sem publicidades.</p>
+      <button class="btnPremium verde">Ser Premium</button></div>
+    <button class="btnSair vermelho">Sair</button>
+  </section>
 
-  <div class="card centro">
-    <h3>Premium</h3>
-    <p>Sem publicidades.</p>
-    <button id="btnPremium" class="verde">Ser Premium</button>
-  </div>
-
-  <!-- Publicidade AdMob entra aqui depois -->
-  <div class="card centro">Publicidade</div>
+  <nav class="menu" id="menuPublico">
+    <button data-aba="inicio" class="ativo">⌂<br>Início</button>
+    <button data-aba="explorar">▶<br>Explorar</button>
+    <button data-aba="playlists">☰<br>Playlist</button>
+    <button data-aba="perfil">👤<br>Perfil</button>
+  </nav>
 </div>
 
-<!-- PAINEL ADMIN: só tonyalcinda@gmail.com -->
 <div id="admin" class="hidden">
-  <div class="topo">
-    <h2>Painel de Administração</h2>
-    <button style="width:auto" onclick="sair()">Sair</button>
-  </div>
-  <p>Bem-vindo, Tony</p>
-
-  <input id="nomeArtista" placeholder="Nome do artista">
-  <input id="fotoArtista" placeholder="Link da foto do artista">
-  <input id="linkArtista" placeholder="Link da música ou vídeo">
-  <button id="btnAdicionar" class="verde">Adicionar aos Destaques</button>
-
-  <h3>Artistas nos Destaques</h3>
-  <div id="listaAdmin"></div>
-
-  <button id="btnVerPublico">Ver como público</button>
+  <h2>Painel de Administração</h2><p>Bem-vindo, Tony</p>
+  <section class="aba" id="aba-inicio">
+    <div class="card"><h3 id="totalArtistas">0 artistas</h3><p>nos Destaques</p></div>
+    <button id="btnVerPublico" class="verde">Ver como público</button>
+  </section>
+  <section class="aba hidden" id="aba-destaques">
+    <h3>⭐ Destaques</h3>
+    <input id="nomeArtista" placeholder="Título do vídeo ou música">
+    <input id="artistaNome" placeholder="Nome do artista">
+    <select id="tipoArtista"><option value="video">🎬 Vídeo</option>
+      <option value="musica">🎵 Música</option></select>
+    <input id="fotoArtista" placeholder="Link da foto">
+    <input id="linkArtista" placeholder="Link do vídeo ou música">
+    <button id="btnAdicionar" class="verde">Adicionar aos Destaques</button>
+    <div id="listaAdmin"></div>
+  </section>
+  <section class="aba hidden" id="aba-pedidos">
+    <h3>🎵 Pedidos de Destaque</h3><div id="pedidosDestaque"></div>
+    <h3>📣 Pedidos de Publicidade</h3><div id="pedidosPub"></div>
+  </section>
+  <section class="aba hidden" id="aba-dinheiro">
+    <h3>Dinheiro</h3>
+    <label>Teu número M-Pesa / WhatsApp</label><input id="cfgMpesa" value="844785208">
+    <label>Preço Destaque</label><input id="cfgDestaque" placeholder="500 MT por semana">
+    <label>Preço Premium</label><input id="cfgPremium" value="50 MT por mês">
+    <button id="btnGuardarCfg" class="verde">Guardar</button>
+    <div class="card">Publicidade AdMob: tratamos depois</div>
+  </section>
+  <section class="aba hidden" id="aba-definicoes">
+    <h3>Definições</h3><button class="btnSair vermelho">Sair</button>
+  </section>
+  <nav class="menu" id="menuAdmin">
+    <button data-aba="inicio" class="ativo">⌂<br>Início</button>
+    <button data-aba="destaques">⭐<br>Destaques</button>
+    <button data-aba="pedidos">🧾<br>Pedidos</button>
+    <button data-aba="dinheiro">💰<br>Dinheiro</button>
+    <button data-aba="definicoes">⚙️<br>Definições</button>
+  </nav>
 </div>
 
 <script type="module">
@@ -92,117 +208,190 @@ import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, on
 import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "COLA_AQUI",
-  authDomain: "COLA_AQUI",
-  projectId: "COLA_AQUI",
-  storageBucket: "COLA_AQUI",
-  messagingSenderId: "COLA_AQUI",
-  appId: "COLA_AQUI"
+  apiKey: "COLA_AQUI", authDomain: "COLA_AQUI", projectId: "COLA_AQUI",
+  storageBucket: "COLA_AQUI", messagingSenderId: "COLA_AQUI", appId: "COLA_AQUI"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 const ADMIN = "tonyalcinda@gmail.com";
-const NUMERO_MPESA = "84 XXX XXXX";
-const PRECO_DESTAQUE = "500 MT por semana";
-const PRECO_PREMIUM = "150 MT por mês";
-
-let artistas = [];
-let mostrar = 5;
+const MEU_WHATS = "258844785208";
 const $ = id => document.getElementById(id);
+let artistas = [], pedidosD = [], pedidosP = [];
+let mostrar = 5, filtroTipo = "todos";
 
-$("btnLogin").onclick = () =>
-  signInWithEmailAndPassword(auth, $("email").value.trim(), $("senha").value)
-  .catch(e => alert(e.message));
-
-$("btnCriar").onclick = () =>
-  createUserWithEmailAndPassword(auth, $("email").value.trim(), $("senha").value)
-  .catch(e => alert(e.message));
-
-$("btnGoogle").onclick = () =>
-  signInWithPopup(auth, new GoogleAuthProvider())
-  .catch(e => alert(e.message));
-
-$("btnEsqueci").onclick = e => {
-  e.preventDefault();
-  const email = $("email").value.trim();
-  if (!email) return alert("Escreve primeiro o teu e-mail");
-  sendPasswordResetEmail(auth, email)
-    .then(() => alert("Enviámos o link para o teu e-mail"))
-    .catch(err => alert(err.message));
-};
-
-window.sair = () => signOut(auth);
-
-onAuthStateChanged(auth, user => {
-  $("login").classList.toggle("hidden", !!user);
-  if (!user) {
-    $("publico").classList.add("hidden");
-    $("admin").classList.add("hidden");
-    return;
-  }
-  const souAdmin = user.email === ADMIN;
-  $("admin").classList.toggle("hidden", !souAdmin);
-  $("publico").classList.toggle("hidden", souAdmin);
-});
-
-onSnapshot(query(collection(db, "Destaques"), orderBy("criadoEm", "desc")), snap => {
-  artistas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  desenhar();
-});
-
-function desenhar() {
-  const termo = $("pesquisa").value.toLowerCase();
-  const filtrados = artistas.filter(a => a.nome.toLowerCase().includes(termo));
-
-  $("lista").innerHTML = filtrados.slice(0, mostrar).map(a => `
-    <div class="card">
-      ${a.foto ? `<img src="${a.foto}">` : ""}
-      <h3>${a.nome}</h3>
-      ${a.link ? `<a href="${a.link}" target="_blank">Ouvir / Ver</a>` : ""}
-    </div>`).join("");
-
-  $("btnMais").style.display = filtrados.length > mostrar ? "block" : "none";
-
-  $("listaAdmin").innerHTML = artistas.map(a => `
-    <div class="card">
-      <h3>${a.nome}</h3>
-      <button class="vermelho" onclick="apagar('${a.id}')">Apagar</button>
-    </div>`).join("");
+function erro(e){
+  if(e.code==="auth/invalid-credential") alert("E-mail ou senha errados");
+  else if(e.code==="auth/email-already-in-use") alert("Este e-mail já tem conta. Clica em Entrar.");
+  else if(e.code==="auth/invalid-email") alert("E-mail inválido");
+  else alert(e.message);
 }
+$("btnLogin").onclick=()=>signInWithEmailAndPassword(auth,$("email").value.trim(),$("senha").value).catch(erro);
+$("btnCriar").onclick=()=>{
+  const email=$("email").value.trim(),senha=$("senha").value;
+  if(!email) return alert("Escreve o teu e-mail");
+  if(senha.length<6) return alert("A senha precisa de pelo menos 6 caracteres");
+  createUserWithEmailAndPassword(auth,email,senha).catch(erro);
+};
+$("btnGoogle").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(erro);
+$("btnOlho").onclick=()=>{const s=$("senha");s.type=s.type==="password"?"text":"password";};
+$("btnEsqueci").onclick=e=>{e.preventDefault();
+  const email=$("email").value.trim();
+  if(!email) return alert("Escreve primeiro o teu e-mail");
+  sendPasswordResetEmail(auth,email).then(()=>alert("Enviámos o link para o teu e-mail")).catch(erro);};
+document.querySelectorAll(".btnSair").forEach(b=>b.onclick=()=>signOut(auth));
 
-$("pesquisa").oninput = () => { mostrar = 5; desenhar(); };
-$("btnMais").onclick = () => { mostrar += 5; desenhar(); };
+onAuthStateChanged(auth,user=>{
+  $("login").classList.toggle("hidden",!!user);
+  if(!user){$("publico").classList.add("hidden");$("admin").classList.add("hidden");return;}
+  $("meuEmail").textContent=user.email;
+  const souAdmin=user.email===ADMIN;
+  $("admin").classList.toggle("hidden",!souAdmin);
+  $("publico").classList.toggle("hidden",souAdmin);
+});
 
-$("btnAdicionar").onclick = async () => {
-  const nome = $("nomeArtista").value.trim();
-  if (!nome) return alert("Escreve o nome do artista");
-  await addDoc(collection(db, "Destaques"), {
-    nome: nome,
-    foto: $("fotoArtista").value.trim(),
-    link: $("linkArtista").value.trim(),
-    criadoEm: serverTimestamp()
+onSnapshot(query(collection(db,"Destaques"),orderBy("criadoEm","desc")),snap=>{
+  artistas=snap.docs.map(d=>({id:d.id,...d.data()}));desenhar();
+});
+
+function desenhar(){
+  const termo=($("pesquisa").value||"").toLowerCase();
+  const filtrados=artistas.filter(a=>(a.nome+" "+(a.artista||"")).toLowerCase().includes(termo));
+  const visiveis=artistas.filter(a=>filtroTipo==="todos"||(a.tipo||"video")===filtroTipo);
+  const cartao=a=>`<div class="video">
+    <a href="${a.link||"#"}" target="_blank"><div class="miniatura">
+    <img src="${a.foto||"logo.png"}"><span class="play">${a.tipo==="musica"?"🎵":"▶"}</span>
+    </div></a><h4>${a.nome}</h4><p>${a.artista||""}</p></div>`;
+  $("lista").innerHTML=visiveis.slice(0,mostrar).map(cartao).join("");
+  $("listaPesquisa").innerHTML=filtrados.map(cartao).join("");
+  $("btnMais").style.display=visiveis.length>mostrar?"block":"none";
+  $("totalArtistas").textContent=artistas.length+" artistas";
+  $("filaArtistas").innerHTML=artistas.slice(0,mostrar).map(a=>
+    `<div class="artista"><img src="${a.foto||"logo.png"}"><p>${a.artista||a.nome}</p></div>`).join("");
+  $("listaAdmin").innerHTML=artistas.map(a=>`<div class="card">
+    <h3>${a.tipo==="musica"?"🎵":"🎬"} ${a.nome}</h3><p>${a.artista||""}</p>
+    <button class="vermelho" onclick="apagar('${a.id}')">Apagar</button></div>`).join("");
+}
+document.querySelectorAll(".filtro").forEach(b=>b.onclick=()=>{
+  filtroTipo=b.dataset.tipo;
+  document.querySelectorAll(".filtro").forEach(x=>x.classList.remove("verde"));
+  b.classList.add("verde");desenhar();
+});
+$("pesquisa").oninput=desenhar;
+$("pesquisaTopo").oninput=e=>{$("pesquisa").value=e.target.value;desenhar();};
+$("btnMais").onclick=e=>{e.preventDefault();mostrar+=5;desenhar();};
+$("btnTodosArtistas").onclick=e=>{e.preventDefault();mostrar+=5;desenhar();};
+$("btnVoz").onclick=()=>alert("Pesquisa por voz: em breve");
+
+$("btnAdicionar").onclick=async()=>{
+  const nome=$("nomeArtista").value.trim();
+  if(!nome) return alert("Escreve o título");
+  await addDoc(collection(db,"Destaques"),{nome:nome,artista:$("artistaNome").value.trim(),
+    tipo:$("tipoArtista").value,foto:$("fotoArtista").value.trim(),
+    link:$("linkArtista").value.trim(),criadoEm:serverTimestamp()});
+  $("nomeArtista").value="";$("artistaNome").value="";$("fotoArtista").value="";$("linkArtista").value="";
+  alert("Adicionado aos Destaques");
+};
+window.apagar=id=>deleteDoc(doc(db,"Destaques",id));
+$("btnVerPublico").onclick=()=>{$("admin").classList.add("hidden");$("publico").classList.remove("hidden");};
+
+function ligarMenu(menuId,prefixo,classe){
+  document.querySelectorAll("#"+menuId+" button").forEach(btn=>btn.onclick=()=>{
+    document.querySelectorAll("."+classe).forEach(a=>a.classList.add("hidden"));
+    document.querySelectorAll("#"+menuId+" button").forEach(b=>b.classList.remove("ativo"));
+    $(prefixo+btn.dataset.aba).classList.remove("hidden");btn.classList.add("ativo");
   });
-  $("nomeArtista").value = "";
-  $("fotoArtista").value = "";
-  $("linkArtista").value = "";
-  alert("Artista adicionado aos Destaques");
+}
+ligarMenu("menuPublico","abaP-","abaP");
+ligarMenu("menuAdmin","aba-","aba");
+
+$("btnWhatsDestaque").onclick=()=>window.open("https://wa.me/"+MEU_WHATS+"?text="+
+  encodeURIComponent("Olá Tony, sou artista e quero colocar o meu vídeo/música nos Destaques da Cyborg Play. Qual é o preço?"),"_blank");
+$("btnWhatsPub").onclick=()=>window.open("https://wa.me/"+MEU_WHATS+"?text="+
+  encodeURIComponent("Olá Tony, quero anunciar a minha empresa na Cyborg Play. Quais são os preços de publicidade?"),"_blank");
+
+$("btnPedirDestaque").onclick=async()=>{
+  if(!$("pedNome").value.trim()||!$("pedTitulo").value.trim())
+    return alert("Preenche o teu nome e o título");
+  await addDoc(collection(db,"PedidosDestaque"),{artista:$("pedNome").value.trim(),
+    nome:$("pedTitulo").value.trim(),tipo:$("pedTipo").value,foto:$("pedFoto").value.trim(),
+    link:$("pedLink").value.trim(),email:auth.currentUser.email,estado:"pendente",
+    criadoEm:serverTimestamp()});
+  alert("Pedido enviado. Aguarda a aprovação do Tony.");
+};
+$("btnPedirPub").onclick=async()=>{
+  if(!$("pubEmpresa").value.trim()||!$("pubImagem").value.trim())
+    return alert("Preenche a empresa e a imagem do anúncio");
+  await addDoc(collection(db,"PedidosPublicidade"),{empresa:$("pubEmpresa").value.trim(),
+    imagem:$("pubImagem").value.trim(),link:$("pubLink").value.trim(),dias:$("pubDias").value,
+    email:auth.currentUser.email,estado:"pendente",criadoEm:serverTimestamp()});
+  alert("Pedido de publicidade enviado. Aguarda a aprovação.");
 };
 
-window.apagar = id => deleteDoc(doc(db, "Destaques", id));
+onSnapshot(collection(db,"PedidosDestaque"),snap=>{
+  pedidosD=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("pedidosDestaque").innerHTML=pedidosD.map((p,i)=>`<div class="card">
+    <h3>${p.tipo==="musica"?"🎵":"🎬"} ${p.nome}</h3><p>${p.artista} · ${p.email}</p>
+    <button class="verde" onclick="aceitarDestaque(${i})">✅ Aceitar</button>
+    <button class="vermelho" onclick="recusarDestaque('${p.id}')">❌ Recusar</button></div>`).join("")
+    ||"<p>Nenhum pedido de Destaque.</p>";
+});
+onSnapshot(collection(db,"PedidosPublicidade"),snap=>{
+  pedidosP=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("pedidosPub").innerHTML=pedidosP.map((p,i)=>`<div class="card">
+    <h3>${p.empresa}</h3><p>${p.dias} dias · ${p.email}</p><img src="${p.imagem}">
+    <button class="verde" onclick="aceitarPub(${i})">✅ Aceitar</button>
+    <button class="vermelho" onclick="recusarPub('${p.id}')">❌ Recusar</button></div>`).join("")
+    ||"<p>Nenhum pedido de publicidade.</p>";
+});
+window.aceitarDestaque=async i=>{const p=pedidosD[i];
+  await addDoc(collection(db,"Destaques"),{nome:p.nome,artista:p.artista,tipo:p.tipo||"video",
+    foto:p.foto,link:p.link,criadoEm:serverTimestamp()});
+  await deleteDoc(doc(db,"PedidosDestaque",p.id));alert("Aceite. Já está nos Destaques.");};
+window.recusarDestaque=id=>deleteDoc(doc(db,"PedidosDestaque",id));
+window.aceitarPub=async i=>{const p=pedidosP[i];
+  await addDoc(collection(db,"Publicidades"),{empresa:p.empresa,imagem:p.imagem,
+    link:p.link,dias:p.dias,criadoEm:serverTimestamp()});
+  await deleteDoc(doc(db,"PedidosPublicidade",p.id));alert("Aceite. Anúncio no ar.");};
+window.recusarPub=id=>deleteDoc(doc(db,"PedidosPublicidade",id));
 
-$("btnVerPublico").onclick = () => {
-  $("admin").classList.add("hidden");
-  $("publico").classList.remove("hidden");
+onSnapshot(collection(db,"Publicidades"),snap=>{
+  const ads=snap.docs.map(d=>d.data());if(!ads.length)return;
+  const ad=ads[Math.floor(Math.random()*ads.length)];
+  $("anuncio").innerHTML=`<a href="${ad.link}" target="_blank">
+    <img src="${ad.imagem}" style="width:100%;border-radius:10px"></a><p>${ad.empresa}</p>`;
+});
+
+let playlists=JSON.parse(localStorage.getItem("playlists")||"[]");
+function desenharPlaylists(){
+  $("totalPlaylist").textContent=playlists.length+" playlists";
+  $("listaPlaylists").innerHTML=playlists.map((p,i)=>`<div class="card"><h3>🎵 ${p}</h3>
+    <button class="vermelho" onclick="apagarPlaylist(${i})">Apagar</button></div>`).join("")
+    ||"<p>Ainda não tens playlists.</p>";
+}
+$("btnPlaylist").onclick=()=>{
+  const nome=$("nomePlaylist").value.trim();
+  if(!nome) return alert("Escreve o nome da playlist");
+  playlists.push(nome);localStorage.setItem("playlists",JSON.stringify(playlists));
+  $("nomePlaylist").value="";desenharPlaylists();
 };
+window.apagarPlaylist=i=>{playlists.splice(i,1);
+  localStorage.setItem("playlists",JSON.stringify(playlists));desenharPlaylists();};
+desenharPlaylists();
+$("btnVerPlaylist").onclick=()=>document.querySelector('#menuPublico [data-aba="playlists"]').click();
 
-$("btnDestaque").onclick = () =>
-  alert("Destaque: " + PRECO_DESTAQUE + "\nM-Pesa: " + NUMERO_MPESA + "\nDepois manda o comprovativo no WhatsApp.");
+document.querySelectorAll(".btnPremium").forEach(b=>b.onclick=()=>
+  alert("Premium: 50 MT por mês\nM-Pesa: 844785208 (António)\nDepois manda o comprovativo no WhatsApp."));
 
-$("btnPremium").onclick = () =>
-  alert("Premium: " + PRECO_PREMIUM + "\nM-Pesa: " + NUMERO_MPESA + "\nDepois manda o comprovativo no WhatsApp.");
+$("cfgMpesa").value=localStorage.getItem("mpesa")||"844785208";
+$("cfgDestaque").value=localStorage.getItem("precoDestaque")||"";
+$("cfgPremium").value=localStorage.getItem("precoPremium")||"50 MT por mês";
+$("btnGuardarCfg").onclick=()=>{
+  localStorage.setItem("mpesa",$("cfgMpesa").value);
+  localStorage.setItem("precoDestaque",$("cfgDestaque").value);
+  localStorage.setItem("precoPremium",$("cfgPremium").value);
+  alert("Guardado");
+};
 </script>
 </body>
 </html>
