@@ -70,8 +70,10 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .search .box{flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:0 16px;background:#fff}
 .search .box svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2}
 .search input{flex:1;padding:15px 0;border:0;font-size:16px;background:transparent}
-.search .mic{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#00c853,#e30613);display:flex;align-items:center;justify-content:center}
+.search .mic{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#00c853,#e30613);display:flex;align-items:center;justify-content:center;flex:none}
 .search .mic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+.search .goBtn{display:none;height:52px;padding:0 20px;border-radius:999px;background:#009e4d;color:#fff;font-weight:900;font-size:15px;align-items:center;gap:7px;flex:none}
+.search .goBtn svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2.5}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
 .catBtn{padding:11px 18px;border-radius:999px;font-weight:800;white-space:nowrap;background:#eee;color:#111}
 .catBtn.act{background:#009e4d;color:#fff}
@@ -101,21 +103,30 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .grid div{padding:10px}.grid h3{font-size:15px}.grid p{color:#666;font-size:13px;margin-top:3px}
 .playItem{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #eee;border-radius:16px;padding:10px;margin:10px 0;text-align:left}
 .playItem img{width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
-.playItem button{margin-left:auto;background:#e30613;color:#fff;padding:10px;border-radius:10px}
+.playItem button{margin-left:auto;background:#e30613;color:#fff;padding:10px;border-radius:10px;flex:none}
+.reelCover{width:64px;height:84px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:12px;flex:none;text-align:center}
+.fb{background:linear-gradient(135deg,#1877f2,#0d47a1)}
+.ig{background:linear-gradient(135deg,#f59e0b,#e1306c,#833ab4)}
+.formBox{background:#fff;border:1px solid #eee;border-radius:20px;padding:16px;box-shadow:0 5px 18px #0001;margin:14px 0}
+.formBox input{width:100%;padding:16px;border:1px solid #ddd;border-radius:14px;margin:6px 0;font-size:15px}
+.formBox p{color:#666;font-size:13px;line-height:1.5}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:none;z-index:10}
-nav.on{display:grid;grid-template-columns:repeat(4,1fr)}
-nav button{padding:9px 2px;font-size:12px;font-weight:700;color:#555;position:relative}
+nav.on{display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{padding:9px 2px;font-size:11px;font-weight:700;color:#555;position:relative}
 nav button.act{color:#009e4d}
 nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:2}
 nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:50%;background:#e30613}
-#player{position:fixed;inset:0;background:#000000ee;display:none;z-index:50;padding:18px}
-#player.on{display:block}
+#player,#reelPlayer{position:fixed;inset:0;background:#000000ee;display:none;z-index:50;padding:18px;overflow-y:auto}
+#player.on,#reelPlayer.on{display:block}
 #ytWrap{margin-top:52px;border-radius:16px;overflow:hidden}
 #ytWrap iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
-#player h3{color:#fff;margin:16px 0}
-#close{position:absolute;right:18px;top:14px;background:#e30613;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;font-weight:900;z-index:2}
+#reelFrame{margin-top:52px;text-align:center}
+#reelFrame iframe{width:100%;max-width:400px;height:620px;border:0;border-radius:16px;background:#fff}
+#player h3,#reelPlayer h3{color:#fff;margin:16px 0}
+.closeBtn{position:absolute;right:18px;top:14px;background:#e30613;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;font-weight:900;z-index:2}
 #addPlay{background:#009e4d;color:#fff;width:100%;padding:15px;border-radius:999px;font-weight:800;margin-top:10px}
-#nextBtn{background:#fff;color:#111;width:100%;padding:15px;border-radius:999px;font-weight:800;margin-top:10px;display:none}
+#nextBtn,#nextReel{background:#fff;color:#111;width:100%;padding:15px;border-radius:999px;font-weight:800;margin-top:10px;display:none}
+#nextReel{display:block}
 #adOverlay{position:fixed;inset:0;background:#000;display:none;z-index:60;padding:18px;color:#fff;text-align:center}
 #adOverlay.on{display:block}
 #adOverlay img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-top:40px}
@@ -191,7 +202,8 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
 <input id="q" placeholder="Pesquisar no YouTube...">
 </div>
-<button class="mic" onclick="voiceSearch()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+<button class="mic" id="micBtn" onclick="voiceSearch()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+<button class="goBtn" id="searchBtn" onclick="searchVideos()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
 </div>
 
 <div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver todos</button></div>
@@ -230,6 +242,18 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <div class="grid" id="novidades"></div>
 </main>
 
+<main class="screen" id="reels">
+<div class="sec"><h2>Reels - Facebook e Instagram</h2></div>
+<div class="formBox">
+<p>Cola o link de um vídeo engraçado, reel ou outro vídeo do Facebook ou Instagram e guarda na tua playlist de Reels.</p>
+<input id="reelLink" placeholder="Cola aqui o link do Facebook ou Instagram">
+<input id="reelTitle" placeholder="Nome do vídeo. Ex: Vídeo engraçado">
+<button class="btn green" onclick="addReel()">Adicionar à Playlist de Reels</button>
+</div>
+<button class="btn" style="background:#111;color:#fff;border-radius:999px" onclick="playReels()">Tocar Reels Seguidos</button>
+<div id="reelItems"></div>
+</main>
+
 <main class="screen" id="playlist">
 <div class="sec"><h2>A minha Playlist</h2></div>
 <button class="btn green" onclick="playPlaylist()">Tocar Playlist Seguida</button>
@@ -256,17 +280,26 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <nav id="nav">
 <button class="act" onclick="go('inicio',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Início</button>
 <button onclick="go('explorar',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/></svg>Explorar</button>
+<button onclick="go('reels',this)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Reels</button>
 <button onclick="go('playlist',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="dot"></span>Playlist</button>
 <button onclick="go('perfil',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg>Perfil</button>
 </nav>
 </div>
 
 <div id="player">
-<button id="close" onclick="closePlayer()">X</button>
+<button class="closeBtn" onclick="closePlayer()">X</button>
 <div id="ytWrap"><div id="ytPlayer"></div></div>
 <h3 id="playerTitle"></h3>
 <button id="addPlay" onclick="addToPlaylist()">Adicionar à Playlist</button>
 <button id="nextBtn" onclick="nextSong()">Próxima Música</button>
+</div>
+
+<div id="reelPlayer">
+<button class="closeBtn" onclick="closeReel()">X</button>
+<div id="reelFrame"></div>
+<h3 id="reelPlayerTitle"></h3>
+<button id="nextReel" onclick="nextReel()">Próximo Reel</button>
+<button class="btn" style="background:#1877f2;color:#fff;border-radius:999px" onclick="openCurrentReel()">Abrir no Facebook / Instagram</button>
 </div>
 
 <div id="adOverlay">
@@ -294,6 +327,7 @@ const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN="tonyalcinda@gmail.com",WHATS="258844785208";
 let user=null,current=null,extraDestaques=[],anunciantes=[],currentAd=null,adIndex=0;
 let isPremium=false,queue=[],queuePos=0,songsPlayed=0,inPlaylistMode=false,yt=null,adTimer=null;
+let reelQueue=[],reelPos=0,currentReel=null;
 const videos=[
 {id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Combination",star:1},
 {id:"i2XzYOVjkiU",artist:"Lizha James",title:"Alida",star:1},
@@ -389,7 +423,13 @@ const num=(currentAd.whats||"").replace(/\D/g,"");
 const full=num.startsWith("258")?num:"258"+num;
 window.open("https://wa.me/"+full+"?text="+encodeURIComponent("Olá "+currentAd.name+", vi o teu anúncio no Cyborg Play e quero saber mais."),"_blank");
 }
-function artistSearch(name){go("inicio");q.value=name;searchVideos()}
+function artistSearch(name){go("inicio");q.value=name;toggleSearchBtn();searchVideos()}
+function toggleSearchBtn(){
+const has=q.value.trim().length>0;
+$("micBtn").style.display=has?"none":"flex";
+$("searchBtn").style.display=has?"flex":"none";
+}
+q.addEventListener("input",toggleSearchBtn);
 function searchVideos(){
 const t=q.value.toLowerCase().trim();
 if(!t){clearSearch();return}
@@ -400,13 +440,13 @@ $("results").innerHTML=found.map(gridItem).join("");
 $("noResult").innerHTML='<div class="empty">Não encontraste?<br><br>'+
 '<button class="btn" style="background:#e30613;color:#fff;border-radius:999px" onclick="abrirBusca(q.value+\' mocambique\')">Ver mais no YouTube</button></div>';
 }
-function clearSearch(){q.value="";$("homeContent").style.display="block";$("searchResults").style.display="none"}
+function clearSearch(){q.value="";toggleSearchBtn();$("homeContent").style.display="block";$("searchResults").style.display="none"}
 q.addEventListener("keydown",e=>{if(e.key==="Enter")searchVideos()});
 function voiceSearch(){
 const R=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!R){q.focus();alert("Escreve o nome da música, filme ou vídeo.");return}
 const r=new R();r.lang="pt-PT";
-r.onresult=e=>{q.value=e.results[0][0].transcript;searchVideos()};r.start();
+r.onresult=e=>{q.value=e.results[0][0].transcript;toggleSearchBtn();searchVideos()};r.start();
 }
 function onYouTubeIframeAPIReady(){}
 function playVideo(v){
@@ -491,17 +531,71 @@ $("playlistItems").innerHTML=p.length?p.map(v=>
 '<button onclick="event.stopPropagation();removeVideo(\''+v.id+'\')">Remover</button></div>').join("")
 :'<div class="empty">A Playlist está vazia. Abre um vídeo e adiciona.</div>';
 }
+function reelsKey(){return "reels_"+(user?user.email:"guest")}
+function getReels(){return JSON.parse(localStorage.getItem(reelsKey())||"[]")}
+function saveReels(p){
+localStorage.setItem(reelsKey(),JSON.stringify(p));
+if(user)db.collection("users").doc(user.uid).set({reels:p},{merge:true}).catch(()=>{});
+renderReels();
+}
+function addReel(){
+const link=$("reelLink").value.trim();
+if(!link.includes("facebook.com")&&!link.includes("fb.watch")&&!link.includes("instagram.com")){
+alert("Cola um link válido do Facebook ou Instagram.");return;
+}
+const tipo=link.includes("instagram.com")?"Instagram":"Facebook";
+let p=getReels();
+p.unshift({link:link,title:$("reelTitle").value.trim()||"Vídeo do "+tipo,tipo:tipo});
+saveReels(p);
+$("reelLink").value="";$("reelTitle").value="";
+alert("Guardado na Playlist de Reels.");
+}
+function removeReel(i){let p=getReels();p.splice(i,1);saveReels(p)}
+function renderReels(){
+const p=getReels();
+$("reelItems").innerHTML=p.length?p.map((r,i)=>
+'<div class="playItem" onclick="playReelAt('+i+')">'+
+'<div class="reelCover '+(r.tipo==="Instagram"?"ig":"fb")+'">'+r.tipo+'</div>'+
+'<div><b>'+r.title+'</b><p>'+r.tipo+'</p></div>'+
+'<button onclick="event.stopPropagation();removeReel('+i+')">Remover</button></div>').join("")
+:'<div class="empty">Ainda não tens Reels. Cola um link do Facebook ou Instagram acima.</div>';
+}
+function reelEmbed(r){
+if(r.tipo==="Instagram"){
+const m=r.link.match(/instagram\.com\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
+if(m)return "https://www.instagram.com/reel/"+m[1]+"/embed/";
+return r.link;
+}
+return "https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(r.link)+"&show_text=false&width=400";
+}
+function playReels(){
+reelQueue=getReels();
+if(!reelQueue.length){alert("A Playlist de Reels está vazia.");return}
+reelPos=0;showReel();
+}
+function playReelAt(i){reelQueue=getReels();reelPos=i;showReel()}
+function showReel(){
+currentReel=reelQueue[reelPos];
+if(!currentReel){closeReel();alert("Fim dos Reels.");return}
+$("reelPlayerTitle").textContent=(reelPos+1)+"/"+reelQueue.length+" - "+currentReel.title;
+$("reelFrame").innerHTML='<iframe src="'+reelEmbed(currentReel)+'" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen scrolling="no"></iframe>';
+$("reelPlayer").classList.add("on");
+}
+function nextReel(){reelPos++;showReel()}
+function openCurrentReel(){if(currentReel)window.open(currentReel.link,"_blank")}
+function closeReel(){$("reelFrame").innerHTML="";$("reelPlayer").classList.remove("on")}
 function go(id,btn){
 document.querySelectorAll("main.screen").forEach(s=>s.classList.remove("on"));
 $(id).classList.add("on");
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));
 if(btn)btn.classList.add("act");
 else{
-const map={inicio:0,explorar:1,playlist:2,perfil:3,anunciante:0};
+const map={inicio:0,explorar:1,reels:2,playlist:3,perfil:4,anunciante:0};
 document.querySelectorAll("nav button")[map[id]].classList.add("act");
 }
 window.scrollTo({top:0,behavior:"smooth"});
 if(id==="playlist")renderPlaylist();
+if(id==="reels")renderReels();
 }
 function whats(texto){window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto),"_blank")}
 function premium(){whats("Olá António, paguei o Cyborg Premium de 50 MT por M-Pesa. O meu e-mail é "+(user?user.email:""))}
@@ -604,10 +698,11 @@ const doc=await db.collection("users").doc(u.uid).get();
 if(doc.exists){
 isPremium=!!doc.data().premium;
 if(doc.data().playlist)localStorage.setItem(playlistKey(),JSON.stringify(doc.data().playlist));
+if(doc.data().reels)localStorage.setItem(reelsKey(),JSON.stringify(doc.data().reels));
 }
 await db.collection("users").doc(u.uid).set({name:u.displayName||"",email:u.email,lastLogin:new Date()},{merge:true});
 }catch(e){}
-await loadData();renderPlaylist();
+await loadData();renderPlaylist();renderReels();
 if(u.email===ADMIN)loadAdmin();else $("adminPanel").innerHTML="";
 }else{
 $("app").style.display="none";$("nav").classList.remove("on");$("login").classList.add("on");
