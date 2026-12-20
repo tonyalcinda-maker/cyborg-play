@@ -9,14 +9,15 @@
 body{background:#fbfbfb;color:#111;padding-bottom:82px}
 button{cursor:pointer;border:0;background:none}input{outline:0}
 .logo{text-align:center;line-height:1}
-.logo .mark{position:relative;display:inline-block;font-size:96px;font-weight:900;font-style:italic;color:#00a651;text-shadow:3px 3px 0 #007a3d}
-.logo .mark:after{content:"▶";position:absolute;right:-46px;top:32px;font-size:54px;color:#e30613;font-style:normal;text-shadow:2px 2px 0 #a8000d}
-.logo h1{font-size:38px;font-style:italic;letter-spacing:-1px;margin-top:4px;color:#111}
+.logo .markWrap{position:relative;display:inline-block}
+.logo .mark{font-size:96px;font-weight:900;font-style:italic;color:#00a651;text-shadow:3px 3px 0 #007a3d}
+.logo .tri{position:absolute;right:-52px;top:36px;width:0;height:0;border-top:24px solid transparent;border-bottom:24px solid transparent;border-left:40px solid #e30613}
+.logo h1{font-size:38px;font-style:italic;letter-spacing:-1px;margin-top:4px}
 .logo h1 span{color:#00a651}
 .logo p{font-size:14px;color:#333;margin-top:8px}
-.logo p:before,.logo p:after{content:" — ";color:#00a651;font-weight:900}
 .logo .risk{display:block;width:90px;height:3px;margin:7px auto 0;background:linear-gradient(90deg,#00a651 70%,#e30613 70%);border-radius:99px}
-.logo.small .mark{font-size:42px}.logo.small .mark:after{font-size:24px;right:-20px;top:14px}
+.logo.small .mark{font-size:42px}
+.logo.small .tri{right:-24px;top:16px;border-top-width:11px;border-bottom-width:11px;border-left-width:18px}
 .logo.small h1{font-size:21px}.logo.small p{font-size:9px;margin-top:4px}
 .logo.small .risk{display:none}
 #splash{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:99}
@@ -26,7 +27,7 @@ button{cursor:pointer;border:0;background:none}input{outline:0}
 .btn{width:100%;padding:18px;border-radius:18px;font-size:17px;font-weight:700;margin:7px 0}
 .google{background:#fff;border:1px solid #e3e3e3;box-shadow:0 4px 16px #0001;font-size:18px}
 .green{background:linear-gradient(90deg,#22d36b,#009e4d);color:#fff;border-radius:999px;position:relative;box-shadow:0 10px 24px #00a65144}
-.green .arrow{position:absolute;right:26px;font-size:24px}
+.green svg{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2}
 .redText{color:#e30613;font-size:21px;font-weight:900;padding:8px}
 .fieldWrap{display:flex;align-items:center;gap:12px;border:1px solid #e3e3e3;border-radius:16px;padding:0 16px;margin:12px 0;background:#fcfcfc}
 .fieldWrap svg{width:24px;height:24px;fill:none;stroke:#009e4d;stroke-width:2;flex:none}
@@ -45,7 +46,7 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .iconBtn .dot{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#e30613}
 .premium{background:linear-gradient(120deg,#f7d774,#e9b949,#f9e29c);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #b8860b33;position:relative;overflow:hidden;min-height:168px}
 .premium .crownBig{position:absolute;right:22px;top:14px;width:118px;height:82px;fill:#b8860b;opacity:.9}
-.premium .crownSmall{display:inline-flex;width:52px;height:52px;border-radius:50%;background:#fff8;align-items:center;justify-content:center;vertical-align:middle;margin-right:10px}
+.premium .crownSmall{display:inline-flex;width:52px;height:52px;border-radius:50%;background:#ffffff88;align-items:center;justify-content:center;vertical-align:middle;margin-right:10px}
 .premium .crownSmall svg{width:32px;height:24px;fill:#5a4300}
 .premium h2{display:inline-block;font-size:34px;letter-spacing:1px;vertical-align:middle}
 .premium .price{font-size:24px;font-weight:800;margin-left:64px}
@@ -57,7 +58,7 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .search .box{flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:0 16px;background:#fff}
 .search .box svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2}
 .search input{flex:1;padding:15px 0;border:0;font-size:16px;background:transparent}
-.search .mic{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#00c853,#e30613);color:#fff;display:flex;align-items:center;justify-content:center}
+.search .mic{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#00c853,#e30613);display:flex;align-items:center;justify-content:center}
 .search .mic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
 .catBtn{padding:11px 18px;border-radius:999px;font-weight:800;white-space:nowrap;background:#eee;color:#111}
@@ -68,20 +69,20 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .card{text-align:left;min-width:0}
 .card .thumb{position:relative;border-radius:14px;overflow:hidden}
 .card img{width:100%;aspect-ratio:16/11;object-fit:cover;display:block}
-.card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#e30613;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;border:3px solid #fff}
-.card .dur{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px}
+.card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#e30613;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.card .play i{width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid #fff;margin-left:3px}
+.card .dur{position:absolute;right:6px;bottom:6px;background:#000000aa;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px}
 .card h3{font-size:14px;margin-top:8px;line-height:1.25}
 .card p{color:#666;font-size:11px;margin-top:4px;line-height:1.35}
 .circles{display:flex;justify-content:space-around;gap:10px}
 .circle{text-align:center}
 .circle img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #00a651;box-shadow:0 5px 16px #0002}
 .circle span{display:block;margin-top:8px;font-weight:800}
-.playCard{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #eee;border-radius:20px;padding:14px;margin:22px 0;box-shadow:0 5px 18px #0001;width:100%;text-align:left;position:relative;overflow:hidden}
-.playCard .cover{width:112px;height:82px;border-radius:14px;background:linear-gradient(135deg,#003d22,#00a651);color:#fff;display:flex;align-items:center;justify-content:center}
+.playCard{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #eee;border-radius:20px;padding:14px;margin:22px 0;box-shadow:0 5px 18px #0001;width:100%;text-align:left}
+.playCard .cover{width:112px;height:82px;border-radius:14px;background:linear-gradient(135deg,#003d22,#00a651);display:flex;align-items:center;justify-content:center;flex:none}
 .playCard .cover svg{width:46px;height:46px;fill:#fff}
 .playCard h3{font-size:20px}.playCard p{color:#666;margin:5px 0 10px}
 .playCard .ver{background:#009e4d;color:#fff;padding:9px 16px;border-radius:999px;font-weight:800}
-.playCard .note{position:absolute;right:14px;top:8px;font-size:84px;color:#eee;font-weight:900}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid article{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #0001}
 .grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
@@ -96,11 +97,11 @@ nav button{padding:9px 2px;font-size:12px;font-weight:700;color:#555;position:re
 nav button.act{color:#009e4d}
 nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:2}
 nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:50%;background:#e30613}
-#player{position:fixed;inset:0;background:#000e;display:none;z-index:50;padding:18px}
+#player{position:fixed;inset:0;background:#000000ee;display:none;z-index:50;padding:18px}
 #player.on{display:block}
 #player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-top:52px}
 #player h3{color:#fff;margin:16px 0}
-#close{position:absolute;right:18px;top:14px;background:#e30613;color:#fff;width:42px;height:42px;border-radius:50%;font-size:22px}
+#close{position:absolute;right:18px;top:14px;background:#e30613;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;font-weight:900}
 #addPlay{background:#009e4d;color:#fff;width:100%;padding:15px;border-radius:999px;font-weight:800}
 .profile{text-align:center;padding:24px 0}
 .avatar{width:84px;height:84px;border-radius:50%;background:#009e4d;color:#fff;font-weight:900;font-size:34px}
@@ -110,13 +111,13 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 </style>
 </head>
 <body>
-<div id="splash"><div class="logo"><span class="mark">C</span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div></div>
+<div id="splash"><div class="logo"><span class="markWrap"><span class="mark">C</span><span class="tri"></span></span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div></div>
 
 <section id="login" class="screen">
 <div class="loginBox">
-<div class="logo"><span class="mark">C</span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div>
+<div class="logo"><span class="markWrap"><span class="mark">C</span><span class="tri"></span></span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div>
 <br><br>
-<button class="btn google" onclick="loginGoogle()"><b style="color:#4285f4">G</b>&nbsp; Continuar com Google</button>
+<button class="btn google" onclick="loginGoogle()"><b style="color:#4285f4">G</b> Continuar com Google</button>
 <div class="or">ou</div>
 <div class="fieldWrap">
 <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -128,7 +129,7 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button onclick="verSenha()"><svg class="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </div>
 <button class="forgot" onclick="forgotPass()">Esqueci a minha senha</button>
-<button class="btn green" onclick="loginEmail()">Entrar <span class="arrow">→</span></button>
+<button class="btn green" onclick="loginEmail()">Entrar <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
 <p style="margin-top:26px;color:#555;font-size:17px">Ainda não tens conta?</p>
 <button class="redText" onclick="createEmail()">Criar conta nova</button>
 <p id="msg"></p>
@@ -139,19 +140,19 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <div id="app" style="display:none">
 <header>
 <button class="iconBtn" onclick="go('perfil')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg></button>
-<div class="logo small"><span class="mark">C</span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p></div>
+<div class="logo small"><span class="markWrap"><span class="mark">C</span><span class="tri"></span></span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p></div>
 <button class="iconBtn" onclick="alert('Sem notificações novas.')"><svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 3h16z"/><path d="M10 21a2 2 0 004 0"/></svg><span class="dot"></span></button>
 </header>
 
 <main class="screen on" id="inicio">
-<div class="premium" id="premiumBox">
+<div class="premium">
 <svg class="crownBig" viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg>
 <span class="crownSmall"><svg viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg></span>
 <h2>PREMIUM</h2>
 <div class="price">50 MT <small style="display:inline;margin:0">/ mês</small></div>
 <span class="mpesa">M-Pesa <b>844785208</b></span>
 <small>António</small>
-<button onclick="premium()">Aderir Agora &nbsp;›</button>
+<button onclick="premium()">Aderir Agora</button>
 </div>
 
 <div class="search">
@@ -163,16 +164,15 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 </div>
 
 <div id="homeContent">
-<div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo &nbsp;›</button></div>
+<div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo</button></div>
 <div class="destaques" id="destaques"></div>
 
-<div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver todos &nbsp;›</button></div>
+<div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver todos</button></div>
 <div class="circles" id="artistas"></div>
 
 <button class="playCard" onclick="go('playlist')">
 <span class="cover"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
-<span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos • Atualizada hoje</p><span class="ver">+ Ver Playlist &nbsp;›</span></span>
-<span class="note">♪</span>
+<span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos - Atualizada hoje</p><span class="ver">Ver Playlist</span></span>
 </button>
 </div>
 
@@ -221,7 +221,7 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 </div>
 
 <div id="player">
-<button id="close" onclick="closePlayer()">×</button>
+<button id="close" onclick="closePlayer()">X</button>
 <iframe id="frame" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>
 <h3 id="playerTitle"></h3>
 <button id="addPlay" onclick="addToPlaylist()">Adicionar à Playlist</button>
@@ -266,8 +266,8 @@ const thumb=v=>"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";
 function verSenha(){pass.type=pass.type==="password"?"text":"password"}
 function card(v){
 return '<article class="card" onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
-'<div class="thumb"><img src="'+thumb(v)+'"><span class="play">▶</span><span class="dur">'+v.dur+'</span></div>'+
-'<h3>'+v.artist+' - '+v.title+'</h3><p>'+v.artist+' • '+v.views+'<br>• '+v.when+'</p></article>';
+'<div class="thumb"><img src="'+thumb(v)+'"><span class="play"><i></i></span><span class="dur">'+v.dur+'</span></div>'+
+'<h3>'+v.artist+' - '+v.title+'</h3><p>'+v.artist+' - '+v.views+'<br>'+v.when+'</p></article>';
 }
 function gridItem(v){
 return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
@@ -346,7 +346,7 @@ setTimeout(()=>$("addPlay").textContent="Adicionar à Playlist",1500);
 function removeVideo(id){savePlaylist(getPlaylist().filter(v=>v.id!==id))}
 function renderPlaylist(){
 const p=getPlaylist();
-$("playlistCount").textContent=p.length+" vídeos • Atualizada hoje";
+$("playlistCount").textContent=p.length+" vídeos - Atualizada hoje";
 $("playlistItems").innerHTML=p.length?p.map(v=>
 '<div class="playItem" onclick=\'playVideo('+JSON.stringify(v)+')\'>'+
 '<img src="'+thumb(v)+'"><div><b>'+v.artist+'</b><p>'+v.title+'</p></div>'+
