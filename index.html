@@ -4,149 +4,144 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyborg Play</title>
-<meta name="theme-color" content="#ffffff">
+<script>
+const LOGO="data:image/webp;base64,UklGRuYPAABXRUJQVlA4INoPAADQSQCdASoCAagAPpFCnEmlo6MhJ/PayLASCU3fj33fCfiGn1PnP2l/E/hn2Rd7Ugfttzjf8D1Y/pL2AP1Q/Wzrt+Y39pf3G97H0o/5r1AP7h/sutP9CXy5/Zs/cb92Pad1Qppf+V8U/MH7W9uOZzEp7V/2HnP338Aj8f/oH+k37cAf1x/Xb2b5mX13+T9gDg0aAHi96QHrwqCbVvi0jpYAP+jayAVjUffjZx90mfGBDEKqETYiIOqFBf8piFduOK1jg33RpXYKCdINVbh2No+R4q69txLo6m7ZYxFQCIl7OudtNfsQWiOHT2RzKokLNZTNUWWiQ2RN17Fs9D53KUqqgd1t4jnN4sICn6uxIUrtuWhVO6U5B4Gr0MNBKWoVw1REPNCDKhfCRKt46+dWzmY202XGkSnAgwqPcxOqCXHAe5JonuxNdc3/Qe3juk+KFISFPz834p5UVh1Gga4HiML/idjJet2+Zg3shX3EKeKsejjSonP5Eq7/kuUVnh5Q/mL83nQUebnsnAB7dU30EnUHLJ3xVbgMT2jiPElUerarru8stpoROWne00sXEV4/nyXkShW2LLMs4C0YbDJtgCOhnsoCWi8zZ0FqkB7edS0WslI3t0VneLVVn4wUwTPJmdhxkdO0oPRB7NPbQ2X2NsgrEWInpjllXKt03At8ydFBYjIL7aLII3TZNoAB2XT+wsisiweTfYOEqdZperbY5UeU+graqmjNWadqls5yd7i0D2MOkuZTw0Is7YjQIQ0TtL30hPS06HNE3CPBVj2oDtpEezNbS9xhUAD++tI+pkSFej4fCx17CFasDPBqLzNO9FJ6sSpSgEZJ/UeHEmnsutze1cXf4JSz8A5rJNOe0nHmOY0WIjFZTMY/psHr/9SDQZlboLQYKXqfXIlu/UhLRhUUm1CVB/gnEUEVb7XhPO9nbd1FKqerljimNgMvry2VBuCcsbo5E+valu4HrwVZZsGTDj3pm/azX8u52+9+LU3ff7pc18x/7UBxrp/1KD9nQmcfwtYFKKY70bhRax4am7laP0yhHAKMbCHUqdPKi51ydnKmhzrXOq3OM9MeaV7Nw4oX7gu004SWEqzMmIwlIdyS3x9kIGWUaKuGGd0wuT70tT9uMa2zXFC2grIljJSy7baH7NwFi7AZ4rNy73ZAwPFfnSpFyQV83CjKO2qx6yiF2q8V2oO+TjwIOcBdUVr3IZOd4syTMONSwNPGnw9k/59bk7UyJgL62zs4U+r4dGu6AXAAIktJdDL8az4rzn+Dyb2PhUWD7IIA9MT8fkj7gKzO0xndcnhL8xN89INS9nkNdgcGEwarz2nFZgIVmDMPebIQxwl/yH6URKplfhvw9wbxdy97ZI2tXwXKx4eo3m/0TR4al1YKY7K3d7dmoRpdk/pEpB4FpKoLLVfNw0zPksVBDTI5/VdibNZUA4lwMlZdLl7SvcJe0VqlIOCkuJRxm7+JVxA1lsDjx1UGa5YvE5VdBNawzB0aDvpCQCIhtAZIOIqOgaz4xc981FlXyFkgoGoe6gZcB6agX9+Z7ycgHHPkk0PvSBVkEIJM/fXDiWmEWqc2dEcaZTrXjJIz4X5hJd4amhDgFpLClMXQtvrkiC/65JOcUzC2g51ndw+7SUiBV2b/X7bK8SfZsOgE4tUtGN0tYd9qbyjbP8Mgi437hFs60PccGPHhLRaefXroi218bHL3/N77X9asylI2YHLhQffoLcLq+KAf/jKJFi4FyTOCp6H/laD8w2USnF1m8CzbemHY+RdR9fmrVymZxrOvgoq3XUfK5MQJ+VH3DpZsuGCp6QSJ58Wd2ABP0oNAAF4FF1UQAAAA==";
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
-body{background:#fff;color:#111;padding-bottom:78px}
-button{cursor:pointer;border:0}
-input{outline:0}
-.logo{text-align:center;line-height:.9}
-.logo b{display:block;font-size:44px;letter-spacing:2px;color:#087a35;font-style:italic}
-.logo span{display:block;font-size:40px;letter-spacing:8px;color:#e30613;font-weight:900}
-.logo i{display:inline-block;width:0;height:0;border-left:22px solid #087a35;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-top:8px}
+body{background:#fff;color:#111;padding-bottom:76px}
+button{cursor:pointer;border:0}input{outline:0}
 #splash{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:99}
-#splash .logo{transform:scale(1.25)}
-.screen{display:none;max-width:560px;margin:auto;padding:22px 16px}
+#splash img{width:min(78vw,340px)}
+.screen{display:none;max-width:560px;margin:auto;padding:18px 16px}
 .screen.on{display:block}
-.loginBox{padding-top:42px}
-.sub{text-align:center;color:#555;margin:16px 0 28px;font-size:17px}
-.btn{width:100%;padding:16px;border-radius:14px;font-size:17px;font-weight:700;margin:8px 0}
-.google{background:#fff;border:1px solid #ddd;color:#111}
-.green{background:#087a35;color:#fff}
-.red{background:#e30613;color:#fff}
-.field{width:100%;padding:16px;border:1px solid #ccc;border-radius:14px;font-size:16px;margin:7px 0}
-.or{text-align:center;color:#777;margin:18px 0}
-#msg{text-align:center;color:#e30613;min-height:22px;margin-top:10px;font-weight:700}
-header{position:sticky;top:0;background:#fff;z-index:5;padding:12px 16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
-header .logo b{font-size:24px}header .logo span{font-size:20px;letter-spacing:4px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#087a35;color:#fff;font-weight:900;font-size:18px}
-.search{display:flex;gap:8px;margin:16px 0}
-.search input{flex:1;padding:15px;border:1px solid #ccc;border-radius:14px;font-size:16px}
-.search button{background:#087a35;color:#fff;padding:0 18px;border-radius:14px;font-weight:700}
-h2{font-size:23px;margin:22px 0 12px}
+.loginBox{padding-top:26px;text-align:center}
+.loginBox img{width:min(72vw,300px)}
+.sub{color:#444;margin:8px 0 26px;font-size:16px}
+.btn{width:100%;padding:16px;border-radius:999px;font-size:17px;font-weight:700;margin:7px 0}
+.google{background:#fff;border:1px solid #ddd}
+.green{background:#078a3c;color:#fff}.red{background:#e30613;color:#fff}
+.field{width:100%;padding:16px;border:1px solid #ccc;border-radius:999px;font-size:16px;margin:7px 0}
+.or{color:#777;margin:16px 0}
+#msg{color:#e30613;min-height:22px;margin-top:10px;font-weight:700}
+header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+header img{height:52px}
+.badge{background:linear-gradient(135deg,#b8860b,#f6e27a);color:#211a00;font-weight:900;padding:9px 14px;border-radius:999px;font-size:13px}
+.search{display:flex;gap:8px;margin:14px 0 4px}
+.search input{flex:1;padding:14px 18px;border:1px solid #ddd;border-radius:999px;font-size:16px;background:#f7f7f7}
+.search button{background:#078a3c;color:#fff;padding:0 18px;border-radius:999px;font-weight:700}
+h2{font-size:22px;margin:20px 0 12px}
 .row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.card{min-width:240px;scroll-snap-align:start;border:1px solid #eee;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 3px 14px #0001;text-align:left}
-.card img,.grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eee}
-.card div,.grid div{padding:12px}
-.card h3,.grid h3{font-size:17px;margin-bottom:4px}
-.card p,.grid p{color:#666}
+.card{position:relative;min-width:78%;scroll-snap-align:start;border-radius:20px;overflow:hidden;text-align:left;box-shadow:0 6px 20px #0002}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.card .info{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;color:#fff;background:linear-gradient(transparent,#000d)}
+.card h3{font-size:21px}.card p{opacity:.9}
+.playBtn{position:absolute;right:14px;bottom:52px;width:52px;height:52px;border-radius:50%;background:#e30613;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid article{border:1px solid #eee;border-radius:18px;overflow:hidden;box-shadow:0 3px 14px #0001}
-.premium{background:linear-gradient(135deg,#8a6100,#d4af37,#f6e27a);color:#211a00;border-radius:22px;padding:24px;margin:24px 0}
-.premium h2{margin:0 0 8px}.premium .price{font-size:34px;font-weight:900;margin:12px 0}
-.premium button{background:#111;color:#fff;width:100%;padding:15px;border-radius:14px;font-weight:800;font-size:16px}
+.grid article{border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #0001}
+.grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.grid div{padding:10px}.grid h3{font-size:15px}.grid p{color:#666;font-size:13px}
+.premium{background:linear-gradient(135deg,#8a6100,#d4af37,#f6e27a);color:#211a00;border-radius:22px;padding:22px;margin:22px 0}
+.premium h2{margin:0 0 6px}.price{font-size:34px;font-weight:900;margin:10px 0}
+.premium button{background:#111;color:#fff;width:100%;padding:15px;border-radius:999px;font-weight:800}
 .playItem{display:flex;gap:12px;align-items:center;border:1px solid #eee;border-radius:16px;padding:10px;margin:10px 0}
-.playItem img{width:110px;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.playItem img{width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
 .playItem button{margin-left:auto;background:#e30613;color:#fff;padding:10px;border-radius:10px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:none;z-index:10}
 nav.on{display:grid;grid-template-columns:repeat(5,1fr)}
-nav button{background:#fff;padding:10px 2px;font-size:12px;font-weight:700;color:#555}
-nav button.act{color:#087a35}
+nav button{background:#fff;padding:9px 2px;font-size:12px;font-weight:700;color:#555}
+nav button.act{color:#078a3c}
 nav svg{width:24px;height:24px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:2}
 #player{position:fixed;inset:0;background:#000e;display:none;z-index:50;padding:18px}
 #player.on{display:block}
-#player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-top:52px;background:#000}
+#player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-top:52px}
 #player h3{color:#fff;margin:16px 0}
 #close{position:absolute;right:18px;top:14px;background:#e30613;color:#fff;width:42px;height:42px;border-radius:50%;font-size:22px}
-#addPlay{background:#087a35;color:#fff;width:100%;padding:15px;border-radius:14px;font-weight:800}
-.profile{text-align:center;padding:28px 0}
-.profile .avatar{width:86px;height:86px;font-size:34px;margin:auto}
+#addPlay{background:#078a3c;color:#fff;width:100%;padding:15px;border-radius:999px;font-weight:800}
+.profile{text-align:center;padding:24px 0}
+.avatar{width:84px;height:84px;border-radius:50%;background:#078a3c;color:#fff;font-weight:900;font-size:34px}
 .empty{text-align:center;color:#777;padding:28px 10px}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.card{min-width:82%}}
 </style>
 </head>
 <body>
-
-<div id="splash"><div class="logo"><b>CYBORG</b><span>PLAY</span><i></i></div></div>
+<div id="splash"><img class="logoImg" alt="Cyborg Play"></div>
 
 <section id="login" class="screen">
-  <div class="loginBox">
-    <div class="logo"><b>CYBORG</b><span>PLAY</span><i></i></div>
-    <p class="sub">Música moçambicana, vídeos e os teus artistas favoritos num só lugar.</p>
-    <button class="btn google" onclick="loginGoogle()">Continuar com Google</button>
-    <div class="or">ou</div>
-    <input id="email" class="field" type="email" placeholder="E-mail">
-    <input id="pass" class="field" type="password" placeholder="Senha">
-    <button class="btn green" onclick="loginEmail()">Entrar</button>
-    <button class="btn red" onclick="createEmail()">Criar conta nova</button>
-    <p id="msg"></p>
-  </div>
+<div class="loginBox">
+<img class="logoImg" alt="Cyborg Play">
+<p class="sub">Faça playlist dos teus vídeos favoritos</p>
+<button class="btn google" onclick="loginGoogle()">Continuar com Google</button>
+<div class="or">ou</div>
+<input id="email" class="field" type="email" placeholder="E-mail">
+<input id="pass" class="field" type="password" placeholder="Senha">
+<button class="btn green" onclick="loginEmail()">Entrar</button>
+<button class="btn red" onclick="createEmail()">Criar conta nova</button>
+<p id="msg"></p>
+</div>
 </section>
 
 <div id="app" style="display:none">
 <header>
-  <div class="logo"><b>CYBORG</b><span>PLAY</span></div>
-  <button class="avatar" id="avatar" onclick="go('perfil')">C</button>
+<img class="logoImg" alt="Cyborg Play">
+<button class="badge" onclick="premiumBox.scrollIntoView({behavior:'smooth'})">PREMIUM</button>
 </header>
 
 <main class="screen on" id="inicio">
-  <div class="search">
-    <input id="q" placeholder="Pesquisar artista ou música" oninput="searchVideos()">
-    <button onclick="searchVideos()">Buscar</button>
-  </div>
-
-  <h2>Destaques</h2>
-  <div class="row" id="destaques"></div>
-
-  <div class="premium" id="premiumBox">
-    <h2>Cyborg Premium</h2>
-    <p>Sem limites, playlist completa e acesso prioritário às novidades.</p>
-    <div class="price">50 MT</div>
-    <p>Pagamento por M-Pesa. Depois de pagar, confirma no WhatsApp.</p><br>
-    <button onclick="premium()">Ativar Premium</button>
-  </div>
-
-  <h2>Novidades</h2>
-  <div class="grid" id="novidades"></div>
-  <div id="noResult"></div>
+<div class="search">
+<input id="q" placeholder="Pesquisar artista ou música" oninput="searchVideos()">
+<button onclick="searchVideos()">Buscar</button>
+</div>
+<h2>Destaques</h2>
+<div class="row" id="destaques"></div>
+<div class="premium" id="premiumBox">
+<h2>Cyborg Premium</h2>
+<p>Sem limites, playlist completa e novidades primeiro.</p>
+<div class="price">50 MT</div>
+<p>Pagamento por M-Pesa. Confirma depois no WhatsApp.</p><br>
+<button onclick="premium()">Ativar Premium</button>
+</div>
+<h2>Novidades</h2>
+<div class="grid" id="novidades"></div>
+<div id="noResult"></div>
 </main>
 
 <main class="screen" id="playlist">
-  <h2>A minha playlist</h2>
-  <div id="playlistItems"></div>
+<h2>A minha playlist</h2>
+<div id="playlistItems"></div>
 </main>
 
 <main class="screen" id="perfil">
-  <div class="profile">
-    <button class="avatar" id="avatar2">C</button>
-    <h2 id="userName">Utilizador</h2>
-    <p id="userEmail"></p>
-    <p id="adminTag" style="color:#087a35;font-weight:900;margin-top:8px"></p>
-  </div>
-  <button class="btn green" onclick="go('playlist')">Ver playlist</button>
-  <button class="btn red" onclick="logout()">Sair da conta</button>
+<div class="profile">
+<button class="avatar" id="avatar">C</button>
+<h2 id="userName">Utilizador</h2>
+<p id="userEmail"></p>
+<p id="adminTag" style="color:#078a3c;font-weight:900;margin-top:8px"></p>
+</div>
+<button class="btn green" onclick="go('playlist')">Ver playlist</button>
+<button class="btn red" onclick="logout()">Sair da conta</button>
 </main>
 
 <nav id="nav">
-  <button class="act" onclick="go('inicio',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Início</button>
-  <button onclick="go('inicio',this);setTimeout(()=>q.focus(),100)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisa</button>
-  <button onclick="go('playlist',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Playlist</button>
-  <button onclick="go('inicio',this);setTimeout(()=>premiumBox.scrollIntoView({behavior:'smooth'}),100)"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 1-4 4 1 7-6-3-6 3 1-7-4-4 6-1z"/></svg>Premium</button>
-  <button onclick="go('perfil',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg>Perfil</button>
+<button class="act" onclick="go('inicio',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Início</button>
+<button onclick="go('inicio',this);setTimeout(()=>q.focus(),100)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisa</button>
+<button onclick="go('playlist',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Playlist</button>
+<button onclick="go('inicio',this);setTimeout(()=>premiumBox.scrollIntoView({behavior:'smooth'}),100)"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 1-4 4 1 7-6-3-6 3 1-7-4-4 6-1z"/></svg>Premium</button>
+<button onclick="go('perfil',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg>Perfil</button>
 </nav>
 </div>
 
 <div id="player">
-  <button id="close" onclick="closePlayer()">×</button>
-  <iframe id="frame" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>
-  <h3 id="playerTitle"></h3>
-  <button id="addPlay" onclick="addToPlaylist()">Adicionar à playlist</button>
+<button id="close" onclick="closePlayer()">×</button>
+<iframe id="frame" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>
+<h3 id="playerTitle"></h3>
+<button id="addPlay" onclick="addToPlaylist()">Adicionar à playlist</button>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+document.querySelectorAll(".logoImg").forEach(i=>i.src=LOGO);
 const firebaseConfig={
 apiKey:"AIzaSyBmk27oQc0dOIfpmiIE0gq_Q5lt99bT4PA",
 authDomain:"cyborg-play-1f8bd.firebaseapp.com",
@@ -160,30 +155,29 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN="tonyalcinda@gmail.com",WHATS="258844785208";
 let user=null,current=null;
-
 const videos=[
 {id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Não Há Volta",star:1},
 {id:"i2XzYOVjkiU",artist:"Lizha James",title:"Nuna Wa Mina",star:1},
-{id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe",star:1},
-{id:"DSXtUbXvwa8",artist:"Azagaia",title:"As Mentiras da Verdade",star:1},
+{id:"gpJEl3vJ788",artist:"Dama do Bling",title:"Bad Girl",star:1},
+{id:"RhSKixT-n0w",artist:"Azagaia",title:"Povo no Poder",star:1},
 {id:"N0II75gCW-c",artist:"MC Roger",title:"Dança Marrabenta",star:1},
 {id:"1lDPRpXytD4",artist:"Mr Bow",title:"Mbilu Ya Mina Yi Happy"},
 {id:"h9HpK2MnhB0",artist:"Mr Bow",title:"Akuna Munwane"},
 {id:"dqhkWABanvE",artist:"Lizha James",title:"Quem Te Mandou"},
-{id:"gpJEl3vJ788",artist:"Dama do Bling",title:"Bad Girl"},
-{id:"RhSKixT-n0w",artist:"Azagaia",title:"Povo no Poder"}
+{id:"DSXtUbXvwa8",artist:"Azagaia",title:"As Mentiras da Verdade"},
+{id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe"}
 ];
-
 const $=id=>document.getElementById(id);
 const thumb=v=>`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
-function card(v,cls="card"){
-return `<article class="${cls}" onclick='playVideo(${JSON.stringify(v)})'>
-<img loading="lazy" src="${thumb(v)}" alt="${v.artist}">
-<div><h3>${v.artist}</h3><p>${v.title}</p></div></article>`;
-}
 function render(list=videos){
-$("destaques").innerHTML=videos.filter(v=>v.star).map(v=>card(v)).join("");
-$("novidades").innerHTML=list.map(v=>card(v,"")).join("");
+$("destaques").innerHTML=videos.filter(v=>v.star).map(v=>`
+<article class="card" onclick='playVideo(${JSON.stringify(v)})'>
+<img src="${thumb(v)}"><span class="playBtn">▶</span>
+<div class="info"><h3>${v.artist}</h3><p>${v.title}</p></div></article>`).join("");
+$("novidades").innerHTML=list.map(v=>`
+<article onclick='playVideo(${JSON.stringify(v)})'>
+<img loading="lazy" src="${thumb(v)}">
+<div><h3>${v.artist}</h3><p>${v.title}</p></div></article>`).join("");
 $("noResult").innerHTML=list.length?"":`<div class="empty">Nenhum vídeo encontrado aqui.<br><br>
 <button class="btn green" onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q.value),'_blank')">Procurar no YouTube</button></div>`;
 }
@@ -192,8 +186,7 @@ const t=q.value.toLowerCase().trim();
 render(videos.filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t)));
 }
 function playVideo(v){
-current=v;
-$("playerTitle").textContent=v.artist+" - "+v.title;
+current=v;$("playerTitle").textContent=v.artist+" - "+v.title;
 $("frame").src=`https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`;
 $("player").classList.add("on");
 }
@@ -233,30 +226,21 @@ const text=encodeURIComponent("Olá, quero ativar o Cyborg Premium de 50 MT. O m
 window.open(`https://wa.me/${WHATS}?text=${text}`,"_blank");
 }
 function erro(e){
-const m={
-"auth/invalid-credential":"E-mail ou senha incorretos.",
-"auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.",
-"auth/weak-password":"A senha deve ter pelo menos 6 caracteres.",
-"auth/invalid-email":"Escreve um e-mail válido.",
-"auth/popup-closed-by-user":"Fechaste a janela do Google."
-};
+const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google."};
 $("msg").textContent=m[e.code]||"Não foi possível entrar. Tenta outra vez.";
 }
 function loginGoogle(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(erro)}
 function loginEmail(){auth.signInWithEmailAndPassword(email.value.trim(),pass.value).catch(erro)}
 function createEmail(){auth.createUserWithEmailAndPassword(email.value.trim(),pass.value).catch(erro)}
 function logout(){auth.signOut()}
-
 auth.onAuthStateChanged(async u=>{
-user=u;
-setTimeout(()=>$("splash").style.display="none",1200);
+user=u;setTimeout(()=>$("splash").style.display="none",1200);
 if(u){
 $("login").classList.remove("on");$("app").style.display="block";$("nav").classList.add("on");
 $("userName").textContent=u.displayName||"Utilizador Cyborg";
 $("userEmail").textContent=u.email;
 $("adminTag").textContent=u.email===ADMIN?"ADMINISTRADOR":"";
-const letter=(u.displayName||u.email||"C")[0].toUpperCase();
-$("avatar").textContent=letter;$("avatar2").textContent=letter;
+$("avatar").textContent=(u.displayName||u.email||"C")[0].toUpperCase();
 render();
 try{
 const doc=await db.collection("users").doc(u.uid).get();
