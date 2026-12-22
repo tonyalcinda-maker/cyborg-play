@@ -214,7 +214,7 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button class="mic" id="micIn" onclick="voiceSearch('inQ')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
 <button class="goBtn" id="btnIn" onclick="pesquisarDentro()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
 </div>
-<div class="sec"><h2 id="searchTitle">Resultados</h2><button onclick="clearSearch()">Voltar</button></div>
+<div class="sec"><h2 id="searchTitle">Resultados</h2><button onclick="voltarUmPasso()">Voltar</button></div>
 <div class="grid" id="results"></div><div id="noResult"></div>
 <button id="moreBtn" onclick="verMais()">Ver Mais</button>
 </div>
@@ -237,7 +237,7 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 </div><div class="grid" id="novidades"></div>
 </main>
 <main class="screen" id="notificacoes">
-<div class="sec"><h2>Notificações</h2><button onclick="go('inicio')">Voltar</button></div>
+<div class="sec"><h2>Notificações</h2><button onclick="voltarUmPasso()">Voltar</button></div>
 <div id="notifItems"></div>
 </main>
 <main class="screen" id="reels">
@@ -258,7 +258,7 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <div id="playlistItems"></div>
 </main>
 <main class="screen" id="anunciante">
-<div class="sec"><h2>Anunciante</h2><button onclick="go('inicio')">Voltar</button></div>
+<div class="sec"><h2>Anunciante</h2><button onclick="voltarUmPasso()">Voltar</button></div>
 <div class="advProfile" id="advProfile"></div>
 </main>
 <main class="screen" id="perfil">
@@ -277,12 +277,12 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button onclick="go('perfil',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg>Perfil</button>
 </nav>
 </div>
-<div id="player"><button class="closeBtn" onclick="closePlayer()">X</button>
+<div id="player"><button class="closeBtn" onclick="voltarUmPasso()">X</button>
 <div id="ytWrap"><div id="ytPlayer"></div></div><h3 id="playerTitle"></h3>
 <button id="addPlay" onclick="addToPlaylist()">Adicionar à Playlist</button>
 <button id="shareBtn" onclick="shareVideo()">Partilhar no WhatsApp</button>
 <button id="nextBtn" onclick="nextSong()">Próxima Música</button></div>
-<div id="reelPlayer"><button class="closeBtn" onclick="closeReel()">X</button>
+<div id="reelPlayer"><button class="closeBtn" onclick="voltarUmPasso()">X</button>
 <div id="reelFrame"></div><h3 id="reelPlayerTitle"></h3>
 <button id="nextReel" onclick="nextReel()">Próximo TikTok</button>
 <button class="btn" style="background:#111;color:#fff;border-radius:999px" onclick="openCurrentReel()">Abrir no TikTok</button></div>
@@ -302,6 +302,16 @@ let user=null,current=null,extraDestaques=[],anunciantes=[],currentAd=null,adInd
 let isPremium=false,premiumUntil=0,queue=[],queuePos=0,songsPlayed=0,inPlaylistMode=false,yt=null,adTimer=null;
 let reelQueue=[],reelPos=0,currentReel=null;
 let lastFound=[],currentCat="tudo",lastSearchTerm="",doramaMode=false,afterAd=null,lastContext="",nextPageToken="";
+let pilha=["inicio"],voltando=false;
+function marcarPasso(){if(!voltando)history.pushState({cyborg:1},"")}
+function voltarUmPasso(){history.back()}
+window.addEventListener("popstate",function(){
+if($("adOverlay").classList.contains("on")){history.pushState({cyborg:1},"");return}
+if($("player").classList.contains("on")){closePlayer();return}
+if($("reelPlayer").classList.contains("on")){closeReel();return}
+if($("searchResults").style.display!=="none"&&$("inicio").classList.contains("on")){clearSearch();if(pilha.length>1&&pilha[pilha.length-1]==="inicio")pilha.pop();return}
+if(pilha.length>1){pilha.pop();voltando=true;go(pilha[pilha.length-1]);voltando=false;return}
+});
 const videos=[
 {id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Combination",star:1},
 {id:"i2XzYOVjkiU",artist:"Lizha James",title:"Alida",star:1},
@@ -376,8 +386,10 @@ nextPageToken=data.nextPageToken||"";
 return semRepetidos((data.items||[]).filter(i=>i.id&&i.id.videoId).map(i=>({id:i.id.videoId,artist:i.snippet.channelTitle,title:i.snippet.title})))}
 async function searchVideos(){
 const t=q.value.trim();if(!t){clearSearch();return}
+const jaEstava=$("searchResults").style.display!=="none";
 lastSearchTerm=t;nextPageToken="";
 $("homeContent").style.display="none";$("searchResults").style.display="block";$("inQ").value="";toggleInBtn();$("moreBtn").style.display="none";
+if(!jaEstava)marcarPasso();
 $("searchTitle").textContent="A pesquisar...";$("results").innerHTML="";$("noResult").innerHTML='<div class="empty">A procurar no YouTube...</div>';
 try{
 lastFound=await buscarYouTube(t,"");
@@ -407,10 +419,10 @@ function limparHistorico(){localStorage.removeItem(historyKey());renderContinuar
 function renderContinuar(){const h=getHistory();$("continuarBox").style.display=h.length?"block":"none";$("continuar").innerHTML=h.slice(0,4).map(gridItem).join("")}
 function shareVideo(){if(!current)return;const texto="Estou a ver na Cyborg Play: "+current.artist+" - "+current.title+"\nhttps://www.youtube.com/watch?v="+current.id+"\n\nBaixa a Cyborg Play: músicas, doramas, filmes, karaokê e muito mais num só aplicativo!";window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank")}
 function onYouTubeIframeAPIReady(){}
-function playVideo(v){if(doramaMode&&!isPremium&&anunciantes.length){doramaMode=false;showAd(()=>playVideo(v));return}current=v;addHistory(v);inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
+function playVideo(v){if(doramaMode&&!isPremium&&anunciantes.length){doramaMode=false;showAd(()=>playVideo(v));return}current=v;addHistory(v);inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;if(!$("player").classList.contains("on"))marcarPasso();$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
 function onPlayerState(e){if(e.data===YT.PlayerState.ENDED&&inPlaylistMode)nextSong()}
 function playPlaylist(){queue=getPlaylist();if(!queue.length){alert("A Playlist está vazia. Adiciona músicas primeiro.");return}queuePos=0;songsPlayed=0;inPlaylistMode=true;playQueueSong()}
-function playQueueSong(){const v=queue[queuePos];if(!v){closePlayer();alert("Fim da Playlist.");return}current=v;addHistory(v);$("nextBtn").style.display="block";$("playerTitle").textContent=(queuePos+1)+"/"+queue.length+" - "+v.artist+" - "+v.title;$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
+function playQueueSong(){const v=queue[queuePos];if(!v){closePlayer();alert("Fim da Playlist.");return}current=v;addHistory(v);$("nextBtn").style.display="block";$("playerTitle").textContent=(queuePos+1)+"/"+queue.length+" - "+v.artist+" - "+v.title;if(!$("player").classList.contains("on"))marcarPasso();$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
 function nextSong(){songsPlayed++;queuePos++;if(queuePos>=queue.length){closePlayer();alert("Fim da Playlist.");return}if(!isPremium&&anunciantes.length&&songsPlayed%3===0){showAd()}else playQueueSong()}
 function showAd(cb){afterAd=cb||null;currentAd=anunciantes[Math.floor(Math.random()*anunciantes.length)];if(yt&&yt.pauseVideo)yt.pauseVideo();const vid=youtubeId(currentAd.video||"");$("adMedia").innerHTML=vid?'<iframe src="https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0&playsinline=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>':(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'');$("adName").textContent=currentAd.name;$("adDesc").textContent=currentAd.desc||"";$("adOverlay").classList.add("on");let sec=30;$("adCount").textContent="Anúncio: "+sec+"s";clearInterval(adTimer);adTimer=setInterval(()=>{sec--;$("adCount").textContent="Anúncio: "+sec+"s";if(sec<=0){clearInterval(adTimer);$("adOverlay").classList.remove("on");$("adMedia").innerHTML="";(afterAd?afterAd():playQueueSong());afterAd=null}},1000)}
 function closePlayer(){inPlaylistMode=false;clearInterval(adTimer);$("adOverlay").classList.remove("on");if(yt&&yt.stopVideo)yt.stopVideo();$("player").classList.remove("on");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
@@ -430,11 +442,13 @@ function renderReels(){const p=getReels();$("reelItems").innerHTML=p.length?p.ma
 function reelEmbed(r){const m=r.link.match(/video\/(\d+)/);if(m)return "https://www.tiktok.com/embed/v2/"+m[1];return ""}
 function playReels(){reelQueue=getReels();if(!reelQueue.length){alert("A Playlist de TikToks está vazia.");return}reelPos=0;showReel()}
 function playReelAt(i){reelQueue=getReels();reelPos=i;showReel()}
-function showReel(){currentReel=reelQueue[reelPos];if(!currentReel){closeReel();alert("Fim dos TikToks.");return}const emb=reelEmbed(currentReel);$("reelPlayerTitle").textContent=(reelPos+1)+"/"+reelQueue.length+" - "+currentReel.title;$("reelFrame").innerHTML=emb?'<iframe src="'+emb+'" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen scrolling="no"></iframe>':'<div class="empty" style="color:#fff">Este link curto do TikTok não abre dentro da app.<br>Clica em Abrir no TikTok, copia o link completo do vídeo e cola outra vez.</div>';$("reelPlayer").classList.add("on")}
+function showReel(){currentReel=reelQueue[reelPos];if(!currentReel){closeReel();alert("Fim dos TikToks.");return}const emb=reelEmbed(currentReel);$("reelPlayerTitle").textContent=(reelPos+1)+"/"+reelQueue.length+" - "+currentReel.title;$("reelFrame").innerHTML=emb?'<iframe src="'+emb+'" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen scrolling="no"></iframe>':'<div class="empty" style="color:#fff">Este link curto do TikTok não abre dentro da app.<br>Clica em Abrir no TikTok, copia o link completo do vídeo e cola outra vez.</div>';if(!$("reelPlayer").classList.contains("on"))marcarPasso();$("reelPlayer").classList.add("on")}
 function nextReel(){reelPos++;showReel()}
 function openCurrentReel(){if(currentReel)window.open(currentReel.link,"_blank")}
 function closeReel(){$("reelFrame").innerHTML="";$("reelPlayer").classList.remove("on")}
-function go(id,btn){document.querySelectorAll("main.screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");else{const map={inicio:0,explorar:1,reels:2,playlist:3,perfil:4,anunciante:0,notificacoes:0};document.querySelectorAll("nav button")[map[id]].classList.add("act")}window.scrollTo({top:0,behavior:"smooth"});if(id==="playlist")renderPlaylist();if(id==="reels")renderReels();if(id==="notificacoes")renderNotificacoes();if(id==="inicio")renderContinuar()}
+function go(id,btn){
+if(!voltando&&pilha[pilha.length-1]!==id){pilha.push(id);marcarPasso()}
+document.querySelectorAll("main.screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");else{const map={inicio:0,explorar:1,reels:2,playlist:3,perfil:4,anunciante:0,notificacoes:0};document.querySelectorAll("nav button")[map[id]].classList.add("act")}window.scrollTo({top:0,behavior:"smooth"});if(id==="playlist")renderPlaylist();if(id==="reels")renderReels();if(id==="notificacoes")renderNotificacoes();if(id==="inicio")renderContinuar()}
 let pullStartY=0,pulling=false;
 document.addEventListener("touchstart",e=>{pullStartY=e.touches[0].clientY;pulling=window.scrollY<=0},{passive:true});
 document.addEventListener("touchend",async e=>{if(!pulling)return;pulling=false;const dy=e.changedTouches[0].clientY-pullStartY;if(dy<90||window.scrollY>0)return;if($("player").classList.contains("on")||$("reelPlayer").classList.contains("on"))return;$("pullRefresh").style.display="block";try{await loadData();if($("searchResults").style.display!=="none"&&lastSearchTerm){q.value=lastSearchTerm;await searchVideos()}renderPlaylist();renderReels()}catch(err){}setTimeout(()=>$("pullRefresh").style.display="none",600)},{passive:true});
@@ -466,6 +480,7 @@ $("adminPanel").innerHTML=html}
 auth.onAuthStateChanged(async u=>{
 user=u;setTimeout(()=>$("splash").style.display="none",1000);
 if(u){
+pilha=["inicio"];history.pushState({cyborg:1},"");
 $("login").classList.remove("on");$("app").style.display="block";$("nav").classList.add("on");
 $("userName").textContent=u.displayName||"Utilizador Cyborg";$("userEmail").textContent=u.email;
 $("adminTag").textContent=u.email===ADMIN?"ADMINISTRADOR":"";
