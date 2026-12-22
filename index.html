@@ -69,7 +69,7 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .search{display:flex;gap:9px;margin:14px 0;align-items:center}
 .search .box{flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:0 16px;background:#fff}
 .search .box svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2}
-.search input{flex:1;padding:15px 0;border:0;font-size:16px;background:transparent}
+.search input{flex:1;padding:15px 0;border:0;font-size:16px;background:transparent;min-width:0}
 .search .mic{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#00c853,#e30613);display:flex;align-items:center;justify-content:center;flex:none}
 .search .mic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
 .search .goBtn{display:none;height:52px;padding:0 20px;border-radius:999px;background:#009e4d;color:#fff;font-weight:900;font-size:15px;align-items:center;gap:7px;flex:none}
@@ -185,7 +185,7 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button id="adTop" onclick="openAdvertiser(currentAd)"></button>
 <div class="search">
 <div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Pesquisar no YouTube..."></div>
-<button class="mic" id="micBtn" onclick="voiceSearch()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+<button class="mic" id="micBtn" onclick="voiceSearch('q')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
 <button class="goBtn" id="searchBtn" onclick="searchVideos()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
 </div>
 <div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver todos</button></div>
@@ -198,14 +198,22 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <div class="botoes"><button class="b1" onclick="anunciarMusica()">Música ou Vídeo nos Destaques</button><button class="b2" onclick="anunciarNegocio()">Anunciar Negócio</button></div></div>
 </div>
 <div id="searchResults" style="display:none">
-<div class="search"><div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="inQ" placeholder="Pesquisar aqui dentro..." oninput="filtrarResultados()"></div></div>
+<div class="search">
+<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="inQ" placeholder="Pesquisar mais aqui..." oninput="toggleInBtn()"></div>
+<button class="mic" id="micIn" onclick="voiceSearch('inQ')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+<button class="goBtn" id="btnIn" onclick="pesquisarDentro()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+</div>
 <div class="sec"><h2 id="searchTitle">Resultados</h2><button onclick="clearSearch()">Voltar</button></div>
 <div class="grid" id="results"></div><div id="noResult"></div>
 </div>
 </main>
 <main class="screen" id="explorar">
 <div class="sec"><h2>Explorar</h2></div>
-<div class="search"><div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="catQ" placeholder="Pesquisar nesta grelha..." oninput="filtrarGrelha()"></div></div>
+<div class="search">
+<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="catQ" placeholder="Pesquisar aqui..." oninput="filtrarGrelha();toggleCatBtn()"></div>
+<button class="mic" id="micCat" onclick="voiceSearch('catQ')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+<button class="goBtn" id="btnCat" onclick="pesquisarNaCategoria()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+</div>
 <div class="cats">
 <button class="catBtn act" onclick="filtrarCategoria('tudo',this)">Tudo</button>
 <button class="catBtn" onclick="filtrarCategoria('musicas',this)">Músicas</button>
@@ -276,7 +284,7 @@ const YT_KEY="AIzaSyAwWKc9ZpdE5qHen5wSQSC1q8oa7trqtSA";
 let user=null,current=null,extraDestaques=[],anunciantes=[],currentAd=null,adIndex=0;
 let isPremium=false,queue=[],queuePos=0,songsPlayed=0,inPlaylistMode=false,yt=null,adTimer=null;
 let reelQueue=[],reelPos=0,currentReel=null;
-let lastFound=[],currentCat="tudo",lastSearchTerm="",doramaMode=false,afterAd=null;
+let lastFound=[],currentCat="tudo",lastSearchTerm="",doramaMode=false,afterAd=null,lastContext="";
 const videos=[
 {id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Combination",star:1},
 {id:"i2XzYOVjkiU",artist:"Lizha James",title:"Alida",star:1},
@@ -308,11 +316,13 @@ function verSenha(){pass.type=pass.type==="password"?"text":"password"}
 function card(v){return '<article class="card" onclick=\'playVideo('+JSON.stringify(v)+')\'><div class="thumb"><img src="'+thumb(v)+'"><span class="play"><i></i></span></div><h3>'+esc(v.artist)+'</h3><p>'+esc(v.title)+'</p></article>'}
 function gridItem(v){return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'><img loading="lazy" src="'+thumb(v)+'"><div><h3>'+esc(v.title)+'</h3><p>'+esc(v.artist)+'</p></div></article>'}
 function catItem(c){return '<article onclick="searchTerm(\''+c.busca+'\')"><div class="capa" style="background:'+c.cor+'">'+c.icone+'</div><div><h3>'+c.nome+'</h3><p>'+c.desc+'</p></div></article>'}
-function searchTerm(texto){doramaMode=texto.includes("dorama")||texto.includes("drama curto");go("inicio");q.value=texto;toggleSearchBtn();searchVideos()}
+function contextoCategoria(){const m={musicas:"musica mocambique",karaoke:"karaoke portugues letra",doramas:"dorama curto dublado portugues completo",filmes:"filme completo dublado portugues",videos:"video mocambique",outros:"mocambique",tudo:""};return m[currentCat]||""}
+function searchTerm(texto){doramaMode=texto.includes("dorama")||texto.includes("drama curto");lastContext=texto;go("inicio");q.value=texto;toggleSearchBtn();searchVideos()}
+function pesquisarNaCategoria(){const t=$("catQ").value.trim();if(!t)return;const ctx=contextoCategoria();lastContext=ctx;doramaMode=currentCat==="doramas";go("inicio");q.value=t+" "+ctx;toggleSearchBtn();searchVideos()}
+function pesquisarDentro(){const t=$("inQ").value.trim();if(!t)return;q.value=t+" "+lastContext;toggleSearchBtn();searchVideos()}
 function mostrarCategorias(tipo){const lista=categorias.filter(c=>tipo==="tudo"||c.tipo===tipo);const musica=tipo==="tudo"||tipo==="musicas"?semRepetidos(videos.concat(extraDestaques)).map(gridItem).join(""):"";$("novidades").innerHTML=musica+lista.map(catItem).join("")}
-function filtrarCategoria(tipo,btn){currentCat=tipo;document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");$("catQ").value="";mostrarCategorias(tipo)}
-function filtrarGrelha(){const t=$("catQ").value.trim().toLowerCase();if(!t){mostrarCategorias(currentCat);return}const cats=categorias.filter(c=>(currentCat==="tudo"||c.tipo===currentCat)&&(c.nome+" "+c.desc).toLowerCase().includes(t));const vids=(currentCat==="tudo"||currentCat==="musicas")?semRepetidos(videos.concat(extraDestaques)).filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t)):[];$("novidades").innerHTML=vids.map(gridItem).join("")+cats.map(catItem).join("")||'<div class="empty">Nada encontrado nesta grelha.</div>'}
-function filtrarResultados(){const t=$("inQ").value.trim().toLowerCase();const lista=t?lastFound.filter(v=>(v.title+" "+v.artist).toLowerCase().includes(t)):lastFound;$("searchTitle").textContent="Resultados: "+lista.length;$("results").innerHTML=lista.map(gridItem).join("");$("noResult").innerHTML=lista.length?"":'<div class="empty">Nada encontrado aqui dentro.</div>'}
+function filtrarCategoria(tipo,btn){currentCat=tipo;document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");$("catQ").value="";toggleCatBtn();const nomes={tudo:"Pesquisar aqui...",musicas:"Pesquisar músicas...",karaoke:"Pesquisar karaokê...",doramas:"Pesquisar doramas...",filmes:"Pesquisar filmes...",videos:"Pesquisar vídeos...",outros:"Pesquisar aqui..."};$("catQ").placeholder=nomes[tipo]||"Pesquisar aqui...";mostrarCategorias(tipo)}
+function filtrarGrelha(){const t=$("catQ").value.trim().toLowerCase();if(!t){mostrarCategorias(currentCat);return}const cats=categorias.filter(c=>(currentCat==="tudo"||c.tipo===currentCat)&&(c.nome+" "+c.desc).toLowerCase().includes(t));const vids=(currentCat==="tudo"||currentCat==="musicas")?semRepetidos(videos.concat(extraDestaques)).filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t)):[];$("novidades").innerHTML=vids.map(gridItem).join("")+cats.map(catItem).join("")||'<div class="empty">Clica em Pesquisar para procurar no YouTube.</div>'}
 function adImage(a){if(a.image)return a.image;const id=youtubeId(a.video||"");return id?"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg":""}
 function showTopAd(){if(isPremium||!anunciantes.length){$("adTop").style.display="none";return}currentAd=anunciantes[adIndex%anunciantes.length];$("adTop").style.display="block";$("adTop").innerHTML=(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'')+'<div class="adInfo"><span class="tag">ANUNCIO</span><h3>'+esc(currentAd.name)+'</h3><p>'+esc(currentAd.desc||"")+'</p></div>'}
 setInterval(()=>{if(anunciantes.length){adIndex++;showTopAd()}},30000);
@@ -329,11 +339,15 @@ function openAdvertiser(a){if(!a)return;currentAd=a;clearInterval(adTimer);$("ad
 function contactAdvertiser(){const num=(currentAd.whats||"").replace(/\D/g,"");const full=num.startsWith("258")?num:"258"+num;window.open("https://wa.me/"+full+"?text="+encodeURIComponent("Olá "+currentAd.name+", vi o teu anúncio no Cyborg Play e quero saber mais."),"_blank")}
 function artistSearch(name){searchTerm(name+" mocambique")}
 function toggleSearchBtn(){const has=q.value.trim().length>0;$("micBtn").style.display=has?"none":"flex";$("searchBtn").style.display=has?"flex":"none"}
+function toggleCatBtn(){const has=$("catQ").value.trim().length>0;$("micCat").style.display=has?"none":"flex";$("btnCat").style.display=has?"flex":"none"}
+function toggleInBtn(){const has=$("inQ").value.trim().length>0;$("micIn").style.display=has?"none":"flex";$("btnIn").style.display=has?"flex":"none"}
 q.addEventListener("input",toggleSearchBtn);
+$("catQ").addEventListener("keydown",e=>{if(e.key==="Enter")pesquisarNaCategoria()});
+$("inQ").addEventListener("keydown",e=>{if(e.key==="Enter")pesquisarDentro()});
 async function searchVideos(){
 const t=q.value.trim();if(!t){clearSearch();return}
 lastSearchTerm=t;
-$("homeContent").style.display="none";$("searchResults").style.display="block";$("inQ").value="";
+$("homeContent").style.display="none";$("searchResults").style.display="block";$("inQ").value="";toggleInBtn();
 $("searchTitle").textContent="A pesquisar...";$("results").innerHTML="";$("noResult").innerHTML='<div class="empty">A procurar no YouTube...</div>';
 try{
 const url="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=24&regionCode=MZ&q="+encodeURIComponent(t)+"&key="+YT_KEY;
@@ -346,7 +360,7 @@ $("noResult").innerHTML=lastFound.length?"":'<div class="empty">Nada encontrado.
 }catch(e){$("searchTitle").textContent="Resultados: 0";$("noResult").innerHTML='<div class="empty">A pesquisa falhou.<br>'+esc(e.message)+'</div>'}}
 function clearSearch(){q.value="";toggleSearchBtn();$("homeContent").style.display="block";$("searchResults").style.display="none"}
 q.addEventListener("keydown",e=>{if(e.key==="Enter")searchVideos()});
-function voiceSearch(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){q.focus();alert("Escreve o nome da música, filme ou vídeo.");return}const r=new R();r.lang="pt-PT";r.onresult=e=>{q.value=e.results[0][0].transcript;toggleSearchBtn();searchVideos()};r.start()}
+function voiceSearch(id){const campo=$(id);const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){campo.focus();alert("Escreve o nome do que queres pesquisar.");return}const r=new R();r.lang="pt-PT";r.onresult=e=>{campo.value=e.results[0][0].transcript;if(id==="q"){toggleSearchBtn();searchVideos()}else if(id==="catQ"){filtrarGrelha();toggleCatBtn();pesquisarNaCategoria()}else{toggleInBtn();pesquisarDentro()}};r.start()}
 function onYouTubeIframeAPIReady(){}
 function playVideo(v){if(doramaMode&&!isPremium&&anunciantes.length){doramaMode=false;showAd(()=>playVideo(v));return}current=v;inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
 function onPlayerState(e){if(e.data===YT.PlayerState.ENDED&&inPlaylistMode)nextSong()}
