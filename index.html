@@ -151,9 +151,22 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 .profile{text-align:center;padding:24px 0}
 .avatar{width:84px;height:84px;border-radius:50%;background:#009e4d;color:#fff;font-weight:900;font-size:34px}
 .empty{text-align:center;color:#777;padding:24px 10px}
-.adminBox{background:linear-gradient(135deg,#8a6100,#d4af37,#f6e27a);border-radius:20px;padding:20px;margin:18px 0;text-align:left}
-.adminBox .price{font-size:36px;font-weight:900}
-.adminBox input{width:100%;padding:15px;border:1px solid #0002;border-radius:12px;margin:6px 0;font-size:15px;background:#fff}
+.adminWrap{margin:18px 0;text-align:left}
+.adminHead{background:linear-gradient(135deg,#8a6100,#d4af37,#f6e27a);border-radius:20px;padding:18px}
+.adminHead h2{font-size:22px}
+.adminHead p{font-size:13px;margin-top:4px}
+.adminStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.adminStats div{background:#ffffffaa;border-radius:14px;padding:10px 6px;text-align:center}
+.adminStats b{display:block;font-size:22px}
+.adminStats span{font-size:11px;font-weight:700}
+.adminTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.adminTab{padding:13px 4px;border-radius:999px;background:#eee;font-weight:900;font-size:13px;color:#111}
+.adminTab.act{background:#111;color:#f6e27a}
+.adminSection{display:none}
+.adminSection.on{display:block}
+.adminBox{background:#fff;border:1px solid #eee;border-radius:20px;padding:16px;box-shadow:0 5px 18px #0001}
+.adminBox h3{font-size:17px;margin-bottom:8px}
+.adminBox input{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px;background:#fff}
 .adminBox .addBtn{width:100%;padding:15px;border-radius:999px;background:#111;color:#fff;font-weight:900;margin-top:8px}
 .advProfile img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
 .advProfile h2{font-size:28px;margin:16px 0 6px}
@@ -322,7 +335,7 @@ let user=null,current=null,extraDestaques=[],anunciantes=[],currentAd=null,adInd
 let isPremium=false,premiumUntil=0,queue=[],queuePos=0,songsPlayed=0,inPlaylistMode=false,yt=null,adTimer=null;
 let reelQueue=[],reelPos=0,currentReel=null;
 let lastFound=[],currentCat="tudo",lastSearchTerm="",doramaMode=false,afterAd=null,lastContext="",nextPageToken="";
-let telaAtual="inicio",voltando=false,pilha=[];
+let telaAtual="inicio",voltando=false,pilha=[],adminAbaAtual="utilizadores";
 function estado(){return{tela:telaAtual,cat:currentCat,pesquisa:$("searchResults").style.display!=="none",termo:lastSearchTerm}}
 function registrarPasso(){if(voltando)return;const e=estado();const ultimo=pilha[pilha.length-1];if(ultimo&&ultimo.tela===e.tela&&ultimo.cat===e.cat&&ultimo.pesquisa===e.pesquisa&&ultimo.termo===e.termo)return;pilha.push(e);history.pushState({cyborg:1},"")}
 function voltarUmPasso(){history.back()}
@@ -526,14 +539,37 @@ async function addAnunciante(){if(!$("aName").value.trim()||!$("aWhats").value.t
 async function removeAnunciante(docId){if(!confirm("Remover este anunciante?"))return;try{await db.collection("anunciantes").doc(docId).delete();await loadData();loadAdmin()}catch(e){alert("Sem permissão.")}}
 async function darPremium(uid){try{await db.collection("users").doc(uid).set({premium:true,premiumUntil:Date.now()+24*60*60*1000},{merge:true});loadAdmin();alert("Premium de 1 dia ativado. Desliga sozinho amanhã a esta hora.")}catch(e){alert("Sem permissão.")}}
 async function tirarPremium(uid){try{await db.collection("users").doc(uid).set({premium:false,premiumUntil:0},{merge:true});loadAdmin()}catch(e){alert("Sem permissão.")}}
+function adminTab(nome,btn){
+adminAbaAtual=nome;
+document.querySelectorAll(".adminTab").forEach(b=>b.classList.remove("act"));
+if(btn)btn.classList.add("act");
+document.querySelectorAll(".adminSection").forEach(s=>s.classList.remove("on"));
+$("admin-"+nome).classList.add("on")}
 async function loadAdmin(){
-let html='<div class="adminBox"><h2>Painel Admin - Privado</h2><p style="margin:14px 0 6px"><b>Adicionar aos Destaques</b></p><input id="dArtist" placeholder="Nome do artista"><input id="dTitle" placeholder="Nome da música ou vídeo"><input id="dLink" placeholder="Link do YouTube"><button class="addBtn" onclick="addDestaque()">Adicionar aos Destaques</button>';
-extraDestaques.forEach(v=>{html+='<div class="playItem"><img src="'+thumb(v)+'"><div><b>'+esc(v.artist)+'</b><p>'+esc(v.title)+'</p></div><button onclick="removeDestaque(\''+v.docId+'\')">Remover</button></div>'});
-html+='<p style="margin:22px 0 6px"><b>Adicionar Anunciante Pago</b></p><input id="aName" placeholder="Nome do negócio"><input id="aDesc" placeholder="O que vende"><input id="aWhats" placeholder="WhatsApp do anunciante. Ex: 84xxxxxxx"><input id="aImage" placeholder="Link da foto do anúncio (opcional)"><input id="aVideo" placeholder="Link do vídeo no YouTube (opcional)"><input id="aLink" placeholder="Link do perfil/site (opcional)"><button class="addBtn" onclick="addAnunciante()">Adicionar Anunciante</button>';
-anunciantes.forEach(a=>{html+='<div class="playItem">'+(adImage(a)?'<img src="'+adImage(a)+'">':'')+'<div><b>'+esc(a.name)+'</b><p>'+esc(a.whats||"")+'</p></div><button onclick="removeAnunciante(\''+a.docId+'\')">Remover</button></div>'});
+let utilizadores=[],totalPremium=0;
+try{const snap=await db.collection("users").get();snap.forEach(d=>{const u=d.data();u.uid=d.id;utilizadores.push(u);if(u.premiumUntil&&u.premiumUntil>Date.now())totalPremium++})}catch(e){}
+let html='<div class="adminWrap">';
+html+='<div class="adminHead"><h2>Painel Admin</h2><p>Privado, só tu vês isto.</p><div class="adminStats"><div><b>'+utilizadores.length+'</b><span>Utilizadores</span></div><div><b>'+totalPremium+'</b><span>Premium ativo</span></div><div><b>'+anunciantes.length+'</b><span>Anunciantes</span></div></div></div>';
+html+='<div class="adminTabs">';
+html+='<button class="adminTab" onclick="adminTab(\'utilizadores\',this)">Utilizadores</button>';
+html+='<button class="adminTab" onclick="adminTab(\'destaques\',this)">Destaques</button>';
+html+='<button class="adminTab" onclick="adminTab(\'anunciantes\',this)">Anunciantes</button>';
 html+='</div>';
-try{const snap=await db.collection("users").get();html+='<div class="adminBox"><div class="price">'+snap.size+'</div><p>utilizadores cadastrados</p></div>';snap.forEach(d=>{const u=d.data();const ativo=u.premiumUntil&&u.premiumUntil>Date.now();const fim=ativo?new Date(u.premiumUntil).toLocaleString("pt-PT"):"";html+='<div class="playItem"><div><b>'+esc(u.name||"Sem nome")+'</b><p>'+esc(u.email||"")+(ativo?' - PREMIUM até '+fim:'')+'</p></div>'+(ativo?'<button onclick="tirarPremium(\''+d.id+'\')">Tirar Premium</button>':'<button style="background:#009e4d" onclick="darPremium(\''+d.id+'\')">Dar Premium 1 dia</button>')+'</div>'})}catch(e){}
-$("adminPanel").innerHTML=html}
+html+='<div class="adminSection" id="admin-utilizadores">';
+if(!utilizadores.length)html+='<div class="empty">Sem utilizadores ainda.</div>';
+utilizadores.forEach(u=>{const ativo=u.premiumUntil&&u.premiumUntil>Date.now();const fim=ativo?new Date(u.premiumUntil).toLocaleString("pt-PT"):"";html+='<div class="playItem"><div><b>'+esc(u.name||"Sem nome")+'</b><p>'+esc(u.email||"")+(ativo?' - PREMIUM até '+fim:'')+'</p></div>'+(ativo?'<button onclick="tirarPremium(\''+u.uid+'\')">Tirar Premium</button>':'<button style="background:#009e4d" onclick="darPremium(\''+u.uid+'\')">Dar Premium 1 dia</button>')+'</div>'});
+html+='</div>';
+html+='<div class="adminSection" id="admin-destaques"><div class="adminBox"><h3>Adicionar aos Destaques</h3><input id="dArtist" placeholder="Nome do artista"><input id="dTitle" placeholder="Nome da música ou vídeo"><input id="dLink" placeholder="Link do YouTube"><button class="addBtn" onclick="addDestaque()">Adicionar aos Destaques</button></div>';
+if(!extraDestaques.length)html+='<div class="empty">Ainda não adicionaste destaques.</div>';
+extraDestaques.forEach(v=>{html+='<div class="playItem"><img src="'+thumb(v)+'"><div><b>'+esc(v.artist)+'</b><p>'+esc(v.title)+'</p></div><button onclick="removeDestaque(\''+v.docId+'\')">Remover</button></div>'});
+html+='</div>';
+html+='<div class="adminSection" id="admin-anunciantes"><div class="adminBox"><h3>Adicionar Anunciante Pago</h3><input id="aName" placeholder="Nome do negócio"><input id="aDesc" placeholder="O que vende"><input id="aWhats" placeholder="WhatsApp do anunciante. Ex: 84xxxxxxx"><input id="aImage" placeholder="Link da foto do anúncio (opcional)"><input id="aVideo" placeholder="Link do vídeo no YouTube (opcional)"><input id="aLink" placeholder="Link do perfil/site (opcional)"><button class="addBtn" onclick="addAnunciante()">Adicionar Anunciante</button></div>';
+if(!anunciantes.length)html+='<div class="empty">Ainda não tens anunciantes.</div>';
+anunciantes.forEach(a=>{html+='<div class="playItem">'+(adImage(a)?'<img src="'+adImage(a)+'">':'')+'<div><b>'+esc(a.name)+'</b><p>'+esc(a.whats||"")+'</p></div><button onclick="removeAnunciante(\''+a.docId+'\')">Remover</button></div>'});
+html+='</div></div>';
+$("adminPanel").innerHTML=html;
+const ordem=["utilizadores","destaques","anunciantes"];
+adminTab(adminAbaAtual,document.querySelectorAll(".adminTab")[ordem.indexOf(adminAbaAtual)])}
 auth.onAuthStateChanged(async u=>{
 user=u;setTimeout(()=>$("splash").style.display="none",1000);
 if(u){
