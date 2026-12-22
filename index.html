@@ -302,15 +302,23 @@ let user=null,current=null,extraDestaques=[],anunciantes=[],currentAd=null,adInd
 let isPremium=false,premiumUntil=0,queue=[],queuePos=0,songsPlayed=0,inPlaylistMode=false,yt=null,adTimer=null;
 let reelQueue=[],reelPos=0,currentReel=null;
 let lastFound=[],currentCat="tudo",lastSearchTerm="",doramaMode=false,afterAd=null,lastContext="",nextPageToken="";
-let pilha=["inicio"],voltando=false;
-function marcarPasso(){if(!voltando)history.pushState({cyborg:1},"")}
+let telaAtual="inicio",voltando=false,pilha=[];
+function estado(){return{tela:telaAtual,cat:currentCat,pesquisa:$("searchResults").style.display!=="none",termo:lastSearchTerm}}
+function registrarPasso(){if(voltando)return;const e=estado();const ultimo=pilha[pilha.length-1];if(ultimo&&ultimo.tela===e.tela&&ultimo.cat===e.cat&&ultimo.pesquisa===e.pesquisa&&ultimo.termo===e.termo)return;pilha.push(e);history.pushState({cyborg:1},"")}
 function voltarUmPasso(){history.back()}
+function aplicarEstado(e){
+voltando=true;
+go(e.tela);
+const ordem=["tudo","musicas","karaoke","doramas","filmes","videos","outros"];
+filtrarCategoria(e.cat,document.querySelectorAll(".catBtn")[ordem.indexOf(e.cat)],false);
+if(e.pesquisa){$("homeContent").style.display="none";$("searchResults").style.display="block"}
+else{$("homeContent").style.display="block";$("searchResults").style.display="none";renderContinuar()}
+voltando=false}
 window.addEventListener("popstate",function(){
 if($("adOverlay").classList.contains("on")){history.pushState({cyborg:1},"");return}
 if($("player").classList.contains("on")){closePlayer();return}
 if($("reelPlayer").classList.contains("on")){closeReel();return}
-if($("searchResults").style.display!=="none"&&$("inicio").classList.contains("on")){clearSearch();if(pilha.length>1&&pilha[pilha.length-1]==="inicio")pilha.pop();return}
-if(pilha.length>1){pilha.pop();voltando=true;go(pilha[pilha.length-1]);voltando=false;return}
+if(pilha.length>1){pilha.pop();aplicarEstado(pilha[pilha.length-1])}
 });
 const videos=[
 {id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Combination",star:1},
@@ -354,7 +362,10 @@ function pesquisarNaCategoria(){const t=$("catQ").value.trim();if(!t)return;cons
 function pesquisarDentro(){const t=$("inQ").value.trim();if(!t)return;q.value=t+" "+lastContext;toggleSearchBtn();searchVideos()}
 function pesquisarShorts(){const t=$("shortQ").value.trim()||"comedia mocambique";searchTerm(t+" #shorts")}
 function mostrarCategorias(tipo){const lista=categorias.filter(c=>tipo==="tudo"||c.tipo===tipo);const musica=tipo==="tudo"||tipo==="musicas"?semRepetidos(videos.concat(extraDestaques)).map(gridItem).join(""):"";$("novidades").innerHTML=musica+lista.map(catItem).join("")}
-function filtrarCategoria(tipo,btn){currentCat=tipo;document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");$("catQ").value="";toggleCatBtn();const nomes={tudo:"Pesquisar aqui...",musicas:"Pesquisar músicas...",karaoke:"Pesquisar karaokê...",doramas:"Pesquisar doramas...",filmes:"Pesquisar filmes...",videos:"Pesquisar vídeos...",outros:"Pesquisar aqui..."};$("catQ").placeholder=nomes[tipo]||"Pesquisar aqui...";mostrarCategorias(tipo)}
+function filtrarCategoria(tipo,btn,registrar){
+const mudou=currentCat!==tipo;
+currentCat=tipo;document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");$("catQ").value="";toggleCatBtn();const nomes={tudo:"Pesquisar aqui...",musicas:"Pesquisar músicas...",karaoke:"Pesquisar karaokê...",doramas:"Pesquisar doramas...",filmes:"Pesquisar filmes...",videos:"Pesquisar vídeos...",outros:"Pesquisar aqui..."};$("catQ").placeholder=nomes[tipo]||"Pesquisar aqui...";mostrarCategorias(tipo);
+if(mudou&&registrar!==false)registrarPasso()}
 function filtrarGrelha(){const t=$("catQ").value.trim().toLowerCase();if(!t){mostrarCategorias(currentCat);return}const cats=categorias.filter(c=>(currentCat==="tudo"||c.tipo===currentCat)&&(c.nome+" "+c.desc).toLowerCase().includes(t));const vids=(currentCat==="tudo"||currentCat==="musicas")?semRepetidos(videos.concat(extraDestaques)).filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t)):[];$("novidades").innerHTML=vids.map(gridItem).join("")+cats.map(catItem).join("")||'<div class="empty">Clica em Pesquisar para procurar no YouTube.</div>'}
 function adImage(a){if(a.image)return a.image;const id=youtubeId(a.video||"");return id?"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg":""}
 function showTopAd(){if(isPremium||!anunciantes.length){$("adTop").style.display="none";return}currentAd=anunciantes[adIndex%anunciantes.length];$("adTop").style.display="block";$("adTop").innerHTML=(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'')+'<div class="adInfo"><span class="tag">ANUNCIO</span><h3>'+esc(currentAd.name)+'</h3><p>'+esc(currentAd.desc||"")+'</p></div>'}
@@ -385,11 +396,10 @@ if(data.error)throw new Error(data.error.message);
 nextPageToken=data.nextPageToken||"";
 return semRepetidos((data.items||[]).filter(i=>i.id&&i.id.videoId).map(i=>({id:i.id.videoId,artist:i.snippet.channelTitle,title:i.snippet.title})))}
 async function searchVideos(){
-const t=q.value.trim();if(!t){clearSearch();return}
-const jaEstava=$("searchResults").style.display!=="none";
+const t=q.value.trim();if(!t)return;
 lastSearchTerm=t;nextPageToken="";
 $("homeContent").style.display="none";$("searchResults").style.display="block";$("inQ").value="";toggleInBtn();$("moreBtn").style.display="none";
-if(!jaEstava)marcarPasso();
+registrarPasso();
 $("searchTitle").textContent="A pesquisar...";$("results").innerHTML="";$("noResult").innerHTML='<div class="empty">A procurar no YouTube...</div>';
 try{
 lastFound=await buscarYouTube(t,"");
@@ -419,10 +429,10 @@ function limparHistorico(){localStorage.removeItem(historyKey());renderContinuar
 function renderContinuar(){const h=getHistory();$("continuarBox").style.display=h.length?"block":"none";$("continuar").innerHTML=h.slice(0,4).map(gridItem).join("")}
 function shareVideo(){if(!current)return;const texto="Estou a ver na Cyborg Play: "+current.artist+" - "+current.title+"\nhttps://www.youtube.com/watch?v="+current.id+"\n\nBaixa a Cyborg Play: músicas, doramas, filmes, karaokê e muito mais num só aplicativo!";window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank")}
 function onYouTubeIframeAPIReady(){}
-function playVideo(v){if(doramaMode&&!isPremium&&anunciantes.length){doramaMode=false;showAd(()=>playVideo(v));return}current=v;addHistory(v);inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;if(!$("player").classList.contains("on"))marcarPasso();$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
+function playVideo(v){if(doramaMode&&!isPremium&&anunciantes.length){doramaMode=false;showAd(()=>playVideo(v));return}current=v;addHistory(v);inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;if(!$("player").classList.contains("on"))history.pushState({cyborg:1},"");$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
 function onPlayerState(e){if(e.data===YT.PlayerState.ENDED&&inPlaylistMode)nextSong()}
 function playPlaylist(){queue=getPlaylist();if(!queue.length){alert("A Playlist está vazia. Adiciona músicas primeiro.");return}queuePos=0;songsPlayed=0;inPlaylistMode=true;playQueueSong()}
-function playQueueSong(){const v=queue[queuePos];if(!v){closePlayer();alert("Fim da Playlist.");return}current=v;addHistory(v);$("nextBtn").style.display="block";$("playerTitle").textContent=(queuePos+1)+"/"+queue.length+" - "+v.artist+" - "+v.title;if(!$("player").classList.contains("on"))marcarPasso();$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
+function playQueueSong(){const v=queue[queuePos];if(!v){closePlayer();alert("Fim da Playlist.");return}current=v;addHistory(v);$("nextBtn").style.display="block";$("playerTitle").textContent=(queuePos+1)+"/"+queue.length+" - "+v.artist+" - "+v.title;if(!$("player").classList.contains("on"))history.pushState({cyborg:1},"");$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
 function nextSong(){songsPlayed++;queuePos++;if(queuePos>=queue.length){closePlayer();alert("Fim da Playlist.");return}if(!isPremium&&anunciantes.length&&songsPlayed%3===0){showAd()}else playQueueSong()}
 function showAd(cb){afterAd=cb||null;currentAd=anunciantes[Math.floor(Math.random()*anunciantes.length)];if(yt&&yt.pauseVideo)yt.pauseVideo();const vid=youtubeId(currentAd.video||"");$("adMedia").innerHTML=vid?'<iframe src="https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0&playsinline=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>':(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'');$("adName").textContent=currentAd.name;$("adDesc").textContent=currentAd.desc||"";$("adOverlay").classList.add("on");let sec=30;$("adCount").textContent="Anúncio: "+sec+"s";clearInterval(adTimer);adTimer=setInterval(()=>{sec--;$("adCount").textContent="Anúncio: "+sec+"s";if(sec<=0){clearInterval(adTimer);$("adOverlay").classList.remove("on");$("adMedia").innerHTML="";(afterAd?afterAd():playQueueSong());afterAd=null}},1000)}
 function closePlayer(){inPlaylistMode=false;clearInterval(adTimer);$("adOverlay").classList.remove("on");if(yt&&yt.stopVideo)yt.stopVideo();$("player").classList.remove("on");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
@@ -442,16 +452,17 @@ function renderReels(){const p=getReels();$("reelItems").innerHTML=p.length?p.ma
 function reelEmbed(r){const m=r.link.match(/video\/(\d+)/);if(m)return "https://www.tiktok.com/embed/v2/"+m[1];return ""}
 function playReels(){reelQueue=getReels();if(!reelQueue.length){alert("A Playlist de TikToks está vazia.");return}reelPos=0;showReel()}
 function playReelAt(i){reelQueue=getReels();reelPos=i;showReel()}
-function showReel(){currentReel=reelQueue[reelPos];if(!currentReel){closeReel();alert("Fim dos TikToks.");return}const emb=reelEmbed(currentReel);$("reelPlayerTitle").textContent=(reelPos+1)+"/"+reelQueue.length+" - "+currentReel.title;$("reelFrame").innerHTML=emb?'<iframe src="'+emb+'" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen scrolling="no"></iframe>':'<div class="empty" style="color:#fff">Este link curto do TikTok não abre dentro da app.<br>Clica em Abrir no TikTok, copia o link completo do vídeo e cola outra vez.</div>';if(!$("reelPlayer").classList.contains("on"))marcarPasso();$("reelPlayer").classList.add("on")}
+function showReel(){currentReel=reelQueue[reelPos];if(!currentReel){closeReel();alert("Fim dos TikToks.");return}const emb=reelEmbed(currentReel);$("reelPlayerTitle").textContent=(reelPos+1)+"/"+reelQueue.length+" - "+currentReel.title;$("reelFrame").innerHTML=emb?'<iframe src="'+emb+'" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen scrolling="no"></iframe>':'<div class="empty" style="color:#fff">Este link curto do TikTok não abre dentro da app.<br>Clica em Abrir no TikTok, copia o link completo do vídeo e cola outra vez.</div>';if(!$("reelPlayer").classList.contains("on"))history.pushState({cyborg:1},"");$("reelPlayer").classList.add("on")}
 function nextReel(){reelPos++;showReel()}
 function openCurrentReel(){if(currentReel)window.open(currentReel.link,"_blank")}
 function closeReel(){$("reelFrame").innerHTML="";$("reelPlayer").classList.remove("on")}
 function go(id,btn){
-if(!voltando&&pilha[pilha.length-1]!==id){pilha.push(id);marcarPasso()}
-document.querySelectorAll("main.screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");else{const map={inicio:0,explorar:1,reels:2,playlist:3,perfil:4,anunciante:0,notificacoes:0};document.querySelectorAll("nav button")[map[id]].classList.add("act")}window.scrollTo({top:0,behavior:"smooth"});if(id==="playlist")renderPlaylist();if(id==="reels")renderReels();if(id==="notificacoes")renderNotificacoes();if(id==="inicio")renderContinuar()}
+telaAtual=id;
+document.querySelectorAll("main.screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");else{const map={inicio:0,explorar:1,reels:2,playlist:3,perfil:4,anunciante:0,notificacoes:0};document.querySelectorAll("nav button")[map[id]].classList.add("act")}window.scrollTo({top:0,behavior:"smooth"});if(id==="playlist")renderPlaylist();if(id==="reels")renderReels();if(id==="notificacoes")renderNotificacoes();if(id==="inicio")renderContinuar();
+registrarPasso()}
 let pullStartY=0,pulling=false;
 document.addEventListener("touchstart",e=>{pullStartY=e.touches[0].clientY;pulling=window.scrollY<=0},{passive:true});
-document.addEventListener("touchend",async e=>{if(!pulling)return;pulling=false;const dy=e.changedTouches[0].clientY-pullStartY;if(dy<90||window.scrollY>0)return;if($("player").classList.contains("on")||$("reelPlayer").classList.contains("on"))return;$("pullRefresh").style.display="block";try{await loadData();if($("searchResults").style.display!=="none"&&lastSearchTerm){q.value=lastSearchTerm;await searchVideos()}renderPlaylist();renderReels()}catch(err){}setTimeout(()=>$("pullRefresh").style.display="none",600)},{passive:true});
+document.addEventListener("touchend",async e=>{if(!pulling)return;pulling=false;const dy=e.changedTouches[0].clientY-pullStartY;if(dy<90||window.scrollY>0)return;if($("player").classList.contains("on")||$("reelPlayer").classList.contains("on"))return;$("pullRefresh").style.display="block";try{await loadData();renderPlaylist();renderReels()}catch(err){}setTimeout(()=>$("pullRefresh").style.display="none",600)},{passive:true});
 function whats(texto){window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto),"_blank")}
 function premium(){whats("Olá António Sitoe, paguei o Cyborg Premium de 80 MT por dia, assistir sem anúncios, por M-Pesa +258 84 478 5208. O meu e-mail é "+(user?user.email:""))}
 function anunciarMusica(){whats("Olá, quero pôr a minha música/vídeo nos Destaques do Cyborg Play.\n\nNome do artista:\nNome da música/vídeo:\nLink da música/vídeo:")}
@@ -480,7 +491,7 @@ $("adminPanel").innerHTML=html}
 auth.onAuthStateChanged(async u=>{
 user=u;setTimeout(()=>$("splash").style.display="none",1000);
 if(u){
-pilha=["inicio"];history.pushState({cyborg:1},"");
+telaAtual="inicio";currentCat="tudo";pilha=[estado()];history.pushState({cyborg:1},"");
 $("login").classList.remove("on");$("app").style.display="block";$("nav").classList.add("on");
 $("userName").textContent=u.displayName||"Utilizador Cyborg";$("userEmail").textContent=u.email;
 $("adminTag").textContent=u.email===ADMIN?"ADMINISTRADOR":"";
