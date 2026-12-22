@@ -166,8 +166,12 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 .adminSection.on{display:block}
 .adminBox{background:#fff;border:1px solid #eee;border-radius:20px;padding:16px;box-shadow:0 5px 18px #0001}
 .adminBox h3{font-size:17px;margin-bottom:8px}
-.adminBox input{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px;background:#fff}
+.adminBox input,.adminBox select{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px;background:#fff}
+.adminBox label{display:block;font-size:13px;font-weight:800;color:#555;margin-top:8px}
 .adminBox .addBtn{width:100%;padding:15px;border-radius:999px;background:#111;color:#fff;font-weight:900;margin-top:8px}
+.duracaoBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.duracaoBtn{padding:11px 2px;border-radius:999px;background:#eee;font-weight:800;font-size:12px}
+.duracaoBtn.act{background:#009e4d;color:#fff}
 .advProfile img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
 .advProfile h2{font-size:28px;margin:16px 0 6px}
 .advProfile p{color:#555;line-height:1.5}
@@ -335,7 +339,7 @@ let user=null,current=null,extraDestaques=[],anunciantes=[],currentAd=null,adInd
 let isPremium=false,premiumUntil=0,queue=[],queuePos=0,songsPlayed=0,inPlaylistMode=false,yt=null,adTimer=null;
 let reelQueue=[],reelPos=0,currentReel=null;
 let lastFound=[],currentCat="tudo",lastSearchTerm="",doramaMode=false,afterAd=null,lastContext="",nextPageToken="";
-let telaAtual="inicio",voltando=false,pilha=[],adminAbaAtual="utilizadores";
+let telaAtual="inicio",voltando=false,pilha=[],adminAbaAtual="utilizadores",destaqueDias=7;
 function estado(){return{tela:telaAtual,cat:currentCat,pesquisa:$("searchResults").style.display!=="none",termo:lastSearchTerm}}
 function registrarPasso(){if(voltando)return;const e=estado();const ultimo=pilha[pilha.length-1];if(ultimo&&ultimo.tela===e.tela&&ultimo.cat===e.cat&&ultimo.pesquisa===e.pesquisa&&ultimo.termo===e.termo)return;pilha.push(e);history.pushState({cyborg:1},"")}
 function voltarUmPasso(){history.back()}
@@ -424,7 +428,7 @@ function showTopAd(){if(isPremium||!anunciantes.length){$("adTop").style.display
 setInterval(()=>{if(anunciantes.length){adIndex++;showTopAd()}},30000);
 function render(){$("destaques").innerHTML=semRepetidos(extraDestaques.concat(videos.filter(v=>v.star))).slice(0,5).map(card).join("");const order=["Mr Bow","Dama do Bling","Lizha James"];$("artistas").innerHTML=order.map(name=>{const v=videos.find(x=>x.artist===name);return '<button class="circle" onclick="artistSearch(\''+name+'\')"><img src="'+thumb(v)+'"><span>'+name+'</span></button>'}).join("");mostrarCategorias(currentCat);showTopAd();atualizarSino();renderContinuar()}
 async function loadData(){
-try{const s1=await db.collection("destaques").orderBy("createdAt","desc").get();extraDestaques=[];s1.forEach(d=>{const v=d.data();v.docId=d.id;extraDestaques.push(v)})}catch(e){}
+try{const s1=await db.collection("destaques").orderBy("createdAt","desc").get();extraDestaques=[];s1.forEach(d=>{const v=d.data();v.docId=d.id;if(!v.destaqueUntil||v.destaqueUntil>Date.now())extraDestaques.push(v)})}catch(e){}
 try{const s2=await db.collection("anunciantes").orderBy("createdAt","desc").get();anunciantes=[];s2.forEach(d=>{const v=d.data();v.docId=d.id;anunciantes.push(v)})}catch(e){}
 render()}
 function listaNotificacoes(){const n=[];extraDestaques.forEach(v=>n.push({img:thumb(v),titulo:"Novo nos Destaques",texto:v.artist+" - "+v.title,video:v}));anunciantes.forEach(a=>n.push({img:adImage(a),titulo:"Novo anunciante",texto:a.name,anunciante:a}));videos.filter(v=>v.star).forEach(v=>n.push({img:thumb(v),titulo:"Destaque Cyborg Play",texto:v.artist+" - "+v.title,video:v}));return n}
@@ -533,7 +537,8 @@ function createEmail(){auth.createUserWithEmailAndPassword(email.value.trim(),pa
 function forgotPass(){if(!email.value.trim()){$("msg").textContent="Escreve o teu e-mail primeiro.";return}auth.sendPasswordResetEmail(email.value.trim()).then(()=>$("msg").textContent="Enviámos um e-mail para recuperares a senha.").catch(erro)}
 function logout(){auth.signOut()}
 function youtubeId(link){const m=(link||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);return m?m[1]:((link||"").trim().length===11?link.trim():"")}
-async function addDestaque(){const id=youtubeId($("dLink").value);if(!id){alert("Link do YouTube inválido.");return}try{await db.collection("destaques").add({id:id,artist:$("dArtist").value.trim()||"Artista",title:$("dTitle").value.trim()||"Sem título",createdAt:new Date()});await loadData();loadAdmin();alert("Adicionado aos Destaques.")}catch(e){alert("Sem permissão. Publica as Rules no Firestore.")}}
+function escolherDuracao(dias,btn){destaqueDias=dias;document.querySelectorAll(".duracaoBtn").forEach(b=>b.classList.remove("act"));btn.classList.add("act")}
+async function addDestaque(){const id=youtubeId($("dLink").value);if(!id){alert("Link do YouTube inválido.");return}const ate=destaqueDias>0?Date.now()+destaqueDias*24*60*60*1000:0;try{await db.collection("destaques").add({id:id,artist:$("dArtist").value.trim()||"Artista",title:$("dTitle").value.trim()||"Sem título",destaqueUntil:ate,createdAt:new Date()});await loadData();loadAdmin();alert(destaqueDias>0?"Adicionado aos Destaques por "+destaqueDias+" dias. Sai sozinho no fim do prazo.":"Adicionado aos Destaques sem fim.")}catch(e){alert("Sem permissão. Publica as Rules no Firestore.")}}
 async function removeDestaque(docId){if(!confirm("Remover dos Destaques?"))return;try{await db.collection("destaques").doc(docId).delete();await loadData();loadAdmin()}catch(e){alert("Sem permissão.")}}
 async function addAnunciante(){if(!$("aName").value.trim()||!$("aWhats").value.trim()){alert("Preenche nome e WhatsApp do anunciante.");return}try{await db.collection("anunciantes").add({name:$("aName").value.trim(),desc:$("aDesc").value.trim(),whats:$("aWhats").value.trim(),image:$("aImage").value.trim(),video:$("aVideo").value.trim(),link:$("aLink").value.trim(),createdAt:new Date()});await loadData();loadAdmin();alert("Anunciante adicionado.")}catch(e){alert("Sem permissão. Publica as Rules dos anunciantes no Firestore.")}}
 async function removeAnunciante(docId){if(!confirm("Remover este anunciante?"))return;try{await db.collection("anunciantes").doc(docId).delete();await loadData();loadAdmin()}catch(e){alert("Sem permissão.")}}
@@ -559,9 +564,9 @@ html+='<div class="adminSection" id="admin-utilizadores">';
 if(!utilizadores.length)html+='<div class="empty">Sem utilizadores ainda.</div>';
 utilizadores.forEach(u=>{const ativo=u.premiumUntil&&u.premiumUntil>Date.now();const fim=ativo?new Date(u.premiumUntil).toLocaleString("pt-PT"):"";html+='<div class="playItem"><div><b>'+esc(u.name||"Sem nome")+'</b><p>'+esc(u.email||"")+(ativo?' - PREMIUM até '+fim:'')+'</p></div>'+(ativo?'<button onclick="tirarPremium(\''+u.uid+'\')">Tirar Premium</button>':'<button style="background:#009e4d" onclick="darPremium(\''+u.uid+'\')">Dar Premium 1 dia</button>')+'</div>'});
 html+='</div>';
-html+='<div class="adminSection" id="admin-destaques"><div class="adminBox"><h3>Adicionar aos Destaques</h3><input id="dArtist" placeholder="Nome do artista"><input id="dTitle" placeholder="Nome da música ou vídeo"><input id="dLink" placeholder="Link do YouTube"><button class="addBtn" onclick="addDestaque()">Adicionar aos Destaques</button></div>';
+html+='<div class="adminSection" id="admin-destaques"><div class="adminBox"><h3>Adicionar aos Destaques</h3><input id="dArtist" placeholder="Nome do artista"><input id="dTitle" placeholder="Nome da música ou vídeo"><input id="dLink" placeholder="Link do YouTube"><label>Durante quanto tempo?</label><div class="duracaoBtns"><button class="duracaoBtn'+(destaqueDias===1?' act':'')+'" onclick="escolherDuracao(1,this)">1 dia</button><button class="duracaoBtn'+(destaqueDias===7?' act':'')+'" onclick="escolherDuracao(7,this)">1 semana</button><button class="duracaoBtn'+(destaqueDias===30?' act':'')+'" onclick="escolherDuracao(30,this)">1 mês</button><button class="duracaoBtn'+(destaqueDias===0?' act':'')+'" onclick="escolherDuracao(0,this)">Sem fim</button></div><button class="addBtn" onclick="addDestaque()">Adicionar aos Destaques</button></div>';
 if(!extraDestaques.length)html+='<div class="empty">Ainda não adicionaste destaques.</div>';
-extraDestaques.forEach(v=>{html+='<div class="playItem"><img src="'+thumb(v)+'"><div><b>'+esc(v.artist)+'</b><p>'+esc(v.title)+'</p></div><button onclick="removeDestaque(\''+v.docId+'\')">Remover</button></div>'});
+extraDestaques.forEach(v=>{const ate=v.destaqueUntil?"Até "+new Date(v.destaqueUntil).toLocaleDateString("pt-PT"):"Sem fim";html+='<div class="playItem"><img src="'+thumb(v)+'"><div><b>'+esc(v.artist)+'</b><p>'+esc(v.title)+'</p><p style="color:#009e4d;font-weight:800">'+ate+'</p></div><button onclick="removeDestaque(\''+v.docId+'\')">Remover</button></div>'});
 html+='</div>';
 html+='<div class="adminSection" id="admin-anunciantes"><div class="adminBox"><h3>Adicionar Anunciante Pago</h3><input id="aName" placeholder="Nome do negócio"><input id="aDesc" placeholder="O que vende"><input id="aWhats" placeholder="WhatsApp do anunciante. Ex: 84xxxxxxx"><input id="aImage" placeholder="Link da foto do anúncio (opcional)"><input id="aVideo" placeholder="Link do vídeo no YouTube (opcional)"><input id="aLink" placeholder="Link do perfil/site (opcional)"><button class="addBtn" onclick="addAnunciante()">Adicionar Anunciante</button></div>';
 if(!anunciantes.length)html+='<div class="empty">Ainda não tens anunciantes.</div>';
