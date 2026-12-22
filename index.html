@@ -69,6 +69,7 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .anuncio button{flex:1;padding:10px 6px;border-radius:999px;font-weight:800;font-size:13px}
 .anuncio .b1{background:#fff;color:#009e4d;border:1px solid #009e4d}
 .anuncio .b2{background:#fff;color:#e30613;border:1px solid #e30613}
+.searchWrap{position:relative}
 .search{display:flex;gap:9px;margin:14px 0;align-items:center}
 .search .box{flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:0 16px;background:#fff}
 .search .box svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2}
@@ -77,11 +78,21 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .search .mic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
 .search .goBtn{display:none;height:52px;padding:0 20px;border-radius:999px;background:#009e4d;color:#fff;font-weight:900;font-size:15px;align-items:center;gap:7px;flex:none}
 .search .goBtn svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2.5}
+.sugestoes{display:none;position:absolute;left:0;right:61px;top:60px;background:#fff;border:1px solid #e5e5e5;border-radius:16px;box-shadow:0 10px 28px #0002;z-index:20;overflow:hidden}
+.sugestoes button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 16px;font-size:14px;color:#333;border-bottom:1px solid #f3f3f3}
+.sugestoes button:last-child{border-bottom:0}
+.sugestoes .relogio{color:#999;font-size:15px}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
 .catBtn{padding:11px 18px;border-radius:999px;font-weight:800;white-space:nowrap;background:#eee;color:#111}
 .catBtn.act{background:#009e4d;color:#fff}
 .sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
 .sec h2{font-size:20px}.sec button{color:#009e4d;font-weight:800}
+.secMini{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px}
+.secMini h2{font-size:15px;color:#444}.secMini button{color:#999;font-weight:700;font-size:12px}
+.continuarRow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.continuarRow article{flex:0 0 132px;background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden}
+.continuarRow img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.continuarRow h3{font-size:11px;line-height:1.3;padding:6px 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .destaques{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .card{text-align:center;min-width:0}
 .card .thumb{position:relative;border-radius:50%;overflow:hidden;border:3px solid #e30613;box-shadow:0 4px 12px #0002}
@@ -187,17 +198,20 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button onclick="premium()">Aderir Agora</button>
 </div>
 <div id="homeContent">
-<div id="continuarBox" style="display:none">
-<div class="sec"><h2>Continuar a ver</h2><button onclick="limparHistorico()">Limpar</button></div>
-<div class="grid" id="continuar"></div>
-</div>
 <div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo</button></div>
 <div class="destaques" id="destaques"></div>
+<div id="continuarBox" style="display:none">
+<div class="secMini"><h2>Continuar a ver</h2><button onclick="limparHistorico()">Limpar</button></div>
+<div class="continuarRow" id="continuar"></div>
+</div>
 <button id="adTop" onclick="openAdvertiser(currentAd)"></button>
+<div class="searchWrap">
 <div class="search">
-<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Pesquisar no YouTube..."></div>
+<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Pesquisar no YouTube..." autocomplete="off"></div>
 <button class="mic" id="micBtn" onclick="voiceSearch('q')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
-<button class="goBtn" id="searchBtn" onclick="searchVideos()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+<button class="goBtn" id="searchBtn" onclick="pesquisarPrincipal()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+</div>
+<div class="sugestoes" id="sugQ"></div>
 </div>
 <div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver todos</button></div>
 <div class="circles" id="artistas"></div>
@@ -209,10 +223,13 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <div class="botoes"><button class="b1" onclick="anunciarMusica()">Música ou Vídeo nos Destaques</button><button class="b2" onclick="anunciarNegocio()">Anunciar Negócio</button></div></div>
 </div>
 <div id="searchResults" style="display:none">
+<div class="searchWrap">
 <div class="search">
-<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="inQ" placeholder="Pesquisar mais aqui..." oninput="toggleInBtn()"></div>
+<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="inQ" placeholder="Pesquisar mais aqui..." autocomplete="off" oninput="toggleInBtn();mostrarSugestoes('inQ','sugIn')"></div>
 <button class="mic" id="micIn" onclick="voiceSearch('inQ')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
 <button class="goBtn" id="btnIn" onclick="pesquisarDentro()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+</div>
+<div class="sugestoes" id="sugIn"></div>
 </div>
 <div class="sec"><h2 id="searchTitle">Resultados</h2><button onclick="voltarUmPasso()">Voltar</button></div>
 <div class="grid" id="results"></div><div id="noResult"></div>
@@ -221,10 +238,13 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 </main>
 <main class="screen" id="explorar">
 <div class="sec"><h2>Explorar</h2></div>
+<div class="searchWrap">
 <div class="search">
-<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="catQ" placeholder="Pesquisar aqui..." oninput="filtrarGrelha();toggleCatBtn()"></div>
+<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="catQ" placeholder="Pesquisar aqui..." autocomplete="off" oninput="filtrarGrelha();toggleCatBtn();mostrarSugestoes('catQ','sugCat')"></div>
 <button class="mic" id="micCat" onclick="voiceSearch('catQ')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
 <button class="goBtn" id="btnCat" onclick="pesquisarNaCategoria()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+</div>
+<div class="sugestoes" id="sugCat"></div>
 </div>
 <div class="cats">
 <button class="catBtn act" onclick="filtrarCategoria('tudo',this)">Tudo</button>
@@ -312,7 +332,7 @@ go(e.tela);
 const ordem=["tudo","musicas","karaoke","doramas","filmes","videos","outros"];
 filtrarCategoria(e.cat,document.querySelectorAll(".catBtn")[ordem.indexOf(e.cat)],false);
 if(e.pesquisa){$("homeContent").style.display="none";$("searchResults").style.display="block"}
-else{$("homeContent").style.display="block";$("searchResults").style.display="none";renderContinuar()}
+else{$("homeContent").style.display="block";$("searchResults").style.display="none";limparBarraPesquisa();renderContinuar()}
 voltando=false}
 window.addEventListener("popstate",function(){
 if($("adOverlay").classList.contains("on")){history.pushState({cyborg:1},"");return}
@@ -320,6 +340,23 @@ if($("player").classList.contains("on")){closePlayer();return}
 if($("reelPlayer").classList.contains("on")){closeReel();return}
 if(pilha.length>1){pilha.pop();aplicarEstado(pilha[pilha.length-1])}
 });
+function pesquisasKey(){return "pesquisas_"+(user?user.email:"guest")}
+function getPesquisas(){return JSON.parse(localStorage.getItem(pesquisasKey())||"[]")}
+function guardarPesquisa(t){t=(t||"").trim();if(t.length<2)return;let p=getPesquisas().filter(x=>x.toLowerCase()!==t.toLowerCase());p.unshift(t);localStorage.setItem(pesquisasKey(),JSON.stringify(p.slice(0,15)))}
+function mostrarSugestoes(campoId,caixaId){
+const texto=$(campoId).value.trim().toLowerCase();
+const lista=getPesquisas().filter(p=>!texto||p.toLowerCase().includes(texto)).slice(0,5);
+const caixa=$(caixaId);
+if(!lista.length){caixa.style.display="none";return}
+caixa.innerHTML=lista.map(p=>'<button onmousedown="usarSugestao(\''+campoId+'\',\''+caixaId+'\',this.dataset.t)" data-t="'+esc(p)+'"><span class="relogio">◷</span>'+esc(p)+'</button>').join("");
+caixa.style.display="block"}
+function esconderSugestoes(){document.querySelectorAll(".sugestoes").forEach(s=>s.style.display="none")}
+function usarSugestao(campoId,caixaId,texto){
+$(campoId).value=texto;$(caixaId).style.display="none";
+if(campoId==="q"){toggleSearchBtn();pesquisarPrincipal()}
+else if(campoId==="catQ"){toggleCatBtn();pesquisarNaCategoria()}
+else{toggleInBtn();pesquisarDentro()}}
+function limparBarraPesquisa(){q.value="";toggleSearchBtn();esconderSugestoes()}
 const videos=[
 {id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Combination",star:1},
 {id:"i2XzYOVjkiU",artist:"Lizha James",title:"Alida",star:1},
@@ -354,17 +391,19 @@ const esc=s=>(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&q
 function semRepetidos(lista){const vistos={};return lista.filter(v=>{if(!v.id||vistos[v.id])return false;vistos[v.id]=1;return true})}
 function verSenha(){pass.type=pass.type==="password"?"text":"password"}
 function card(v){return '<article class="card" onclick=\'playVideo('+JSON.stringify(v)+')\'><div class="thumb"><img src="'+thumb(v)+'"><span class="play"><i></i></span></div><h3>'+esc(v.artist)+'</h3><p>'+esc(v.title)+'</p></article>'}
+function miniCard(v){return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'><img loading="lazy" src="'+thumb(v)+'"><h3>'+esc(v.title)+'</h3></article>'}
 function gridItem(v){return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'><img loading="lazy" src="'+thumb(v)+'"><div><h3>'+esc(v.title)+'</h3><p>'+esc(v.artist)+'</p></div></article>'}
 function catItem(c){return '<article onclick="searchTerm(\''+c.busca+'\')"><div class="capa" style="background:'+c.cor+'">'+c.icone+'</div><div><h3>'+c.nome+'</h3><p>'+c.desc+'</p></div></article>'}
 function contextoCategoria(){const m={musicas:"musica mocambique",karaoke:"karaoke portugues letra",doramas:"dorama curto dublado portugues completo",filmes:"filme completo dublado portugues",videos:"video mocambique",outros:"mocambique",tudo:""};return m[currentCat]||""}
-function searchTerm(texto){doramaMode=texto.includes("dorama")||texto.includes("drama curto");lastContext=texto;go("inicio");q.value=texto;toggleSearchBtn();searchVideos()}
-function pesquisarNaCategoria(){const t=$("catQ").value.trim();if(!t)return;const ctx=contextoCategoria();lastContext=ctx;doramaMode=currentCat==="doramas";go("inicio");q.value=t+" "+ctx;toggleSearchBtn();searchVideos()}
-function pesquisarDentro(){const t=$("inQ").value.trim();if(!t)return;q.value=t+" "+lastContext;toggleSearchBtn();searchVideos()}
-function pesquisarShorts(){const t=$("shortQ").value.trim()||"comedia mocambique";searchTerm(t+" #shorts")}
+function searchTerm(texto){doramaMode=texto.includes("dorama")||texto.includes("drama curto");lastContext=texto;go("inicio");q.value=texto;searchVideos()}
+function pesquisarPrincipal(){guardarPesquisa(q.value);lastContext="";doramaMode=q.value.toLowerCase().includes("dorama");searchVideos()}
+function pesquisarNaCategoria(){const t=$("catQ").value.trim();if(!t)return;guardarPesquisa(t);const ctx=contextoCategoria();lastContext=ctx;doramaMode=currentCat==="doramas";go("inicio");q.value=t+" "+ctx;searchVideos()}
+function pesquisarDentro(){const t=$("inQ").value.trim();if(!t)return;guardarPesquisa(t);q.value=t+" "+lastContext;searchVideos()}
+function pesquisarShorts(){const t=$("shortQ").value.trim()||"comedia mocambique";guardarPesquisa(t);searchTerm(t+" #shorts")}
 function mostrarCategorias(tipo){const lista=categorias.filter(c=>tipo==="tudo"||c.tipo===tipo);const musica=tipo==="tudo"||tipo==="musicas"?semRepetidos(videos.concat(extraDestaques)).map(gridItem).join(""):"";$("novidades").innerHTML=musica+lista.map(catItem).join("")}
 function filtrarCategoria(tipo,btn,registrar){
 const mudou=currentCat!==tipo;
-currentCat=tipo;document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");$("catQ").value="";toggleCatBtn();const nomes={tudo:"Pesquisar aqui...",musicas:"Pesquisar músicas...",karaoke:"Pesquisar karaokê...",doramas:"Pesquisar doramas...",filmes:"Pesquisar filmes...",videos:"Pesquisar vídeos...",outros:"Pesquisar aqui..."};$("catQ").placeholder=nomes[tipo]||"Pesquisar aqui...";mostrarCategorias(tipo);
+currentCat=tipo;document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");$("catQ").value="";toggleCatBtn();esconderSugestoes();const nomes={tudo:"Pesquisar aqui...",musicas:"Pesquisar músicas...",karaoke:"Pesquisar karaokê...",doramas:"Pesquisar doramas...",filmes:"Pesquisar filmes...",videos:"Pesquisar vídeos...",outros:"Pesquisar aqui..."};$("catQ").placeholder=nomes[tipo]||"Pesquisar aqui...";mostrarCategorias(tipo);
 if(mudou&&registrar!==false)registrarPasso()}
 function filtrarGrelha(){const t=$("catQ").value.trim().toLowerCase();if(!t){mostrarCategorias(currentCat);return}const cats=categorias.filter(c=>(currentCat==="tudo"||c.tipo===currentCat)&&(c.nome+" "+c.desc).toLowerCase().includes(t));const vids=(currentCat==="tudo"||currentCat==="musicas")?semRepetidos(videos.concat(extraDestaques)).filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t)):[];$("novidades").innerHTML=vids.map(gridItem).join("")+cats.map(catItem).join("")||'<div class="empty">Clica em Pesquisar para procurar no YouTube.</div>'}
 function adImage(a){if(a.image)return a.image;const id=youtubeId(a.video||"");return id?"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg":""}
@@ -385,7 +424,13 @@ function artistSearch(name){searchTerm(name+" mocambique")}
 function toggleSearchBtn(){const has=q.value.trim().length>0;$("micBtn").style.display=has?"none":"flex";$("searchBtn").style.display=has?"flex":"none"}
 function toggleCatBtn(){const has=$("catQ").value.trim().length>0;$("micCat").style.display=has?"none":"flex";$("btnCat").style.display=has?"flex":"none"}
 function toggleInBtn(){const has=$("inQ").value.trim().length>0;$("micIn").style.display=has?"none":"flex";$("btnIn").style.display=has?"flex":"none"}
-q.addEventListener("input",toggleSearchBtn);
+q.addEventListener("input",function(){toggleSearchBtn();mostrarSugestoes("q","sugQ")});
+q.addEventListener("focus",function(){mostrarSugestoes("q","sugQ")});
+q.addEventListener("blur",function(){setTimeout(()=>$("sugQ").style.display="none",200)});
+$("catQ").addEventListener("focus",function(){mostrarSugestoes("catQ","sugCat")});
+$("catQ").addEventListener("blur",function(){setTimeout(()=>$("sugCat").style.display="none",200)});
+$("inQ").addEventListener("focus",function(){mostrarSugestoes("inQ","sugIn")});
+$("inQ").addEventListener("blur",function(){setTimeout(()=>$("sugIn").style.display="none",200)});
 $("catQ").addEventListener("keydown",e=>{if(e.key==="Enter")pesquisarNaCategoria()});
 $("inQ").addEventListener("keydown",e=>{if(e.key==="Enter")pesquisarDentro()});
 async function buscarYouTube(t,token){
@@ -400,6 +445,7 @@ const t=q.value.trim();if(!t)return;
 lastSearchTerm=t;nextPageToken="";
 $("homeContent").style.display="none";$("searchResults").style.display="block";$("inQ").value="";toggleInBtn();$("moreBtn").style.display="none";
 registrarPasso();
+limparBarraPesquisa();
 $("searchTitle").textContent="A pesquisar...";$("results").innerHTML="";$("noResult").innerHTML='<div class="empty">A procurar no YouTube...</div>';
 try{
 lastFound=await buscarYouTube(t,"");
@@ -419,14 +465,14 @@ $("results").innerHTML=lastFound.map(gridItem).join("");
 $("moreBtn").style.display=nextPageToken?"block":"none";
 }catch(e){alert("Não foi possível carregar mais.")}
 $("moreBtn").textContent="Ver Mais"}
-function clearSearch(){q.value="";toggleSearchBtn();$("homeContent").style.display="block";$("searchResults").style.display="none";renderContinuar()}
-q.addEventListener("keydown",e=>{if(e.key==="Enter")searchVideos()});
-function voiceSearch(id){const campo=$(id);const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){campo.focus();alert("Escreve o nome do que queres pesquisar.");return}const r=new R();r.lang="pt-PT";r.onresult=e=>{campo.value=e.results[0][0].transcript;if(id==="q"){toggleSearchBtn();searchVideos()}else if(id==="catQ"){filtrarGrelha();toggleCatBtn();pesquisarNaCategoria()}else{toggleInBtn();pesquisarDentro()}};r.start()}
+function clearSearch(){limparBarraPesquisa();$("homeContent").style.display="block";$("searchResults").style.display="none";renderContinuar()}
+q.addEventListener("keydown",e=>{if(e.key==="Enter")pesquisarPrincipal()});
+function voiceSearch(id){const campo=$(id);const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){campo.focus();alert("Escreve o nome do que queres pesquisar.");return}const r=new R();r.lang="pt-PT";r.onresult=e=>{campo.value=e.results[0][0].transcript;if(id==="q"){toggleSearchBtn();pesquisarPrincipal()}else if(id==="catQ"){filtrarGrelha();toggleCatBtn();pesquisarNaCategoria()}else{toggleInBtn();pesquisarDentro()}};r.start()}
 function historyKey(){return "historico_"+(user?user.email:"guest")}
 function getHistory(){return JSON.parse(localStorage.getItem(historyKey())||"[]")}
 function addHistory(v){let h=getHistory().filter(x=>x.id!==v.id);h.unshift({id:v.id,artist:v.artist,title:v.title});localStorage.setItem(historyKey(),JSON.stringify(h.slice(0,10)));renderContinuar()}
 function limparHistorico(){localStorage.removeItem(historyKey());renderContinuar()}
-function renderContinuar(){const h=getHistory();$("continuarBox").style.display=h.length?"block":"none";$("continuar").innerHTML=h.slice(0,4).map(gridItem).join("")}
+function renderContinuar(){const h=getHistory();$("continuarBox").style.display=h.length?"block":"none";$("continuar").innerHTML=h.slice(0,8).map(miniCard).join("")}
 function shareVideo(){if(!current)return;const texto="Estou a ver na Cyborg Play: "+current.artist+" - "+current.title+"\nhttps://www.youtube.com/watch?v="+current.id+"\n\nBaixa a Cyborg Play: músicas, doramas, filmes, karaokê e muito mais num só aplicativo!";window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank")}
 function onYouTubeIframeAPIReady(){}
 function playVideo(v){if(doramaMode&&!isPremium&&anunciantes.length){doramaMode=false;showAd(()=>playVideo(v));return}current=v;addHistory(v);inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;if(!$("player").classList.contains("on"))history.pushState({cyborg:1},"");$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
@@ -457,7 +503,7 @@ function nextReel(){reelPos++;showReel()}
 function openCurrentReel(){if(currentReel)window.open(currentReel.link,"_blank")}
 function closeReel(){$("reelFrame").innerHTML="";$("reelPlayer").classList.remove("on")}
 function go(id,btn){
-telaAtual=id;
+telaAtual=id;esconderSugestoes();
 document.querySelectorAll("main.screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");else{const map={inicio:0,explorar:1,reels:2,playlist:3,perfil:4,anunciante:0,notificacoes:0};document.querySelectorAll("nav button")[map[id]].classList.add("act")}window.scrollTo({top:0,behavior:"smooth"});if(id==="playlist")renderPlaylist();if(id==="reels")renderReels();if(id==="notificacoes")renderNotificacoes();if(id==="inicio")renderContinuar();
 registrarPasso()}
 let pullStartY=0,pulling=false;
@@ -491,7 +537,7 @@ $("adminPanel").innerHTML=html}
 auth.onAuthStateChanged(async u=>{
 user=u;setTimeout(()=>$("splash").style.display="none",1000);
 if(u){
-telaAtual="inicio";currentCat="tudo";pilha=[estado()];history.pushState({cyborg:1},"");
+telaAtual="inicio";currentCat="tudo";limparBarraPesquisa();pilha=[estado()];history.pushState({cyborg:1},"");
 $("login").classList.remove("on");$("app").style.display="block";$("nav").classList.add("on");
 $("userName").textContent=u.displayName||"Utilizador Cyborg";$("userEmail").textContent=u.email;
 $("adminTag").textContent=u.email===ADMIN?"ADMINISTRADOR":"";
