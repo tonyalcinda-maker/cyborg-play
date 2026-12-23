@@ -445,9 +445,9 @@ function miniCard(v){return '<article onclick=\'playVideo('+JSON.stringify(v)+')
 function gridItem(v){return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'><img loading="lazy" src="'+thumb(v)+'"><div><h3>'+esc(v.title)+'</h3><p>'+esc(v.artist)+'</p></div></article>'}
 function catItem(c){return '<article onclick="searchTerm(\''+c.busca+'\')"><div class="capa" style="background:'+c.cor+'">'+c.icone+'</div><div><h3>'+c.nome+'</h3><p>'+c.desc+'</p></div></article>'}
 function contextoCategoria(){const m={musicas:"musica mocambique",karaoke:"karaoke portugues letra",doramas:"dorama curto dublado portugues completo",filmes:"filme completo dublado portugues",videos:"video mocambique",outros:"mocambique",tudo:""};return m[currentCat]||""}
-function searchTerm(texto){doramaMode=texto.includes("dorama")||texto.includes("drama curto");lastContext=texto;go("inicio");q.value=texto;searchVideos()}
-function pesquisarPrincipal(){guardarPesquisa(q.value);lastContext="";doramaMode=q.value.toLowerCase().includes("dorama");searchVideos()}
-function pesquisarNaCategoria(){const t=$("catQ").value.trim();if(!t)return;guardarPesquisa(t);const ctx=contextoCategoria();lastContext=ctx;doramaMode=currentCat==="doramas";go("inicio");q.value=t+" "+ctx;searchVideos()}
+function searchTerm(texto){doramaMode=/dorama|drama curto|filme|novela|noticias|futebol/.test(texto.toLowerCase());lastContext=texto;go("inicio");q.value=texto;searchVideos()}
+function pesquisarPrincipal(){guardarPesquisa(q.value);lastContext="";doramaMode=/dorama|filme|novela/.test(q.value.toLowerCase());searchVideos()}
+function pesquisarNaCategoria(){const t=$("catQ").value.trim();if(!t)return;guardarPesquisa(t);const ctx=contextoCategoria();lastContext=ctx;doramaMode=["doramas","filmes","outros"].includes(currentCat);go("inicio");q.value=t+" "+ctx;searchVideos()}
 function pesquisarDentro(){const t=$("inQ").value.trim();if(!t)return;guardarPesquisa(t);q.value=t+" "+lastContext;searchVideos()}
 function pesquisarShorts(){const t=$("shortQ").value.trim()||"comedia mocambique";guardarPesquisa(t);searchTerm(t+" #shorts")}
 function mostrarCategorias(tipo){const lista=categorias.filter(c=>tipo==="tudo"||c.tipo===tipo);const musica=tipo==="tudo"||tipo==="musicas"?semRepetidos(videos.concat(extraDestaques)).map(gridItem).join(""):"";$("novidades").innerHTML=musica+lista.map(catItem).join("")}
