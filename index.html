@@ -46,17 +46,15 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .iconBtn{width:44px;height:44px;border-radius:50%;background:#f3f3f3;display:flex;align-items:center;justify-content:center;position:relative}
 .iconBtn svg{width:23px;height:23px;fill:none;stroke:#111;stroke-width:2}
 .iconBtn .dot{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#e30613}
-.premium{background:linear-gradient(120deg,#f7d774,#e9b949,#f9e29c);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #b8860b33;position:relative;overflow:hidden;min-height:190px}
-.premium .crownBig{position:absolute;right:22px;top:14px;width:118px;height:82px;fill:#b8860b;opacity:.9}
-.premium .crownSmall{display:inline-flex;width:52px;height:52px;border-radius:50%;background:#ffffff88;align-items:center;justify-content:center;vertical-align:middle;margin-right:10px}
-.premium .crownSmall svg{width:32px;height:24px;fill:#5a4300}
-.premium h2{display:inline-block;font-size:34px;letter-spacing:1px;vertical-align:middle}
-.premium .slogan{font-size:20px;font-weight:800;margin:12px 0 2px 0;text-align:left}
-.premium .price{font-size:24px;font-weight:900;margin-left:0;text-align:left}
-.mpesa{display:inline-block;background:#fff;border-radius:999px;padding:8px 14px;font-weight:900;color:#e30613;margin-top:14px}
-.mpesa b{color:#111;margin-left:10px}
-.premium small{display:block;margin:5px 0 0 12px;font-weight:700}
-.premium button{position:absolute;right:16px;bottom:16px;background:#222;color:#fff;padding:14px 20px;border-radius:14px;font-weight:800}
+.premium{background:linear-gradient(120deg,#f7d774,#e9b949,#f9e29c);border-radius:18px;padding:12px 14px;margin:12px 0;box-shadow:0 6px 18px #b8860b33;display:flex;align-items:center;gap:10px}
+.premium .crownBig{display:none}
+.premium .crownSmall{display:inline-flex;width:40px;height:40px;border-radius:50%;background:#ffffff88;align-items:center;justify-content:center;flex:none}
+.premium .crownSmall svg{width:24px;height:18px;fill:#5a4300}
+.premium h2{font-size:19px;letter-spacing:1px;line-height:1}
+.premium .slogan{font-size:12px;font-weight:800}
+.premium .price{font-size:14px;font-weight:900}
+.mpesa,.premium small{display:none}
+.premium button{margin-left:auto;background:#222;color:#fff;padding:11px 16px;border-radius:999px;font-weight:800;flex:none}
 #adTop{display:none;width:100%;text-align:left;background:#111;color:#fff;border-radius:20px;overflow:hidden;margin:14px 0;box-shadow:0 8px 24px #0003}
 #adTop img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
 #adTop .adInfo{padding:14px 16px}
@@ -68,8 +66,7 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .anuncio .botoes{display:flex;gap:8px;margin-top:10px}
 .anuncio button{flex:1;padding:10px 6px;border-radius:999px;font-weight:800;font-size:13px}
 .anuncio .b1{background:#fff;color:#009e4d;border:1px solid #009e4d}
-.anuncio .b2{background:#fff;color:#e30613;border:1px solid #e30613}
-.searchWrap{position:relative}
+.anuncio .b2{background:#fff;color:#e30613;border:1px solid #e30613}.searchWrap{position:relative}
 .search{display:flex;gap:9px;margin:14px 0;align-items:center}
 .search .box{flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:0 16px;background:#fff}
 .search .box svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2}
@@ -82,70 +79,70 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .sugestoes button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 16px;font-size:14px;color:#333;border-bottom:1px solid #f3f3f3}
 .sugestoes button:last-child{border-bottom:0}
 .sugestoes .relogio{color:#999;font-size:15px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
-.catBtn{padding:11px 18px;border-radius:999px;font-weight:800;white-space:nowrap;background:#eee;color:#111}
+.cats{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
+.catBtn{padding:11px 18px;border-radius:999px;font-weight:800;background:#eee;color:#111}
 .catBtn.act{background:#009e4d;color:#fff}
-.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
-.sec h2{font-size:20px}.sec button{color:#009e4d;font-weight:800}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+.sec h2{font-size:19px}.sec button{color:#009e4d;font-weight:800}
 .secMini{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px}
 .secMini h2{font-size:15px;color:#444}.secMini button{color:#999;font-weight:700;font-size:12px}
-.continuarRow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-.continuarRow article{flex:0 0 132px;background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden}
+.continuarRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.continuarRow article{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;min-width:0}
 .continuarRow img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.continuarRow h3{font-size:11px;line-height:1.3;padding:6px 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.destaques{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.card{text-align:center;min-width:0}
-.card .thumb{position:relative;border-radius:50%;overflow:hidden;border:3px solid #e30613;box-shadow:0 4px 12px #0002}
+.continuarRow h3{font-size:10px;line-height:1.3;padding:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.destaques{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.card{text-align:center;min-width:0;background:#fff;border:1px solid #eee;border-radius:14px;padding:8px 5px;box-shadow:0 3px 10px #0001}
+.card .thumb{position:relative;border-radius:50%;overflow:hidden;border:3px solid #e30613}
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
-.card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#e30613;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#e30613;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .card .play i{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #fff;margin-left:2px}
 .card h3{font-size:11px;margin-top:6px;line-height:1.2}
-.card p{color:#666;font-size:9px;margin-top:3px;line-height:1.3}
-.circles{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 6px;align-items:flex-start}
-.circle{text-align:center;flex:0 0 auto;color:#111;margin-top:23px}
-.circle img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:5px solid #00a651;box-shadow:0 5px 16px #0002}
+.card p{display:none}
+.circles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:start}
+.circle{text-align:center;color:#111;margin-top:20px;min-width:0}
+.circle img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:5px solid #00a651;box-shadow:0 5px 16px #0002}
 .circle.anelVermelho img{border-color:#e30613}
 .circle .nomeArtista{display:block;margin-top:8px;font-weight:800;color:#111;font-size:14px}
 .selo{display:inline-flex;width:17px;height:17px;border-radius:50%;background:#00a651;color:#fff;font-size:11px;font-weight:900;align-items:center;justify-content:center;vertical-align:-3px;margin-left:4px}
 .selo.vermelho{background:#e30613}
 .tvCircle{margin-top:0}
-.tvCircle .tvWrap{width:150px;height:150px;border-radius:50%;border:6px solid #00c853;background:#fff;box-shadow:0 5px 16px #0002;display:flex;align-items:center;justify-content:center;overflow:visible;position:relative}
-.tv{position:relative;width:124px;margin-top:26px}
-.tv .antenas{position:absolute;left:50%;top:-42px;width:92px;height:44px;transform:translateX(-50%);animation:balancar 2.4s ease-in-out infinite;transform-origin:bottom center;z-index:2}
-.tv .antenas:before,.tv .antenas:after{content:"";position:absolute;bottom:0;width:3px;height:48px;background:#222;border-radius:99px}
-.tv .antenas:before{left:24px;transform:rotate(-38deg);transform-origin:bottom}
-.tv .antenas:after{right:24px;transform:rotate(38deg);transform-origin:bottom}
+.tvCircle .tvWrap{width:112px;height:112px;margin:auto;border-radius:50%;border:6px solid #00c853;background:#fff;box-shadow:0 5px 16px #0002;display:flex;align-items:center;justify-content:center;position:relative}
+.tv{position:relative;width:92px;margin-top:20px}
+.tv .antenas{position:absolute;left:50%;top:-34px;width:72px;height:36px;transform:translateX(-50%);animation:balancar 2.4s ease-in-out infinite;transform-origin:bottom center;z-index:2}
+.tv .antenas:before,.tv .antenas:after{content:"";position:absolute;bottom:0;width:3px;height:38px;background:#222;border-radius:99px}
+.tv .antenas:before{left:18px;transform:rotate(-38deg);transform-origin:bottom}
+.tv .antenas:after{right:18px;transform:rotate(38deg);transform-origin:bottom}
 .tv .antenas i{position:absolute;top:-4px;width:8px;height:8px;border-radius:50%;background:#111;display:block}
-.tv .antenas i:first-child{left:4px}
-.tv .antenas i:last-child{right:4px}
+.tv .antenas i:first-child{left:2px}
+.tv .antenas i:last-child{right:2px}
 @keyframes balancar{0%,100%{transform:translateX(-50%) rotate(-2deg)}50%{transform:translateX(-50%) rotate(2deg)}}
-.tv .corpo{background:linear-gradient(145deg,#6b5d4f,#3a332c 55%,#211d19);border:2px solid #8a7a66;border-radius:12px;padding:6px;display:flex;gap:6px;box-shadow:0 6px 14px #0004}
-.tv .ecra{position:relative;flex:1;height:74px;border-radius:9px;overflow:hidden;background:linear-gradient(125deg,#7b1fa2 0%,#e30613 22%,#ff9800 42%,#ffeb3b 58%,#00c853 78%,#00b0ff 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #111}
+.tv .corpo{background:linear-gradient(145deg,#6b5d4f,#3a332c 55%,#211d19);border:2px solid #8a7a66;border-radius:10px;padding:5px;display:flex;gap:5px;box-shadow:0 6px 14px #0004}
+.tv .ecra{position:relative;flex:1;height:54px;border-radius:8px;overflow:hidden;background:linear-gradient(125deg,#7b1fa2 0%,#e30613 22%,#ff9800 42%,#ffeb3b 58%,#00c853 78%,#00b0ff 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #111}
 .tv .ecra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tv .brilho{position:absolute;inset:-40px;background:repeating-linear-gradient(115deg,transparent 0 18px,#ffffff2e 18px 26px,transparent 26px 44px);animation:brilho 2.2s linear infinite}
 @keyframes brilho{0%{transform:translateX(-30px)}100%{transform:translateX(30px)}}
-.tv .ecra .linha1{position:relative;color:#fff;font-size:19px;font-weight:900;font-style:italic;letter-spacing:.5px;line-height:1;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;animation:piscar 1.4s ease-in-out infinite}
-.tv .ecra .linha2{position:relative;color:#ffeb3b;font-size:27px;font-weight:900;font-style:italic;letter-spacing:1px;line-height:1;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;animation:piscar 1.4s ease-in-out infinite}
+.tv .ecra .linha1{position:relative;color:#fff;font-size:14px;font-weight:900;font-style:italic;line-height:1;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;animation:piscar 1.4s ease-in-out infinite}
+.tv .ecra .linha2{position:relative;color:#ffeb3b;font-size:20px;font-weight:900;font-style:italic;line-height:1;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;animation:piscar 1.4s ease-in-out infinite}
 @keyframes piscar{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.tv .ecra small{position:relative;color:#fff;font-size:9px;font-weight:900;text-shadow:1px 1px 0 #000;background:#00000066;padding:2px 7px;border-radius:99px;margin-top:3px}
-.tv .megafone{position:absolute;left:-4px;bottom:-2px;font-size:24px;transform:rotate(-12deg);z-index:3;filter:drop-shadow(1px 2px 2px #0008)}
-.tv .seta{position:absolute;right:4px;bottom:2px;color:#fff;font-size:20px;transform:rotate(38deg);z-index:3;text-shadow:1px 1px 0 #000,-1px -1px 0 #000;animation:setaMexer 1s ease-in-out infinite}
+.tv .ecra small{position:relative;color:#fff;font-size:8px;font-weight:900;text-shadow:1px 1px 0 #000;background:#00000066;padding:2px 6px;border-radius:99px;margin-top:3px}
+.tv .megafone{position:absolute;left:-4px;bottom:-2px;font-size:19px;transform:rotate(-12deg);z-index:3;filter:drop-shadow(1px 2px 2px #0008)}
+.tv .seta{position:absolute;right:4px;bottom:2px;color:#fff;font-size:16px;transform:rotate(38deg);z-index:3;text-shadow:1px 1px 0 #000,-1px -1px 0 #000;animation:setaMexer 1s ease-in-out infinite}
 @keyframes setaMexer{0%,100%{transform:rotate(38deg) translate(0,0)}50%{transform:rotate(38deg) translate(-3px,-3px)}}
-.tv .ladoTv{display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:3px}
-.tv .botaoTv{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#999,#222);border:1px solid #111;display:block;position:relative}
+.tv .ladoTv{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:3px}
+.tv .botaoTv{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#999,#222);border:1px solid #111;display:block;position:relative}
 .tv .botaoTv:after{content:"";position:absolute;left:50%;top:1px;width:2px;height:5px;background:#ddd;transform:translateX(-50%)}
-.tv .coluna{width:14px;flex:1;background:repeating-linear-gradient(0deg,#111 0 2px,#555 2px 4px);border-radius:3px}
-.tv .pes{display:flex;justify-content:space-between;padding:0 16px}
-.tv .pes i{width:6px;height:10px;background:#222;display:block;transform:rotate(12deg);border-radius:2px}
+.tv .coluna{width:12px;flex:1;background:repeating-linear-gradient(0deg,#111 0 2px,#555 2px 4px);border-radius:3px}
+.tv .pes{display:flex;justify-content:space-between;padding:0 14px}
+.tv .pes i{width:6px;height:9px;background:#222;display:block;transform:rotate(12deg);border-radius:2px}
 .tv .pes i:last-child{transform:rotate(-12deg)}
-.tvNome{display:block;margin-top:8px;font-weight:900;color:#111;font-size:17px}
+.tvNome{display:block;margin-top:8px;font-weight:900;color:#111;font-size:16px}
 .tvNome b{color:#00a651}
 .tvNome .megaMini{font-size:14px}
-.playCard{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #eee;border-radius:20px;padding:14px;margin:22px 0;box-shadow:0 5px 18px #0001;width:100%;text-align:left}
-.playCard .cover{width:112px;height:82px;border-radius:14px;background:linear-gradient(135deg,#003d22,#00a651);display:flex;align-items:center;justify-content:center;flex:none}
-.playCard .cover svg{width:46px;height:46px;fill:#fff}
-.playCard h3{font-size:20px;color:#111}.playCard p{color:#666;margin:5px 0 10px}
-.playCard .ver{background:#009e4d;color:#fff;padding:9px 16px;border-radius:999px;font-weight:800}
+.playCard{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #eee;border-radius:18px;padding:12px;margin:18px 0;box-shadow:0 5px 18px #0001;width:100%;text-align:left}
+.playCard .cover{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#003d22,#00a651);display:flex;align-items:center;justify-content:center;flex:none}
+.playCard .cover svg{width:32px;height:32px;fill:#fff}
+.playCard h3{font-size:18px;color:#111}.playCard p{color:#666;margin:4px 0 8px;font-size:14px}
+.playCard .ver{background:#009e4d;color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid article{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #0001}
 .grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
@@ -214,8 +211,7 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 .advProfile p{color:#555;line-height:1.5}
 #pullRefresh{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#009e4d;color:#fff;padding:9px 18px;border-radius:999px;font-weight:800;font-size:13px;display:none;z-index:40;box-shadow:0 6px 18px #0003}
 </style>
-</head>
-<body>
+</head><body>
 <div id="pullRefresh">A atualizar...</div>
 <div id="splash"><div class="logo"><span class="markWrap"><span class="mark">C</span><span class="tri"></span></span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div></div>
 <section id="login" class="screen">
@@ -242,23 +238,7 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button class="iconBtn" onclick="go('notificacoes')"><svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 3h16z"/><path d="M10 21a2 2 0 004 0"/></svg><span class="dot" id="bellDot"></span></button>
 </header>
 <main class="screen on" id="inicio">
-<div class="premium">
-<svg class="crownBig" viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg>
-<span class="crownSmall"><svg viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg></span>
-<h2>PREMIUM</h2>
-<div class="slogan">Assista sem anúncios</div>
-<div class="price">por apenas 80 MT / dia</div>
-<span class="mpesa">M-Pesa <b>+258 84 478 5208</b></span><small>António Sitoe</small>
-<button onclick="premium()">Aderir Agora</button>
-</div>
 <div id="homeContent">
-<div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver tudo</button></div>
-<div class="destaques" id="destaques"></div>
-<div id="continuarBox" style="display:none">
-<div class="secMini"><h2>Continuar a ver</h2><button onclick="limparHistorico()">Limpar</button></div>
-<div class="continuarRow" id="continuar"></div>
-</div>
-<button id="adTop" onclick="openAdvertiser(currentAd)"></button>
 <div class="searchWrap">
 <div class="search">
 <div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Pesquisar no YouTube..." autocomplete="off"></div>
@@ -267,14 +247,26 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 </div>
 <div class="sugestoes" id="sugQ"></div>
 </div>
-<div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver tudo &gt;</button></div>
+<div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver mais</button></div>
+<div class="destaques" id="destaques"></div>
+<div id="continuarBox" style="display:none">
+<div class="secMini"><h2>Continuar a ver</h2><button onclick="limparHistorico()">Limpar</button></div>
+<div class="continuarRow" id="continuar"></div>
+</div>
+<div class="premium">
+<span class="crownSmall"><svg viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg></span>
+<div><h2>PREMIUM</h2><div class="slogan">Assista sem anúncios</div><div class="price">80 MT / dia</div></div>
+<button onclick="premium()">Aderir</button>
+</div>
+<button id="adTop" onclick="openAdvertiser(currentAd)"></button>
+<div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver mais &gt;</button></div>
 <div class="circles" id="artistas"></div>
 <button class="playCard" onclick="go('playlist')">
 <span class="cover"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
 <span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos - Atualizada hoje</p><span class="ver">Ver Playlist</span></span>
 </button>
 <div class="anuncio"><p>Queres a tua música ou o teu vídeo nos Destaques? Anuncia aqui o teu negócio.</p>
-<div class="botoes"><button class="b1" onclick="anunciarMusica()">Música ou Vídeo nos Destaques</button><button class="b2" onclick="anunciarNegocio()">Anunciar Negócio</button></div></div>
+<div class="botoes"><button class="b1" onclick="anunciarMusica()">Música ou Vídeo</button><button class="b2" onclick="anunciarNegocio()">Anunciar Negócio</button></div></div>
 </div>
 <div id="searchResults" style="display:none">
 <div class="searchWrap">
@@ -362,8 +354,7 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 <button class="btn" style="background:#111;color:#fff;border-radius:999px" onclick="openCurrentReel()">Abrir no TikTok</button></div>
 <div id="adOverlay"><div id="adMedia"></div><h2 id="adName"></h2><p id="adDesc"></p>
 <span id="adCount">Anúncio: 30s</span>
-<button id="adVisit" onclick="openAdvertiser(currentAd)">Ver Perfil do Anunciante</button></div>
-<script src="https://www.youtube.com/iframe_api"></script>
+<button id="adVisit" onclick="openAdvertiser(currentAd)">Ver Perfil do Anunciante</button></div><script src="https://www.youtube.com/iframe_api"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -478,13 +469,17 @@ return '<button class="circle tvCircle" onclick="clicarTV()"><span class="tvWrap
 function clicarTV(){
 if(!isPremium&&anunciantes.length){openAdvertiser(anunciantes[adIndex%anunciantes.length])}
 else anunciarNegocio()}
-function renderArtistas(){
-const itens=listaArtistas().map((a,i)=>{
+function artistaBtn(a,i){
 const vermelho=i%2===1;
-return '<button class="circle'+(vermelho?' anelVermelho':'')+'" onclick="artistSearch(this.dataset.n)" data-n="'+esc(a.name)+'"><img src="'+esc(a.image)+'"><span class="nomeArtista">'+esc(a.name)+'<span class="selo'+(vermelho?' vermelho':'')+'">✓</span></span></button>'});
-itens.splice(Math.min(1,itens.length),0,miniTV());
+return '<button class="circle'+(vermelho?' anelVermelho':'')+'" onclick="artistSearch(this.dataset.n)" data-n="'+esc(a.name)+'"><img src="'+esc(a.image)+'"><span class="nomeArtista">'+esc(a.name)+'<span class="selo'+(vermelho?' vermelho':'')+'">✓</span></span></button>'}
+function renderArtistas(){
+const lista=listaArtistas().slice(0,2);
+const itens=[];
+if(lista[0])itens.push(artistaBtn(lista[0],0));
+itens.push(miniTV());
+if(lista[1])itens.push(artistaBtn(lista[1],1));
 $("artistas").innerHTML=itens.join("")}
-function render(){$("destaques").innerHTML=semRepetidos(extraDestaques.concat(videos.filter(v=>v.star))).slice(0,5).map(card).join("");renderArtistas();mostrarCategorias(currentCat);showTopAd();atualizarSino();renderContinuar()}
+function render(){$("destaques").innerHTML=semRepetidos(extraDestaques.concat(videos.filter(v=>v.star))).slice(0,4).map(card).join("");renderArtistas();mostrarCategorias(currentCat);showTopAd();atualizarSino();renderContinuar()}
 async function loadData(){
 try{const s1=await db.collection("destaques").orderBy("createdAt","desc").get();extraDestaques=[];s1.forEach(d=>{const v=d.data();v.docId=d.id;if(!v.destaqueUntil||v.destaqueUntil>Date.now())extraDestaques.push(v)})}catch(e){}
 try{const s2=await db.collection("anunciantes").orderBy("createdAt","desc").get();anunciantes=[];s2.forEach(d=>{const v=d.data();v.docId=d.id;anunciantes.push(v)})}catch(e){}
@@ -548,7 +543,7 @@ function historyKey(){return "historico_"+(user?user.email:"guest")}
 function getHistory(){return JSON.parse(localStorage.getItem(historyKey())||"[]")}
 function addHistory(v){let h=getHistory().filter(x=>x.id!==v.id);h.unshift({id:v.id,artist:v.artist,title:v.title});localStorage.setItem(historyKey(),JSON.stringify(h.slice(0,10)));renderContinuar()}
 function limparHistorico(){localStorage.removeItem(historyKey());renderContinuar()}
-function renderContinuar(){const h=getHistory();$("continuarBox").style.display=h.length?"block":"none";$("continuar").innerHTML=h.slice(0,8).map(miniCard).join("")}
+function renderContinuar(){const h=getHistory();$("continuarBox").style.display=h.length?"block":"none";$("continuar").innerHTML=h.slice(0,4).map(miniCard).join("")}
 function shareVideo(){if(!current)return;const texto="Estou a ver na Cyborg Play: "+current.artist+" - "+current.title+"\nhttps://www.youtube.com/watch?v="+current.id+"\n\nBaixa a Cyborg Play: músicas, doramas, filmes, karaokê e muito mais num só aplicativo!";window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank")}
 function onYouTubeIframeAPIReady(){}
 function playVideo(v){if(doramaMode&&!isPremium&&anunciantes.length){doramaMode=false;showAd(()=>playVideo(v));return}current=v;addHistory(v);inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;if(!$("player").classList.contains("on"))history.pushState({cyborg:1},"");$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
@@ -586,10 +581,9 @@ let pullStartY=0,pulling=false;
 document.addEventListener("touchstart",e=>{pullStartY=e.touches[0].clientY;pulling=window.scrollY<=0},{passive:true});
 document.addEventListener("touchend",async e=>{if(!pulling)return;pulling=false;const dy=e.changedTouches[0].clientY-pullStartY;if(dy<90||window.scrollY>0)return;if($("player").classList.contains("on")||$("reelPlayer").classList.contains("on"))return;$("pullRefresh").style.display="block";try{await loadData();renderPlaylist();renderReels()}catch(err){}setTimeout(()=>$("pullRefresh").style.display="none",600)},{passive:true});
 function whats(texto){window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto),"_blank")}
-function premium(){whats("Olá António Sitoe, paguei o Cyborg Premium de 80 MT por dia, assistir sem anúncios, por M-Pesa +258 84 478 5208. O meu e-mail é "+(user?user.email:""))}
+function premium(){whats("Olá António Sitoe, quero aderir ao Cyborg Premium de 80 MT por dia, assistir sem anúncios, pago por M-Pesa +258 84 478 5208. O meu e-mail é "+(user?user.email:""))}
 function anunciarMusica(){whats("Olá, quero pôr a minha música/vídeo nos Destaques do Cyborg Play.\n\nNome do artista:\nNome da música/vídeo:\nLink da música/vídeo:")}
-function anunciarNegocio(){whats("Olá, quero anunciar o meu negócio no Cyborg Play, na mini TV dos Artistas.\n\nNome do negócio:\nO que vendo:\nLink ou foto do anúncio:")}
-function erro(e){const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"Senha incorreta.","auth/user-not-found":"Este e-mail não tem conta. Clica em Criar conta nova.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google.","auth/unauthorized-domain":"Domínio não autorizado no Firebase."};$("msg").textContent=(m[e.code]||"Não foi possível entrar.")+" ("+e.code+")"}
+function anunciarNegocio(){whats("Olá, quero anunciar o meu negócio no Cyborg Play, na mini TV dos Artistas.\n\nNome do negócio:\nO que vendo:\nLink ou foto do anúncio:")}function erro(e){const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"Senha incorreta.","auth/user-not-found":"Este e-mail não tem conta. Clica em Criar conta nova.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google.","auth/unauthorized-domain":"Domínio não autorizado no Firebase."};$("msg").textContent=(m[e.code]||"Não foi possível entrar.")+" ("+e.code+")"}
 function loginGoogle(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(erro)}
 function loginEmail(){auth.signInWithEmailAndPassword(email.value.trim(),pass.value).catch(erro)}
 function createEmail(){auth.createUserWithEmailAndPassword(email.value.trim(),pass.value).catch(erro)}
@@ -611,56 +605,82 @@ async function removeArtista(docId){if(!confirm("Remover este artista?"))return;
 async function addAnunciante(){if(!$("aName").value.trim()||!$("aWhats").value.trim()){alert("Preenche nome e WhatsApp do anunciante.");return}try{await db.collection("anunciantes").add({name:$("aName").value.trim(),desc:$("aDesc").value.trim(),whats:$("aWhats").value.trim(),image:$("aImage").value.trim(),video:$("aVideo").value.trim(),link:$("aLink").value.trim(),createdAt:new Date()});await loadData();loadAdmin();alert("Anunciante adicionado.")}catch(e){alert("Sem permissão. Publica as Rules dos anunciantes no Firestore.")}}
 async function removeAnunciante(docId){if(!confirm("Remover este anunciante?"))return;try{await db.collection("anunciantes").doc(docId).delete();await loadData();loadAdmin()}catch(e){alert("Sem permissão.")}}
 async function darPremium(uid){try{await db.collection("users").doc(uid).set({premium:true,premiumUntil:Date.now()+24*60*60*1000},{merge:true});loadAdmin();alert("Premium de 1 dia ativado. Desliga sozinho amanhã a esta hora.")}catch(e){alert("Sem permissão.")}}
-async function tirarPremium(uid){try{await db.collection("users").doc(uid).set({premium:false,premiumUntil:0},{merge:true});loadAdmin()}catch(e){alert("Sem permissão.")}}
-function adminTab(nome,btn){
-adminAbaAtual=nome;
-document.querySelectorAll(".adminTab").forEach(b=>b.classList.remove("act"));
-if(btn)btn.classList.add("act");
-document.querySelectorAll(".adminSection").forEach(s=>s.classList.remove("on"));
-$("admin-"+nome).classList.add("on")}
+async function tirarPremium(uid){try{await db.collection("users").doc(uid).set({premium:false,premiumUntil:0},{merge:true});loadAdmin();alert("Premium removido.")}catch(e){alert("Sem permissão.")}}
+function trocarAbaAdmin(aba,btn){adminAbaAtual=aba;document.querySelectorAll(".adminTab").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");document.querySelectorAll(".adminSection").forEach(s=>s.classList.remove("on"));const sec=$("admin-"+aba);if(sec)sec.classList.add("on")}
 async function loadAdmin(){
-let utilizadores=[],totalPremium=0;
-try{const snap=await db.collection("users").get();snap.forEach(d=>{const u=d.data();u.uid=d.id;utilizadores.push(u);if(u.premiumUntil&&u.premiumUntil>Date.now())totalPremium++})}catch(e){}
-let html='<div class="adminWrap">';
-html+='<div class="adminHead"><h2>Painel Admin</h2><p>Privado, só tu vês isto.</p><div class="adminStats"><div><b>'+utilizadores.length+'</b><span>Utilizadores</span></div><div><b>'+totalPremium+'</b><span>Premium ativo</span></div><div><b>'+anunciantes.length+'</b><span>Anunciantes</span></div></div></div>';
-html+='<div class="adminTabs">';
-html+='<button class="adminTab" onclick="adminTab(\'utilizadores\',this)">Utilizadores</button>';
-html+='<button class="adminTab" onclick="adminTab(\'destaques\',this)">Destaques</button>';
-html+='<button class="adminTab" onclick="adminTab(\'artistas\',this)">Artistas</button>';
-html+='<button class="adminTab" onclick="adminTab(\'anunciantes\',this)">Anunciantes</button>';
-html+='</div>';
-html+='<div class="adminSection" id="admin-utilizadores">';
-if(!utilizadores.length)html+='<div class="empty">Sem utilizadores ainda.</div>';
-utilizadores.forEach(u=>{const ativo=u.premiumUntil&&u.premiumUntil>Date.now();const fim=ativo?new Date(u.premiumUntil).toLocaleString("pt-PT"):"";html+='<div class="playItem"><div><b>'+esc(u.name||"Sem nome")+'</b><p>'+esc(u.email||"")+(ativo?' - PREMIUM até '+fim:'')+'</p></div>'+(ativo?'<button onclick="tirarPremium(\''+u.uid+'\')">Tirar Premium</button>':'<button style="background:#009e4d" onclick="darPremium(\''+u.uid+'\')">Dar Premium 1 dia</button>')+'</div>'});
-html+='</div>';
-html+='<div class="adminSection" id="admin-destaques"><div class="adminBox"><h3>Adicionar aos Destaques</h3><input id="dArtist" placeholder="Nome do artista"><input id="dTitle" placeholder="Nome da música ou vídeo"><input id="dLink" placeholder="Link do YouTube"><label>Durante quanto tempo?</label><div class="duracaoBtns"><button class="duracaoBtn'+(destaqueDias===1?' act':'')+'" onclick="escolherDuracao(1,this)">1 dia</button><button class="duracaoBtn'+(destaqueDias===7?' act':'')+'" onclick="escolherDuracao(7,this)">1 semana</button><button class="duracaoBtn'+(destaqueDias===30?' act':'')+'" onclick="escolherDuracao(30,this)">1 mês</button><button class="duracaoBtn'+(destaqueDias===0?' act':'')+'" onclick="escolherDuracao(0,this)">Sem fim</button></div><button class="addBtn" onclick="addDestaque()">Adicionar aos Destaques</button></div>';
-if(!extraDestaques.length)html+='<div class="empty">Ainda não adicionaste destaques.</div>';
-extraDestaques.forEach(v=>{const ate=v.destaqueUntil?"Até "+new Date(v.destaqueUntil).toLocaleDateString("pt-PT"):"Sem fim";html+='<div class="playItem"><img src="'+thumb(v)+'"><div><b>'+esc(v.artist)+'</b><p>'+esc(v.title)+'</p><p style="color:#009e4d;font-weight:800">'+ate+'</p></div><button onclick="removeDestaque(\''+v.docId+'\')">Remover</button></div>'});
-html+='</div>';
-html+='<div class="adminSection" id="admin-artistas"><div class="adminBox"><h3>Adicionar Artista</h3><input id="artName" placeholder="Nome do artista. Ex: Tony Alcyndah"><input id="artImage" placeholder="Link da foto do artista (opcional)"><input id="artVideo" placeholder="Ou link de um vídeo dele no YouTube"><button class="addBtn" onclick="addArtista()">Adicionar Artista</button></div>';
-if(!artistasAdmin.length)html+='<div class="empty">Ainda estás com os 3 artistas de fábrica: Mr Bow, Dama do Bling e Lizha James. Assim que adicionares o primeiro artista aqui, passam a aparecer só os teus.</div>';
-artistasAdmin.forEach(a=>{html+='<div class="playItem"><img class="fotoRedonda" src="'+esc(a.image)+'"><div><b>'+esc(a.name)+'</b></div><button onclick="removeArtista(\''+a.docId+'\')">Remover</button></div>'});
-html+='</div>';
-html+='<div class="adminSection" id="admin-anunciantes"><div class="adminBox"><h3>Adicionar Anunciante Pago</h3><input id="aName" placeholder="Nome do negócio"><input id="aDesc" placeholder="O que vende"><input id="aWhats" placeholder="WhatsApp do anunciante. Ex: 84xxxxxxx"><input id="aImage" placeholder="Link da foto do anúncio (opcional)"><input id="aVideo" placeholder="Link do vídeo no YouTube (opcional)"><input id="aLink" placeholder="Link do perfil/site (opcional)"><button class="addBtn" onclick="addAnunciante()">Adicionar Anunciante</button></div>';
-if(!anunciantes.length)html+='<div class="empty">Ainda não tens anunciantes.</div>';
-anunciantes.forEach(a=>{html+='<div class="playItem">'+(adImage(a)?'<img src="'+adImage(a)+'">':'')+'<div><b>'+esc(a.name)+'</b><p>'+esc(a.whats||"")+'</p></div><button onclick="removeAnunciante(\''+a.docId+'\')">Remover</button></div>'});
-html+='</div></div>';
-$("adminPanel").innerHTML=html;
-const ordem=["utilizadores","destaques","artistas","anunciantes"];
-adminTab(adminAbaAtual,document.querySelectorAll(".adminTab")[ordem.indexOf(adminAbaAtual)])}
-auth.onAuthStateChanged(async u=>{
-user=u;setTimeout(()=>$("splash").style.display="none",1000);
-if(u){
-telaAtual="inicio";currentCat="tudo";limparBarraPesquisa();pilha=[estado()];history.pushState({cyborg:1},"");
-$("login").classList.remove("on");$("app").style.display="block";$("nav").classList.add("on");
-$("userName").textContent=u.displayName||"Utilizador Cyborg";$("userEmail").textContent=u.email;
-$("adminTag").textContent=u.email===ADMIN?"ADMINISTRADOR":"";
-$("avatar").textContent=(u.displayName||u.email||"C")[0].toUpperCase();
-try{const doc=await db.collection("users").doc(u.uid).get();if(doc.exists){premiumUntil=doc.data().premiumUntil||0;isPremium=premiumUntil>Date.now();if(doc.data().playlist)localStorage.setItem(playlistKey(),JSON.stringify(doc.data().playlist));if(doc.data().reels)localStorage.setItem(reelsKey(),JSON.stringify(doc.data().reels))}await db.collection("users").doc(u.uid).set({name:u.displayName||"",email:u.email,lastLogin:new Date()},{merge:true})}catch(e){}
-$("premiumTag").textContent=isPremium?"PREMIUM ativo até "+new Date(premiumUntil).toLocaleString("pt-PT"):"";
-await loadData();renderPlaylist();renderReels();renderContinuar();
-if(u.email===ADMIN)loadAdmin();else $("adminPanel").innerHTML="";
-}else{$("app").style.display="none";$("nav").classList.remove("on");$("login").classList.add("on")}});
+if(!user||user.email!==ADMIN){$("adminPanel").innerHTML="";return}
+let utilizadores=[];
+try{const s=await db.collection("users").get();s.forEach(d=>{const v=d.data();v.uid=d.id;utilizadores.push(v)})}catch(e){}
+const premiumAtivos=utilizadores.filter(u=>u.premium&&(!u.premiumUntil||u.premiumUntil>Date.now())).length;
+let h='<div class="adminWrap"><div class="adminHead"><h2>Painel do Administrador</h2><p>Controla utilizadores, Destaques, Artistas e Anunciantes.</p>';
+h+='<div class="adminStats"><div><b>'+utilizadores.length+'</b><span>Utilizadores</span></div><div><b>'+premiumAtivos+'</b><span>Premium</span></div><div><b>'+anunciantes.length+'</b><span>Anunciantes</span></div></div></div>';
+h+='<div class="adminTabs">';
+[["utilizadores","Utilizadores"],["destaques","Destaques"],["artistas","Artistas"],["anunciantes","Anunciantes"]].forEach(function(a){h+='<button class="adminTab'+(adminAbaAtual===a[0]?' act':'')+'" onclick="trocarAbaAdmin(\''+a[0]+'\',this)">'+a[1]+'</button>'});
+h+='</div>';
+h+='<div class="adminSection'+(adminAbaAtual==="utilizadores"?' on':'')+'" id="admin-utilizadores"><div class="adminBox"><h3>Utilizadores</h3>';
+h+=utilizadores.length?utilizadores.map(function(u){
+const ativo=u.premium&&(!u.premiumUntil||u.premiumUntil>Date.now());
+return '<div class="playItem"><div><b>'+esc(u.name||u.email||u.uid)+'</b><p>'+esc(u.email||"")+(ativo?' - Premium ativo':'')+'</p></div>'+(ativo?'<button onclick="tirarPremium(\''+u.uid+'\')">Tirar Premium</button>':'<button style="background:#009e4d" onclick="darPremium(\''+u.uid+'\')">Dar Premium 1 dia</button>')+'</div>'}).join(""):'<div class="empty">Ainda sem utilizadores registados.</div>';
+h+='</div></div>';
+h+='<div class="adminSection'+(adminAbaAtual==="destaques"?' on':'')+'" id="admin-destaques"><div class="adminBox"><h3>Adicionar aos Destaques</h3>';
+h+='<label>Link do vídeo no YouTube</label><input id="dLink" placeholder="Cola o link do vídeo">';
+h+='<label>Nome do artista</label><input id="dArtist" placeholder="Ex: Mr Bow">';
+h+='<label>Nome da música</label><input id="dTitle" placeholder="Ex: Combination">';
+h+='<label>Durante quanto tempo?</label><div class="duracaoBtns">';
+[[1,"1 dia"],[7,"7 dias"],[30,"30 dias"],[0,"Sem fim"]].forEach(function(d){h+='<button class="duracaoBtn'+(destaqueDias===d[0]?' act':'')+'" onclick="escolherDuracao('+d[0]+',this)">'+d[1]+'</button>'});
+h+='</div><button class="addBtn" onclick="addDestaque()">Adicionar Destaque</button>';
+h+=extraDestaques.map(function(v){return '<div class="playItem"><img src="'+thumb(v)+'"><div><b>'+esc(v.artist)+'</b><p>'+esc(v.title)+'</p></div><button onclick="removeDestaque(\''+v.docId+'\')">Remover</button></div>'}).join("");
+h+='</div></div>';
+h+='<div class="adminSection'+(adminAbaAtual==="artistas"?' on':'')+'" id="admin-artistas"><div class="adminBox"><h3>Adicionar Artista</h3>';
+h+='<label>Nome do artista</label><input id="artName" placeholder="Ex: Lizha James">';
+h+='<label>Link da foto</label><input id="artImage" placeholder="Cola o link da foto">';
+h+='<label>Ou link de um vídeo dele</label><input id="artVideo" placeholder="Cola o link do YouTube">';
+h+='<button class="addBtn" onclick="addArtista()">Adicionar Artista</button>';
+h+=artistasAdmin.map(function(a){return '<div class="playItem"><img class="fotoRedonda" src="'+esc(a.image)+'"><div><b>'+esc(a.name)+'</b></div><button onclick="removeArtista(\''+a.docId+'\')">Remover</button></div>'}).join("");
+h+='</div></div>';
+h+='<div class="adminSection'+(adminAbaAtual==="anunciantes"?' on':'')+'" id="admin-anunciantes"><div class="adminBox"><h3>Adicionar Anunciante</h3>';
+h+='<label>Nome do negócio</label><input id="aName" placeholder="Ex: Loja do João">';
+h+='<label>Descrição</label><input id="aDesc" placeholder="O que vende">';
+h+='<label>WhatsApp</label><input id="aWhats" placeholder="Ex: 84 123 4567">';
+h+='<label>Link da foto</label><input id="aImage" placeholder="Cola o link da foto">';
+h+='<label>Link do vídeo</label><input id="aVideo" placeholder="Cola o link do YouTube">';
+h+='<label>Link do negócio</label><input id="aLink" placeholder="Cola o link, se tiver">';
+h+='<button class="addBtn" onclick="addAnunciante()">Adicionar Anunciante</button>';
+h+=anunciantes.map(function(a){return '<div class="playItem">'+(adImage(a)?'<img src="'+adImage(a)+'">':'')+'<div><b>'+esc(a.name)+'</b><p>'+esc(a.desc||"")+'</p></div><button onclick="removeAnunciante(\''+a.docId+'\')">Remover</button></div>'}).join("");
+h+='</div></div></div>';
+$("adminPanel").innerHTML=h}
+auth.onAuthStateChanged(async function(u){
+user=u;
+setTimeout(function(){$("splash").style.display="none"},1200);
+if(!u){
+isPremium=false;
+$("app").style.display="none";
+$("nav").classList.remove("on");
+$("login").classList.add("on");
+return}
+$("login").classList.remove("on");
+$("app").style.display="block";
+$("nav").classList.add("on");
+$("userName").textContent=u.displayName||"Utilizador";
+$("userEmail").textContent=u.email||"";
+$("avatar").textContent=(u.displayName||u.email||"C").charAt(0).toUpperCase();
+$("adminTag").textContent=u.email===ADMIN?"Administrador":"";
+try{
+const doc=await db.collection("users").doc(u.uid).get();
+const dados=doc.exists?doc.data():{};
+premiumUntil=dados.premiumUntil||0;
+isPremium=!!dados.premium&&(!premiumUntil||premiumUntil>Date.now());
+if(dados.playlist&&dados.playlist.length&&!getPlaylist().length)localStorage.setItem(playlistKey(),JSON.stringify(dados.playlist));
+if(dados.reels&&dados.reels.length&&!getReels().length)localStorage.setItem(reelsKey(),JSON.stringify(dados.reels));
+await db.collection("users").doc(u.uid).set({name:u.displayName||"",email:u.email||""},{merge:true});
+}catch(e){}
+$("premiumTag").textContent=isPremium?"PREMIUM ativo":"";
+await loadData();
+renderPlaylist();
+renderReels();
+loadAdmin();
+if(!pilha.length)registrarPasso();
+});
 render();
 </script>
 </body>
