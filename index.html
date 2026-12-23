@@ -66,7 +66,8 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .anuncio .botoes{display:flex;gap:8px;margin-top:10px}
 .anuncio button{flex:1;padding:10px 6px;border-radius:999px;font-weight:800;font-size:13px}
 .anuncio .b1{background:#fff;color:#009e4d;border:1px solid #009e4d}
-.anuncio .b2{background:#fff;color:#e30613;border:1px solid #e30613}.searchWrap{position:relative}
+.anuncio .b2{background:#fff;color:#e30613;border:1px solid #e30613}
+.searchWrap{position:relative}
 .search{display:flex;gap:9px;margin:14px 0;align-items:center}
 .search .box{flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:0 16px;background:#fff}
 .search .box svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2}
@@ -546,7 +547,13 @@ function limparHistorico(){localStorage.removeItem(historyKey());renderContinuar
 function renderContinuar(){const h=getHistory();$("continuarBox").style.display=h.length?"block":"none";$("continuar").innerHTML=h.slice(0,4).map(miniCard).join("")}
 function shareVideo(){if(!current)return;const texto="Estou a ver na Cyborg Play: "+current.artist+" - "+current.title+"\nhttps://www.youtube.com/watch?v="+current.id+"\n\nBaixa a Cyborg Play: músicas, doramas, filmes, karaokê e muito mais num só aplicativo!";window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank")}
 function onYouTubeIframeAPIReady(){}
-function playVideo(v){if(doramaMode&&!isPremium&&anunciantes.length){doramaMode=false;showAd(()=>playVideo(v));return}current=v;addHistory(v);inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;if(!$("player").classList.contains("on"))history.pushState({cyborg:1},"");$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
+function episodioNumero(v){const t=(v.title||"").toLowerCase();const m=t.match(/(?:episodio|episódio|ep|capitulo|capítulo|parte)\.?\s*(\d+)/);return m?parseInt(m[1]):0}
+function doramasKey(){return "doramas_"+(user?user.email:"guest")}
+function doramasVistos(){return JSON.parse(localStorage.getItem(doramasKey())||"[]")}
+function marcarDoramaVisto(v){let d=doramasVistos();if(!d.includes(v.id)){d.push(v.id);localStorage.setItem(doramasKey(),JSON.stringify(d))}}
+function doramaPrecisaAnuncio(v){if(isPremium||!anunciantes.length)return false;const ep=episodioNumero(v);if(ep===1)return false;if(ep>1)return true;return doramasVistos().length>0&&!doramasVistos().includes(v.id)}
+function playVideo(v){if(doramaMode&&doramaPrecisaAnuncio(v)){showAd(()=>{marcarDoramaVisto(v);abrirVideo(v)});return}if(doramaMode)marcarDoramaVisto(v);abrirVideo(v)}
+function abrirVideo(v){current=v;addHistory(v);inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;if(!$("player").classList.contains("on"))history.pushState({cyborg:1},"");$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
 function onPlayerState(e){if(e.data===YT.PlayerState.ENDED&&inPlaylistMode)nextSong()}
 function playPlaylist(){queue=getPlaylist();if(!queue.length){alert("A Playlist está vazia. Adiciona músicas primeiro.");return}queuePos=0;songsPlayed=0;inPlaylistMode=true;playQueueSong()}
 function playQueueSong(){const v=queue[queuePos];if(!v){closePlayer();alert("Fim da Playlist.");return}current=v;addHistory(v);$("nextBtn").style.display="block";$("playerTitle").textContent=(queuePos+1)+"/"+queue.length+" - "+v.artist+" - "+v.title;if(!$("player").classList.contains("on"))history.pushState({cyborg:1},"");$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
@@ -583,7 +590,8 @@ document.addEventListener("touchend",async e=>{if(!pulling)return;pulling=false;
 function whats(texto){window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto),"_blank")}
 function premium(){whats("Olá António Sitoe, quero aderir ao Cyborg Premium de 80 MT por dia, assistir sem anúncios, pago por M-Pesa +258 84 478 5208. O meu e-mail é "+(user?user.email:""))}
 function anunciarMusica(){whats("Olá, quero pôr a minha música/vídeo nos Destaques do Cyborg Play.\n\nNome do artista:\nNome da música/vídeo:\nLink da música/vídeo:")}
-function anunciarNegocio(){whats("Olá, quero anunciar o meu negócio no Cyborg Play, na mini TV dos Artistas.\n\nNome do negócio:\nO que vendo:\nLink ou foto do anúncio:")}function erro(e){const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"Senha incorreta.","auth/user-not-found":"Este e-mail não tem conta. Clica em Criar conta nova.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google.","auth/unauthorized-domain":"Domínio não autorizado no Firebase."};$("msg").textContent=(m[e.code]||"Não foi possível entrar.")+" ("+e.code+")"}
+function anunciarNegocio(){whats("Olá, quero anunciar o meu negócio no Cyborg Play, na mini TV dos Artistas.\n\nNome do negócio:\nO que vendo:\nLink ou foto do anúncio:")}
+function erro(e){const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"Senha incorreta.","auth/user-not-found":"Este e-mail não tem conta. Clica em Criar conta nova.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google.","auth/unauthorized-domain":"Domínio não autorizado no Firebase."};$("msg").textContent=(m[e.code]||"Não foi possível entrar.")+" ("+e.code+")"}
 function loginGoogle(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(erro)}
 function loginEmail(){auth.signInWithEmailAndPassword(email.value.trim(),pass.value).catch(erro)}
 function createEmail(){auth.createUserWithEmailAndPassword(email.value.trim(),pass.value).catch(erro)}
