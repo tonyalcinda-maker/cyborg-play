@@ -2,12 +2,17 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Cyborg Play</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
-body{background:#fbfbfb;color:#111;padding-bottom:82px}
-button{cursor:pointer;border:0;background:none;color:#111}input{outline:0}
+body{background:#fbfbfb;color:#111;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+button{cursor:pointer;border:0;background:none;color:#111}
+input,select,textarea{outline:0;font-family:inherit}
+.screen{display:none;max-width:560px;margin:auto;padding:14px 16px}
+.screen.on{display:block}
+.empty{text-align:center;color:#777;padding:24px 10px;line-height:1.5}
 .logo{text-align:center;line-height:1}
 .logo .markWrap{position:relative;display:inline-block}
 .logo .mark{font-size:96px;font-weight:900;font-style:italic;color:#00a651;text-shadow:3px 3px 0 #007a3d}
@@ -18,23 +23,26 @@ button{cursor:pointer;border:0;background:none;color:#111}input{outline:0}
 .logo .risk{display:block;width:90px;height:3px;margin:7px auto 0;background:linear-gradient(90deg,#00a651 70%,#e30613 70%);border-radius:99px}
 .logo.small .mark{font-size:42px}
 .logo.small .tri{right:-24px;top:16px;border-top-width:11px;border-bottom-width:11px;border-left-width:18px}
-.logo.small h1{font-size:21px}.logo.small p{font-size:9px;margin-top:4px}
+.logo.small h1{font-size:21px}
+.logo.small p{font-size:9px;margin-top:4px}
 .logo.small .risk{display:none}
 #splash{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:99}
-.screen{display:none;max-width:560px;margin:auto;padding:14px 16px}.screen.on{display:block}
 #login{position:relative;min-height:100vh;overflow:hidden;background:#fff}
 .loginBox{padding:42px 14px 120px;text-align:center;position:relative;z-index:2}
 .btn{width:100%;padding:18px;border-radius:18px;font-size:17px;font-weight:700;margin:7px 0}
+.btn:disabled{opacity:.5}
 .google{background:#fff;border:1px solid #e3e3e3;box-shadow:0 4px 16px #0001;font-size:18px}
 .green{background:linear-gradient(90deg,#22d36b,#009e4d);color:#fff;border-radius:999px;position:relative;box-shadow:0 10px 24px #00a65144}
 .green svg{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2}
+.black{background:#111;color:#fff;border-radius:999px}
+.red{background:#e30613;color:#fff;border-radius:999px}
+.ghost{background:#eee;color:#111;border-radius:999px}
 .redText{color:#e30613;font-size:21px;font-weight:900;padding:8px}
 .helpText{color:#555;font-size:14px;line-height:1.5;margin:8px 0}
 .helpText b{color:#009e4d}
 .fieldWrap{display:flex;align-items:center;gap:12px;border:1px solid #e3e3e3;border-radius:16px;padding:0 16px;margin:12px 0;background:#fcfcfc}
 .fieldWrap svg{width:24px;height:24px;fill:none;stroke:#009e4d;stroke-width:2;flex:none}
-.fieldWrap input{flex:1;padding:18px 0;border:0;font-size:17px;background:transparent}
-.fieldWrap .eye{stroke:#777}
+.fieldWrap input{flex:1;padding:18px 0;border:0;font-size:17px;background:transparent;min-width:0}
 .or{display:flex;align-items:center;gap:16px;color:#777;margin:22px 0}
 .or:before,.or:after{content:"";flex:1;height:1px;background:#e5e5e5}
 .forgot{color:#009e4d;font-weight:700;display:block;text-align:right;margin:6px 2px 16px;font-size:16px}
@@ -43,34 +51,20 @@ button{cursor:pointer;border:0;background:none;color:#111}input{outline:0}
 .waves:before{content:"";position:absolute;left:-30%;bottom:-105px;width:85%;height:190px;border-radius:50%;background:linear-gradient(135deg,#00c85333,#00a65188);transform:rotate(-8deg)}
 .waves:after{content:"";position:absolute;right:-30%;bottom:-105px;width:85%;height:190px;border-radius:50%;background:linear-gradient(225deg,#e3061333,#e3061388);transform:rotate(8deg)}
 header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0001}
-.iconBtn{width:44px;height:44px;border-radius:50%;background:#f3f3f3;display:flex;align-items:center;justify-content:center;position:relative}
+.iconBtn{width:44px;height:44px;border-radius:50%;background:#f3f3f3;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
 .iconBtn svg{width:23px;height:23px;fill:none;stroke:#111;stroke-width:2}
 .iconBtn .dot{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#e30613}
-.premium{background:linear-gradient(120deg,#f7d774,#e9b949,#f9e29c);border-radius:18px;padding:12px 14px;margin:12px 0;box-shadow:0 6px 18px #b8860b33;display:flex;align-items:center;gap:10px}
-.premium .crownBig{display:none}
-.premium .crownSmall{display:inline-flex;width:40px;height:40px;border-radius:50%;background:#ffffff88;align-items:center;justify-content:center;flex:none}
-.premium .crownSmall svg{width:24px;height:18px;fill:#5a4300}
-.premium h2{font-size:19px;letter-spacing:1px;line-height:1}
-.premium .slogan{font-size:12px;font-weight:800}
-.premium .price{font-size:14px;font-weight:900}
-.mpesa,.premium small{display:none}
-.premium button{margin-left:auto;background:#222;color:#fff;padding:11px 16px;border-radius:999px;font-weight:800;flex:none}
-#adTop{display:none;width:100%;text-align:left;background:#111;color:#fff;border-radius:20px;overflow:hidden;margin:14px 0;box-shadow:0 8px 24px #0003}
-#adTop img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
-#adTop .adInfo{padding:14px 16px}
-#adTop .tag{display:inline-block;background:#e30613;color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:99px;letter-spacing:1px}
-#adTop h3{font-size:20px;margin-top:8px}
-#adTop p{color:#ddd;margin-top:4px;font-size:14px}
-.anuncio{background:#f3f3f3;border:1px solid #e5e5e5;border-radius:16px;padding:12px 14px;margin:14px 0}
-.anuncio p{color:#555;font-size:13px;line-height:1.4}
-.anuncio .botoes{display:flex;gap:8px;margin-top:10px}
-.anuncio button{flex:1;padding:10px 6px;border-radius:999px;font-weight:800;font-size:13px}
-.anuncio .b1{background:#fff;color:#009e4d;border:1px solid #009e4d}
-.anuncio .b2{background:#fff;color:#e30613;border:1px solid #e30613}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:none;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav.on{display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{padding:9px 2px;font-size:11px;font-weight:700;color:#555;position:relative}
+nav button.act{color:#009e4d}
+nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:2}
+nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:50%;background:#e30613}
+#pullRefresh{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#009e4d;color:#fff;padding:9px 18px;border-radius:999px;font-weight:800;font-size:13px;display:none;z-index:40}
 .searchWrap{position:relative}
 .search{display:flex;gap:9px;margin:14px 0;align-items:center}
-.search .box{flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:0 16px;background:#fff}
-.search .box svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2}
+.search .box{flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:0 16px;background:#fff;min-width:0}
+.search .box svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2;flex:none}
 .search input{flex:1;padding:15px 0;border:0;font-size:16px;background:transparent;min-width:0}
 .search .mic{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#00c853,#e30613);display:flex;align-items:center;justify-content:center;flex:none}
 .search .mic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
@@ -78,92 +72,110 @@ header{position:sticky;top:0;background:#fff;z-index:5;padding:8px 16px;display:
 .search .goBtn svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2.5}
 .sugestoes{display:none;position:absolute;left:0;right:61px;top:60px;background:#fff;border:1px solid #e5e5e5;border-radius:16px;box-shadow:0 10px 28px #0002;z-index:20;overflow:hidden}
 .sugestoes button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 16px;font-size:14px;color:#333;border-bottom:1px solid #f3f3f3}
-.sugestoes button:last-child{border-bottom:0}
-.sugestoes .relogio{color:#999;font-size:15px}
 .cats{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
 .catBtn{padding:11px 18px;border-radius:999px;font-weight:800;background:#eee;color:#111}
 .catBtn.act{background:#009e4d;color:#fff}
-.sec{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
-.sec h2{font-size:19px}.sec button{color:#009e4d;font-weight:800}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;gap:10px}
+.sec h2{font-size:19px}.sec button{color:#009e4d;font-weight:800;flex:none}
 .secMini{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px}
 .secMini h2{font-size:15px;color:#444}.secMini button{color:#999;font-weight:700;font-size:12px}
+#adTop{display:none;width:100%;text-align:left;background:#111;color:#fff;border-radius:20px;overflow:hidden;margin:14px 0;box-shadow:0 8px 24px #0003}
+#adTop img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+#adTop .adInfo{padding:14px 16px}
+.tag{display:inline-block;background:#e30613;color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:99px;letter-spacing:1px}
+.tag.greenTag{background:#009e4d}
+.tag.goldTag{background:#b8860b}
+.tag.greyTag{background:#777}
+#adTop h3{font-size:20px;margin-top:8px}
+#adTop p{color:#ddd;margin-top:4px;font-size:14px}
+.anuncio{background:#f3f3f3;border:1px solid #e5e5e5;border-radius:16px;padding:12px 14px;margin:14px 0}
+.anuncio p{color:#555;font-size:13px;line-height:1.4}
+.anuncio .botoes{display:flex;gap:8px;margin-top:10px}
+.anuncio button{flex:1;padding:10px 6px;border-radius:999px;font-weight:800;font-size:13px;background:#fff}
+.anuncio .b1{color:#009e4d;border:1px solid #009e4d}
+.anuncio .b2{color:#e30613;border:1px solid #e30613}
+#sponsor{position:fixed;inset:0;background:#000000e6;display:none;z-index:60;padding:18px;color:#fff;text-align:center;overflow-y:auto}
+#sponsor.on{display:block}
+#sponsor img{width:100%;max-width:520px;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-top:36px}
+#sponsor h2{margin:16px 0 6px}
+#sponsorVisit{background:#009e4d;color:#fff;width:100%;max-width:520px;padding:16px;border-radius:999px;font-weight:900;margin-top:18px;font-size:16px}
+#sponsorSkip{background:#fff;color:#111;width:100%;max-width:520px;padding:15px;border-radius:999px;font-weight:900;margin-top:10px}
+#sponsorSkip:disabled{opacity:.45}
 .continuarRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.continuarRow article{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;min-width:0}
+.continuarRow article{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;min-width:0;cursor:pointer}
 .continuarRow img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .continuarRow h3{font-size:10px;line-height:1.3;padding:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .destaques{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.card{text-align:center;min-width:0;background:#fff;border:1px solid #eee;border-radius:14px;padding:8px 5px;box-shadow:0 3px 10px #0001}
+.card{text-align:center;min-width:0;background:#fff;border:1px solid #eee;border-radius:14px;padding:8px 5px;box-shadow:0 3px 10px #0001;cursor:pointer}
 .card .thumb{position:relative;border-radius:50%;overflow:hidden;border:3px solid #e30613}
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
 .card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#e30613;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .card .play i{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #fff;margin-left:2px}
 .card h3{font-size:11px;margin-top:6px;line-height:1.2}
-.card p{display:none}
 .circles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:start}
 .circle{text-align:center;color:#111;margin-top:20px;min-width:0}
 .circle img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:5px solid #00a651;box-shadow:0 5px 16px #0002}
 .circle.anelVermelho img{border-color:#e30613}
-.circle .nomeArtista{display:block;margin-top:8px;font-weight:800;color:#111;font-size:14px}
-.selo{display:inline-flex;width:17px;height:17px;border-radius:50%;background:#00a651;color:#fff;font-size:11px;font-weight:900;align-items:center;justify-content:center;vertical-align:-3px;margin-left:4px}
-.selo.vermelho{background:#e30613}
-.tvCircle{margin-top:0}
-.tvCircle .tvWrap{width:112px;height:112px;margin:auto;border-radius:50%;border:6px solid #00c853;background:#fff;box-shadow:0 5px 16px #0002;display:flex;align-items:center;justify-content:center;position:relative}
-.tv{position:relative;width:92px;margin-top:20px}
-.tv .antenas{position:absolute;left:50%;top:-34px;width:72px;height:36px;transform:translateX(-50%);animation:balancar 2.4s ease-in-out infinite;transform-origin:bottom center;z-index:2}
-.tv .antenas:before,.tv .antenas:after{content:"";position:absolute;bottom:0;width:3px;height:38px;background:#222;border-radius:99px}
-.tv .antenas:before{left:18px;transform:rotate(-38deg);transform-origin:bottom}
-.tv .antenas:after{right:18px;transform:rotate(38deg);transform-origin:bottom}
-.tv .antenas i{position:absolute;top:-4px;width:8px;height:8px;border-radius:50%;background:#111;display:block}
-.tv .antenas i:first-child{left:2px}
-.tv .antenas i:last-child{right:2px}
-@keyframes balancar{0%,100%{transform:translateX(-50%) rotate(-2deg)}50%{transform:translateX(-50%) rotate(2deg)}}
-.tv .corpo{background:linear-gradient(145deg,#6b5d4f,#3a332c 55%,#211d19);border:2px solid #8a7a66;border-radius:10px;padding:5px;display:flex;gap:5px;box-shadow:0 6px 14px #0004}
-.tv .ecra{position:relative;flex:1;height:54px;border-radius:8px;overflow:hidden;background:linear-gradient(125deg,#7b1fa2 0%,#e30613 22%,#ff9800 42%,#ffeb3b 58%,#00c853 78%,#00b0ff 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #111}
-.tv .ecra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tv .brilho{position:absolute;inset:-40px;background:repeating-linear-gradient(115deg,transparent 0 18px,#ffffff2e 18px 26px,transparent 26px 44px);animation:brilho 2.2s linear infinite}
-@keyframes brilho{0%{transform:translateX(-30px)}100%{transform:translateX(30px)}}
-.tv .ecra .linha1{position:relative;color:#fff;font-size:14px;font-weight:900;font-style:italic;line-height:1;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;animation:piscar 1.4s ease-in-out infinite}
-.tv .ecra .linha2{position:relative;color:#ffeb3b;font-size:20px;font-weight:900;font-style:italic;line-height:1;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;animation:piscar 1.4s ease-in-out infinite}
-@keyframes piscar{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.tv .ecra small{position:relative;color:#fff;font-size:8px;font-weight:900;text-shadow:1px 1px 0 #000;background:#00000066;padding:2px 6px;border-radius:99px;margin-top:3px}
-.tv .megafone{position:absolute;left:-4px;bottom:-2px;font-size:19px;transform:rotate(-12deg);z-index:3;filter:drop-shadow(1px 2px 2px #0008)}
-.tv .seta{position:absolute;right:4px;bottom:2px;color:#fff;font-size:16px;transform:rotate(38deg);z-index:3;text-shadow:1px 1px 0 #000,-1px -1px 0 #000;animation:setaMexer 1s ease-in-out infinite}
-@keyframes setaMexer{0%,100%{transform:rotate(38deg) translate(0,0)}50%{transform:rotate(38deg) translate(-3px,-3px)}}
-.tv .ladoTv{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:3px}
-.tv .botaoTv{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#999,#222);border:1px solid #111;display:block;position:relative}
-.tv .botaoTv:after{content:"";position:absolute;left:50%;top:1px;width:2px;height:5px;background:#ddd;transform:translateX(-50%)}
-.tv .coluna{width:12px;flex:1;background:repeating-linear-gradient(0deg,#111 0 2px,#555 2px 4px);border-radius:3px}
-.tv .pes{display:flex;justify-content:space-between;padding:0 14px}
-.tv .pes i{width:6px;height:9px;background:#222;display:block;transform:rotate(12deg);border-radius:2px}
-.tv .pes i:last-child{transform:rotate(-12deg)}
-.tvNome{display:block;margin-top:8px;font-weight:900;color:#111;font-size:16px}
-.tvNome b{color:#00a651}
-.tvNome .megaMini{font-size:14px}
-.playCard{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #eee;border-radius:18px;padding:12px;margin:18px 0;box-shadow:0 5px 18px #0001;width:100%;text-align:left}
-.playCard .cover{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#003d22,#00a651);display:flex;align-items:center;justify-content:center;flex:none}
-.playCard .cover svg{width:32px;height:32px;fill:#fff}
-.playCard h3{font-size:18px;color:#111}.playCard p{color:#666;margin:4px 0 8px;font-size:14px}
-.playCard .ver{background:#009e4d;color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px}
+.circle .nomeArtista{display:block;margin-top:8px;font-weight:800;font-size:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid article{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #0001}
+.grid article{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #0001;cursor:pointer}
 .grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .grid .capa{aspect-ratio:16/10;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;letter-spacing:1px;text-align:center;padding:8px}
 .grid div{padding:10px}.grid h3{font-size:15px}.grid p{color:#666;font-size:13px;margin-top:3px}
 #moreBtn{display:none;width:100%;padding:16px;border-radius:999px;background:#111;color:#fff;font-weight:900;margin:18px 0;font-size:16px}
-.playItem{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #eee;border-radius:16px;padding:10px;margin:10px 0;text-align:left}
-.playItem img{width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.playCard{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #eee;border-radius:18px;padding:12px;margin:18px 0;box-shadow:0 5px 18px #0001;width:100%;text-align:left}
+.playCard .cover{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#003d22,#00a651);display:flex;align-items:center;justify-content:center;flex:none}
+.playCard .cover svg{width:32px;height:32px;fill:#fff}
+.playCard h3{font-size:18px}.playCard p{color:#666;margin:4px 0 8px;font-size:14px}
+.playCard .ver{background:#009e4d;color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px;display:inline-block}
+.playItem{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #eee;border-radius:16px;padding:10px;margin:10px 0;text-align:left;cursor:pointer}
+.playItem img{width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;flex:none}
 .playItem .fotoRedonda{width:64px;height:64px;border-radius:50%;aspect-ratio:1/1}
-.playItem button{margin-left:auto;background:#e30613;color:#fff;padding:10px;border-radius:10px;flex:none}
-.reelCover{width:64px;height:84px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:12px;flex:none;text-align:center;background:linear-gradient(135deg,#000,#25f4ee 55%,#fe2c55)}
+.playItem>div{min-width:0}
+.playItem p{color:#666;font-size:13px;margin-top:2px}
+.playItem .acao{margin-left:auto;background:#e30613;color:#fff;padding:10px;border-radius:10px;flex:none;font-weight:800}
+.playItem .acao.verde{background:#009e4d}
+.reelCover{width:64px;height:84px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:12px;flex:none;background:linear-gradient(135deg,#000,#25f4ee 55%,#fe2c55)}
 .formBox{background:#fff;border:1px solid #eee;border-radius:20px;padding:16px;box-shadow:0 5px 18px #0001;margin:14px 0}
-.formBox input{width:100%;padding:16px;border:1px solid #ddd;border-radius:14px;margin:6px 0;font-size:15px}
+.formBox input,.formBox select,.formBox textarea{width:100%;padding:16px;border:1px solid #ddd;border-radius:14px;margin:6px 0;font-size:15px;background:#fff}
+.formBox textarea{min-height:90px;resize:vertical}
+.formBox label{display:block;font-size:13px;font-weight:800;color:#555;margin-top:10px}
 .formBox p{color:#666;font-size:13px;line-height:1.5}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:none;z-index:10}
-nav.on{display:grid;grid-template-columns:repeat(5,1fr)}
-nav button{padding:9px 2px;font-size:11px;font-weight:700;color:#555;position:relative}
-nav button.act{color:#009e4d}
-nav svg{width:25px;height:25px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:2}
-nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:50%;background:#e30613}
+.checkLine{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:14px;line-height:1.4;color:#333}
+.checkLine input{width:22px;height:22px;flex:none;margin-top:1px}
+.eventCard{background:#fff;border:1px solid #eee;border-radius:20px;overflow:hidden;box-shadow:0 5px 18px #0001;margin:14px 0}
+.eventCard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.eventCard .eventInfo{padding:14px 16px}
+.eventCard h3{font-size:20px;margin:8px 0 4px}
+.eventCard p{color:#555;font-size:14px;line-height:1.5}
+.eventCard .preco{font-size:18px;font-weight:900;color:#009e4d;margin-top:8px}
+.progresso{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.progresso i{display:block;height:100%;background:linear-gradient(90deg,#22d36b,#009e4d);border-radius:99px}
+.pacotes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.pacote{border:2px solid #eee;border-radius:16px;padding:12px 6px;text-align:center;background:#fff}
+.pacote.act{border-color:#009e4d;background:#eafff2}
+.pacote b{display:block;font-size:15px}
+.pacote span{display:block;color:#666;font-size:12px;margin-top:4px;line-height:1.4}
+.pacote .valor{color:#009e4d;font-weight:900;font-size:16px;margin-top:6px}
+.ticket{background:#fff;border:2px dashed #009e4d;border-radius:20px;padding:18px;margin:14px 0;text-align:center;box-shadow:0 5px 18px #0001}
+.ticket.aguardando{border-color:#b8860b}
+.ticket.usado{border-color:#bbb;opacity:.65}
+.ticket h3{font-size:19px;margin:8px 0 4px}
+.ticket p{color:#555;font-size:14px;line-height:1.5}
+.ticket .qr{width:210px;height:210px;margin:14px auto;display:block}
+.ticket .codigo{font-size:20px;font-weight:900;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stats div{background:#fff;border:1px solid #eee;border-radius:14px;padding:12px 6px;text-align:center}
+.stats b{display:block;font-size:21px}.stats span{font-size:11px;font-weight:700;color:#666}
+#scannerBox{display:none;background:#000;border-radius:20px;overflow:hidden;margin:14px 0}
+#scannerVideo{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+.scanResult{border-radius:16px;padding:16px;margin:12px 0;font-weight:900;text-align:center;display:none}
+.scanResult.ok{display:block;background:#eafff2;color:#007a3d;border:1px solid #009e4d}
+.scanResult.erro{display:block;background:#ffecec;color:#b00020;border:1px solid #e30613}
+.modeloCard{background:#fff;border:1px solid #eee;border-radius:20px;overflow:hidden;box-shadow:0 5px 18px #0001}
+.modeloCard img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.modeloCard div{padding:12px}.modeloCard h3{font-size:16px}.modeloCard p{color:#666;font-size:13px;margin-top:3px;line-height:1.4}
+.aviso18{background:#fff8e1;border:1px solid #eab308;border-radius:16px;padding:14px;margin:14px 0;font-size:14px;line-height:1.5;color:#5c4a00}
 #player,#reelPlayer{position:fixed;inset:0;background:#000000ee;display:none;z-index:50;padding:18px;overflow-y:auto}
 #player.on,#reelPlayer.on{display:block}
 #ytWrap{margin-top:52px;border-radius:16px;overflow:hidden}
@@ -176,32 +188,24 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 #shareBtn{background:#25d366;color:#fff;width:100%;padding:15px;border-radius:999px;font-weight:900;margin-top:10px}
 #nextBtn,#nextReel{background:#fff;color:#111;width:100%;padding:15px;border-radius:999px;font-weight:800;margin-top:10px;display:none}
 #nextReel{display:block}
-#adOverlay{position:fixed;inset:0;background:#000;display:none;z-index:60;padding:18px;color:#fff;text-align:center}
-#adOverlay.on{display:block}
-#adOverlay img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-top:40px}
-#adOverlay iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-top:40px}
-#adOverlay h2{margin:16px 0 6px}
-#adCount{display:inline-block;background:#e30613;padding:8px 16px;border-radius:999px;font-weight:900;margin-top:14px}
-#adVisit{background:#009e4d;color:#fff;width:100%;padding:16px;border-radius:999px;font-weight:900;margin-top:18px;font-size:16px}
 .profile{text-align:center;padding:24px 0}
 .avatar{width:84px;height:84px;border-radius:50%;background:#009e4d;color:#fff;font-weight:900;font-size:34px}
-.empty{text-align:center;color:#777;padding:24px 10px}
+.legal{background:#fff;border:1px solid #eee;border-radius:16px;padding:16px;margin:14px 0;text-align:left;line-height:1.6;color:#444;font-size:14px}
+.legal h3{color:#111;margin:14px 0 8px}
+.legal h3:first-child{margin-top:0}
 .adminWrap{margin:18px 0;text-align:left}
 .adminHead{background:linear-gradient(135deg,#8a6100,#d4af37,#f6e27a);border-radius:20px;padding:18px}
-.adminHead h2{font-size:22px}
-.adminHead p{font-size:13px;margin-top:4px}
+.adminHead h2{font-size:22px}.adminHead p{font-size:13px;margin-top:4px}
 .adminStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .adminStats div{background:#ffffffaa;border-radius:14px;padding:10px 6px;text-align:center}
-.adminStats b{display:block;font-size:22px}
-.adminStats span{font-size:11px;font-weight:700}
+.adminStats b{display:block;font-size:22px}.adminStats span{font-size:11px;font-weight:700}
 .adminTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
-.adminTab{padding:12px 2px;border-radius:999px;background:#eee;font-weight:900;font-size:12px;color:#111}
+.adminTab{padding:12px 2px;border-radius:999px;background:#eee;font-weight:900;font-size:12px}
 .adminTab.act{background:#111;color:#f6e27a}
-.adminSection{display:none}
-.adminSection.on{display:block}
+.adminSection{display:none}.adminSection.on{display:block}
 .adminBox{background:#fff;border:1px solid #eee;border-radius:20px;padding:16px;box-shadow:0 5px 18px #0001}
 .adminBox h3{font-size:17px;margin-bottom:8px}
-.adminBox input,.adminBox select{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px;background:#fff}
+.adminBox input,.adminBox select,.adminBox textarea{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px;background:#fff}
 .adminBox label{display:block;font-size:13px;font-weight:800;color:#555;margin-top:8px}
 .adminBox .addBtn{width:100%;padding:15px;border-radius:999px;background:#111;color:#fff;font-weight:900;margin-top:8px}
 .duracaoBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
@@ -210,486 +214,1732 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 .advProfile img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
 .advProfile h2{font-size:28px;margin:16px 0 6px}
 .advProfile p{color:#555;line-height:1.5}
-#pullRefresh{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#009e4d;color:#fff;padding:9px 18px;border-radius:999px;font-weight:800;font-size:13px;display:none;z-index:40;box-shadow:0 6px 18px #0003}
 </style>
 </head><body>
 <div id="pullRefresh">A atualizar...</div>
-<div id="splash"><div class="logo"><span class="markWrap"><span class="mark">C</span><span class="tri"></span></span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div></div>
+
+<div id="splash">
+  <div class="logo">
+    <span class="markWrap"><span class="mark">C</span><span class="tri"></span></span>
+    <h1>CYBORG <span>PLAY</span></h1>
+    <p>Faça playlist dos teus vídeos favoritos</p>
+    <span class="risk"></span>
+  </div>
+</div>
+
 <section id="login" class="screen">
-<div class="loginBox">
-<div class="logo"><span class="markWrap"><span class="mark">C</span><span class="tri"></span></span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p><span class="risk"></span></div>
-<br><br>
-<button class="btn google" onclick="loginGoogle()"><b style="color:#4285f4">G</b> Continuar com Google</button>
-<p class="helpText">É a maneira mais fácil: <b>1 clique e já entraste</b>, sem escrever senha.</p>
-<div class="or">ou com e-mail</div>
-<div class="fieldWrap"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="email" type="email" placeholder="E-mail"></div>
-<div class="fieldWrap"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input id="pass" type="password" placeholder="Senha"><button onclick="verSenha()"><svg class="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-<button class="forgot" onclick="forgotPass()">Esqueci a minha senha</button>
-<p class="helpText"><b>Já tens conta?</b> Escreve e-mail e senha e clica em Entrar.</p>
-<button class="btn green" onclick="loginEmail()">Entrar <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
-<p class="helpText" style="margin-top:22px"><b>Primeira vez aqui?</b> Escreve e-mail, inventa uma senha com 6 ou mais letras e clica em baixo.</p>
-<button class="redText" onclick="createEmail()">Criar conta nova</button>
-<p id="msg"></p>
-</div><div class="waves"></div>
+  <div class="loginBox">
+    <div class="logo">
+      <span class="markWrap"><span class="mark">C</span><span class="tri"></span></span>
+      <h1>CYBORG <span>PLAY</span></h1>
+      <p>Faça playlist dos teus vídeos favoritos</p>
+      <span class="risk"></span>
+    </div>
+    <br><br>
+    <button class="btn google" onclick="loginGoogle()"><b style="color:#4285f4">G</b> Continuar com Google</button>
+    <p class="helpText">É a maneira mais fácil: <b>1 clique e já entraste</b>, sem escrever senha.</p>
+    <div class="or">ou com e-mail</div>
+    <div class="fieldWrap">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      <input id="email" type="email" placeholder="E-mail" autocomplete="email">
+    </div>
+    <div class="fieldWrap">
+      <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+      <input id="pass" type="password" placeholder="Senha" autocomplete="current-password">
+      <button type="button" onclick="verSenha()" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" style="stroke:#777"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+    <button class="forgot" onclick="forgotPass()">Esqueci a minha senha</button>
+    <p class="helpText"><b>Já tens conta?</b> Escreve e-mail e senha e clica em Entrar.</p>
+    <button class="btn green" onclick="loginEmail()">Entrar <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    <p class="helpText" style="margin-top:22px"><b>Primeira vez aqui?</b> Escreve e-mail, inventa uma senha com 6 ou mais letras e clica em baixo.</p>
+    <button class="redText" onclick="createEmail()">Criar conta nova</button>
+    <p id="msg"></p>
+    <p class="helpText">Ao entrar, aceitas os Termos e a Política de Privacidade da Cyborg Play, disponíveis no Perfil.</p>
+  </div>
+  <div class="waves"></div>
 </section>
+
 <div id="app" style="display:none">
 <header>
-<button class="iconBtn" onclick="go('perfil')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg></button>
-<div class="logo small"><span class="markWrap"><span class="mark">C</span><span class="tri"></span></span><h1>CYBORG <span>PLAY</span></h1><p>Faça playlist dos teus vídeos favoritos</p></div>
-<button class="iconBtn" onclick="go('notificacoes')"><svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 3h16z"/><path d="M10 21a2 2 0 004 0"/></svg><span class="dot" id="bellDot"></span></button>
+  <button class="iconBtn" onclick="go('perfil')" aria-label="Perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg></button>
+  <div class="logo small">
+    <span class="markWrap"><span class="mark">C</span><span class="tri"></span></span>
+    <h1>CYBORG <span>PLAY</span></h1>
+    <p>Faça playlist dos teus vídeos favoritos</p>
+  </div>
+  <button class="iconBtn" onclick="go('notificacoes')" aria-label="Notificações"><svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 3h16z"/><path d="M10 21a2 2 0 004 0"/></svg><span class="dot" id="bellDot"></span></button>
 </header>
+
 <main class="screen on" id="inicio">
-<div id="homeContent">
-<div class="searchWrap">
-<div class="search">
-<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Pesquisar no YouTube..." autocomplete="off"></div>
-<button class="mic" id="micBtn" onclick="voiceSearch('q')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
-<button class="goBtn" id="searchBtn" onclick="pesquisarPrincipal()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
-</div>
-<div class="sugestoes" id="sugQ"></div>
-</div>
-<div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver mais</button></div>
-<div class="destaques" id="destaques"></div>
-<div id="continuarBox" style="display:none">
-<div class="secMini"><h2>Continuar a ver</h2><button onclick="limparHistorico()">Limpar</button></div>
-<div class="continuarRow" id="continuar"></div>
-</div>
-<div class="premium">
-<span class="crownSmall"><svg viewBox="0 0 100 70"><path d="M5 60 L15 20 L35 42 L50 10 L65 42 L85 20 L95 60 Z"/></svg></span>
-<div><h2>PREMIUM</h2><div class="slogan">Assista sem anúncios</div><div class="price">80 MT / dia</div></div>
-<button onclick="premium()">Aderir</button>
-</div>
-<button id="adTop" onclick="openAdvertiser(currentAd)"></button>
-<div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver mais &gt;</button></div>
-<div class="circles" id="artistas"></div>
-<button class="playCard" onclick="go('playlist')">
-<span class="cover"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
-<span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos - Atualizada hoje</p><span class="ver">Ver Playlist</span></span>
-</button>
-<div class="anuncio"><p>Queres a tua música ou o teu vídeo nos Destaques? Anuncia aqui o teu negócio.</p>
-<div class="botoes"><button class="b1" onclick="anunciarMusica()">Música ou Vídeo</button><button class="b2" onclick="anunciarNegocio()">Anunciar Negócio</button></div></div>
-</div>
-<div id="searchResults" style="display:none">
-<div class="searchWrap">
-<div class="search">
-<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="inQ" placeholder="Pesquisar mais aqui..." autocomplete="off" oninput="toggleInBtn();mostrarSugestoes('inQ','sugIn')"></div>
-<button class="mic" id="micIn" onclick="voiceSearch('inQ')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
-<button class="goBtn" id="btnIn" onclick="pesquisarDentro()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
-</div>
-<div class="sugestoes" id="sugIn"></div>
-</div>
-<div class="sec"><h2 id="searchTitle">Resultados</h2><button onclick="voltarUmPasso()">Voltar</button></div>
-<div class="grid" id="results"></div><div id="noResult"></div>
-<button id="moreBtn" onclick="verMais()">Ver Mais</button>
-</div>
+  <div id="homeContent">
+    <div class="searchWrap">
+      <div class="search">
+        <div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Pesquisar vídeos..." autocomplete="off"></div>
+        <button class="mic" id="micBtn" onclick="voiceSearch('q')" aria-label="Pesquisar por voz"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+        <button class="goBtn" id="searchBtn" onclick="pesquisarPrincipal()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+      </div>
+      <div class="sugestoes" id="sugQ"></div>
+    </div>
+    <div class="sec"><h2>Destaques - Novidades</h2><button onclick="go('explorar')">Ver mais</button></div>
+    <div class="destaques" id="destaques"></div>
+    <div id="continuarBox" style="display:none">
+      <div class="secMini"><h2>Continuar a ver</h2><button onclick="limparHistorico()">Limpar</button></div>
+      <div class="continuarRow" id="continuar"></div>
+    </div>
+    <button id="adTop" onclick="openAdvertiser(currentAd)"></button>
+    <div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver mais &gt;</button></div>
+    <div class="circles" id="artistas"></div>
+    <div class="sec"><h2>Eventos em destaque</h2><button onclick="go('eventos')">Ver todos</button></div>
+    <div id="eventosDestaque"></div>
+    <button class="playCard" onclick="go('playlist')">
+      <span class="cover"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+      <span><h3>A minha Playlist</h3><p id="playlistCount">0 vídeos - Atualizada hoje</p><span class="ver">Ver Playlist</span></span>
+    </button>
+    <div class="anuncio">
+      <p>Queres a tua música ou o teu vídeo nos Destaques? Anuncia aqui o teu negócio.</p>
+      <div class="botoes">
+        <button class="b1" onclick="anunciarMusica()">Música ou Vídeo</button>
+        <button class="b2" onclick="anunciarNegocio()">Anunciar Negócio</button>
+      </div>
+    </div>
+  </div>
+  <div id="searchResults" style="display:none">
+    <div class="searchWrap">
+      <div class="search">
+        <div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="inQ" placeholder="Pesquisar mais aqui..." autocomplete="off"></div>
+        <button class="mic" id="micIn" onclick="voiceSearch('inQ')" aria-label="Pesquisar por voz"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+        <button class="goBtn" id="btnIn" onclick="pesquisarDentro()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+      </div>
+      <div class="sugestoes" id="sugIn"></div>
+    </div>
+    <div class="sec"><h2 id="searchTitle">Resultados</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+    <p class="helpText">Vídeos apresentados através do YouTube. Os direitos pertencem aos respetivos canais.</p>
+    <div class="grid" id="results"></div>
+    <div id="noResult"></div>
+    <button id="moreBtn" onclick="verMais()">Ver Mais</button>
+  </div>
 </main>
+
 <main class="screen" id="explorar">
-<div class="sec"><h2>Explorar</h2></div>
-<div class="searchWrap">
-<div class="search">
-<div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="catQ" placeholder="Pesquisar aqui..." autocomplete="off" oninput="filtrarGrelha();toggleCatBtn();mostrarSugestoes('catQ','sugCat')"></div>
-<button class="mic" id="micCat" onclick="voiceSearch('catQ')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
-<button class="goBtn" id="btnCat" onclick="pesquisarNaCategoria()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
-</div>
-<div class="sugestoes" id="sugCat"></div>
-</div>
-<div class="cats">
-<button class="catBtn act" onclick="filtrarCategoria('tudo',this)">Tudo</button>
-<button class="catBtn" onclick="filtrarCategoria('musicas',this)">Músicas</button>
-<button class="catBtn" onclick="filtrarCategoria('karaoke',this)">Karaokê</button>
-<button class="catBtn" onclick="filtrarCategoria('doramas',this)">Doramas</button>
-<button class="catBtn" onclick="filtrarCategoria('filmes',this)">Filmes</button>
-<button class="catBtn" onclick="filtrarCategoria('videos',this)">Vídeos</button>
-<button class="catBtn" onclick="filtrarCategoria('outros',this)">Outros</button>
-</div><div class="grid" id="novidades"></div>
+  <div class="sec"><h2>Explorar</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+  <div class="searchWrap">
+    <div class="search">
+      <div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="catQ" placeholder="Pesquisar aqui..." autocomplete="off" oninput="filtrarGrelha()"></div>
+      <button class="mic" id="micCat" onclick="voiceSearch('catQ')" aria-label="Pesquisar por voz"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+      <button class="goBtn" id="btnCat" onclick="pesquisarNaCategoria()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+    </div>
+    <div class="sugestoes" id="sugCat"></div>
+  </div>
+  <div class="cats">
+    <button class="catBtn act" onclick="filtrarCategoria('tudo',this)">Tudo</button>
+    <button class="catBtn" onclick="filtrarCategoria('musicas',this)">Músicas</button>
+    <button class="catBtn" onclick="filtrarCategoria('karaoke',this)">Karaokê</button>
+    <button class="catBtn" onclick="filtrarCategoria('doramas',this)">Doramas</button>
+    <button class="catBtn" onclick="filtrarCategoria('filmes',this)">Filmes</button>
+    <button class="catBtn" onclick="filtrarCategoria('videos',this)">Vídeos</button>
+    <button class="catBtn" onclick="filtrarCategoria('outros',this)">Outros</button>
+  </div>
+  <div class="grid" id="novidades"></div>
 </main>
+
+<main class="screen" id="eventos">
+  <div class="sec"><h2>Eventos</h2></div>
+  <button class="btn green" onclick="go('promoverEvento')">Anunciar Evento</button>
+  <button class="btn ghost" onclick="go('meusBilhetes')">Os Meus Bilhetes</button>
+  <button class="btn black" onclick="go('meuEspacoPromotor')">Espaço do Promotor</button>
+  <div class="cats">
+    <button class="catBtn act" onclick="filtrarEventos('todos',this)">Todos</button>
+    <button class="catBtn" onclick="filtrarEventos('concerto',this)">Concertos</button>
+    <button class="catBtn" onclick="filtrarEventos('festa',this)">Festas</button>
+    <button class="catBtn" onclick="filtrarEventos('festival',this)">Festivais</button>
+    <button class="catBtn" onclick="filtrarEventos('teatro',this)">Teatro</button>
+    <button class="catBtn" onclick="filtrarEventos('outro',this)">Outros</button>
+  </div>
+  <div id="listaEventos"></div>
+</main>
+
+<main class="screen" id="eventoDetalhe">
+  <div class="sec"><h2>Evento</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+  <div id="eventoInfo"></div>
+</main>
+
+<main class="screen" id="promoverEvento">
+  <div class="sec"><h2>Promover Evento</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+  <p class="helpText">Escolhe o pacote, preenche o evento e envia. O evento fica <b>pendente</b> e só aparece ao público depois de confirmarmos o pagamento do pacote por M-Pesa ou e-Mola.</p>
+  <div class="pacotes" id="pacotesBox">
+    <button class="pacote act" onclick="escolherPacote('basico',this)"><b>Básico</b><span>Até 50 bilhetes<br>1 porteiro</span><span class="valor">500 MT</span></button>
+    <button class="pacote" onclick="escolherPacote('destaque',this)"><b>Destaque</b><span>Até 200 bilhetes<br>3 porteiros</span><span class="valor">1.500 MT</span></button>
+    <button class="pacote" onclick="escolherPacote('premium',this)"><b>Premium</b><span>Até 1.000 bilhetes<br>10 porteiros</span><span class="valor">3.500 MT</span></button>
+  </div>
+  <div class="formBox">
+    <label>Nome do evento</label>
+    <input id="evNome" placeholder="Ex: Noite de Afro House">
+    <label>Categoria</label>
+    <select id="evCategoria">
+      <option value="concerto">Concerto</option>
+      <option value="festa">Festa</option>
+      <option value="festival">Festival</option>
+      <option value="teatro">Teatro</option>
+      <option value="outro">Outro</option>
+    </select>
+    <label>Data e hora</label>
+    <input id="evData" type="datetime-local">
+    <label>Local</label>
+    <input id="evLocal" placeholder="Ex: Matola, Rio">
+    <label>Preço do bilhete em MT</label>
+    <input id="evPreco" type="number" min="0" placeholder="Ex: 300">
+    <label>Link da imagem do cartaz</label>
+    <input id="evImagem" placeholder="Cola o link da imagem">
+    <label>Descrição</label>
+    <textarea id="evDescricao" placeholder="Artistas, regras de entrada, idade mínima..."></textarea>
+    <label>O teu WhatsApp</label>
+    <input id="evWhats" placeholder="Ex: 84 123 4567">
+    <label class="checkLine"><input type="checkbox" id="evAceito"><span>Sou responsável por este evento, pelas licenças, segurança e reembolsos em caso de cancelamento.</span></label>
+    <button class="btn green" onclick="criarEvento()">Enviar Evento</button>
+  </div>
+</main>
+
+<main class="screen" id="meusBilhetes">
+  <div class="sec"><h2>Os Meus Bilhetes</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+  <p class="helpText">O bilhete aparece aqui logo ao comprar, como <b>Aguardando pagamento</b>. Depois de confirmarmos o M-Pesa ou e-Mola, o mesmo QR fica <b>Válido</b>.</p>
+  <div id="listaBilhetes"></div>
+</main>
+
+<main class="screen" id="meuEspacoPromotor">
+  <div class="sec"><h2>Espaço do Promotor</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+  <p class="helpText">Este espaço é só teu. Nenhum outro promotor vê os teus eventos, vendas ou compradores.</p>
+  <div id="promotorConteudo"></div>
+</main>
+
+<main class="screen" id="portaEvento">
+  <div class="sec"><h2>Porta do Evento</h2><button onclick="pararScanner();voltarUmPasso()">Voltar</button></div>
+  <div id="portaInfo"></div>
+  <button class="btn green" id="btnScanner" onclick="iniciarScanner()">Abrir Câmara e Ler QR</button>
+  <div id="scannerBox"><video id="scannerVideo" playsinline muted></video></div>
+  <div class="scanResult" id="scanResult"></div>
+  <div class="formBox">
+    <p>Se a câmara não abrir, escreve o código do bilhete à mão.</p>
+    <input id="codigoManual" placeholder="Ex: CBP-8F3K2">
+    <button class="btn black" onclick="validarCodigo(document.getElementById('codigoManual').value)">Validar Código</button>
+  </div>
+</main>
+
+<main class="screen" id="casting">
+  <div class="sec"><h2>Modelos e Agências</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+  <div class="aviso18"><b>Só maiores de 18 anos.</b> Fotos profissionais e apropriadas. Perfis fora das regras são removidos. Isto é trabalho de casting, não é app de encontros.</div>
+  <button class="btn green" onclick="go('criarModelo')">Criar Perfil de Modelo</button>
+  <button class="btn black" onclick="go('criarCasting')">Sou Agência, Preciso de Modelos</button>
+  <div class="sec"><h2>Modelos</h2></div>
+  <div class="grid" id="listaModelos"></div>
+  <div class="sec"><h2>Agências a procurar modelos</h2></div>
+  <div id="listaCasting"></div>
+</main>
+
+<main class="screen" id="criarModelo">
+  <div class="sec"><h2>Perfil de Modelo</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+  <div class="aviso18"><b>Só maiores de 18 anos.</b> O perfil fica pendente e só aparece depois de aprovação. Fotos profissionais e apropriadas.</div>
+  <div class="formBox">
+    <label>Nome profissional</label>
+    <input id="moNome" placeholder="O teu nome de trabalho">
+    <label>Idade</label>
+    <input id="moIdade" type="number" min="18" placeholder="Ex: 23">
+    <label>Cidade</label>
+    <input id="moCidade" placeholder="Ex: Maputo">
+    <label>Altura em cm</label>
+    <input id="moAltura" type="number" placeholder="Ex: 170">
+    <label>Tipo de trabalho</label>
+    <select id="moTipo">
+      <option>Publicidade</option>
+      <option>Passarela</option>
+      <option>Fotografia</option>
+      <option>Vídeo e clipes</option>
+      <option>Eventos e protocolo</option>
+      <option>Outro</option>
+    </select>
+    <label>Link da foto profissional</label>
+    <input id="moFoto" placeholder="Cola o link da foto">
+    <label>O teu WhatsApp</label>
+    <input id="moWhats" placeholder="Ex: 84 123 4567">
+    <label>Sobre ti</label>
+    <textarea id="moBio" placeholder="Experiência, trabalhos anteriores..."></textarea>
+    <label class="checkLine"><input type="checkbox" id="moAceito"><span>Confirmo que tenho 18 anos ou mais e que a foto é minha, profissional e apropriada.</span></label>
+    <button class="btn green" onclick="criarModelo()">Enviar para Aprovação</button>
+  </div>
+</main>
+
+<main class="screen" id="criarCasting">
+  <div class="sec"><h2>Anúncio de Agência</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+  <div class="aviso18">Descreve o trabalho com clareza: o que é, onde, quando e quanto pagas. Anúncios vagos ou impróprios são removidos.</div>
+  <div class="formBox">
+    <label>Nome da agência ou empresa</label>
+    <input id="caNome" placeholder="Ex: Agência XYZ">
+    <label>Título do trabalho</label>
+    <input id="caTitulo" placeholder="Ex: Precisamos de 3 modelos para campanha">
+    <label>Cidade</label>
+    <input id="caCidade" placeholder="Ex: Matola">
+    <label>Data do trabalho</label>
+    <input id="caData" type="date">
+    <label>Pagamento</label>
+    <input id="caPagamento" placeholder="Ex: 2.000 MT por dia">
+    <label>WhatsApp da agência</label>
+    <input id="caWhats" placeholder="Ex: 84 123 4567">
+    <label>Descrição</label>
+    <textarea id="caDescricao" placeholder="Requisitos, horário, local exato..."></textarea>
+    <label class="checkLine"><input type="checkbox" id="caAceito"><span>Confirmo que é trabalho profissional para maiores de 18 anos.</span></label>
+    <button class="btn green" onclick="criarCasting()">Enviar para Aprovação</button>
+  </div>
+</main>
+
 <main class="screen" id="notificacoes">
-<div class="sec"><h2>Notificações</h2><button onclick="voltarUmPasso()">Voltar</button></div>
-<div id="notifItems"></div>
+  <div class="sec"><h2>Notificações</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+  <div id="notifItems"></div>
 </main>
+
 <main class="screen" id="reels">
-<div class="sec"><h2>Reels - Shorts e TikTok</h2></div>
-<div class="formBox"><p><b>Shorts:</b> escreve o que queres ver e vê dentro da Cyborg Play, sem sair.</p>
-<input id="shortQ" placeholder="Ex: comédia Moçambique">
-<button class="btn green" onclick="pesquisarShorts()">Pesquisar Shorts</button></div>
-<div class="formBox"><p><b>TikTok:</b> cola o link de um vídeo do TikTok e guarda na tua playlist. Toca dentro da app.</p>
-<input id="reelLink" placeholder="Cola aqui o link do TikTok">
-<input id="reelTitle" placeholder="Nome do vídeo. Ex: Vídeo engraçado">
-<button class="btn" style="background:#111;color:#fff;border-radius:999px" onclick="addReel()">Adicionar TikTok à Playlist</button></div>
-<button class="btn green" onclick="playReels()">Tocar TikToks Seguidos</button>
-<div id="reelItems"></div>
+  <div class="sec"><h2>Reels - Shorts e TikTok</h2></div>
+  <div class="formBox">
+    <p><b>Shorts:</b> escreve o que queres ver e vê dentro da Cyborg Play, sem sair.</p>
+    <input id="shortQ" placeholder="Ex: comédia Moçambique">
+    <button class="btn green" onclick="pesquisarShorts()">Pesquisar Shorts</button>
+  </div>
+  <div class="formBox">
+    <p><b>TikTok:</b> cola o link de um vídeo do TikTok e guarda na tua playlist. Só guarda vídeos teus ou que tenhas permissão para partilhar.</p>
+    <input id="reelLink" placeholder="Cola aqui o link do TikTok">
+    <input id="reelTitle" placeholder="Nome do vídeo. Ex: Vídeo engraçado">
+    <button class="btn black" onclick="addReel()">Adicionar TikTok à Playlist</button>
+  </div>
+  <button class="btn green" onclick="playReels()">Tocar TikToks Seguidos</button>
+  <div id="reelItems"></div>
 </main>
+
 <main class="screen" id="playlist">
-<div class="sec"><h2>A minha Playlist</h2></div>
-<button class="btn green" onclick="playPlaylist()">Tocar Playlist Seguida</button>
-<div id="playlistItems"></div>
+  <div class="sec"><h2>A minha Playlist</h2></div>
+  <button class="btn green" onclick="playPlaylist()">Tocar Playlist Seguida</button>
+  <div id="playlistItems"></div>
 </main>
+
 <main class="screen" id="anunciante">
-<div class="sec"><h2>Anunciante</h2><button onclick="voltarUmPasso()">Voltar</button></div>
-<div class="advProfile" id="advProfile"></div>
+  <div class="sec"><h2>Anunciante</h2><button onclick="voltarUmPasso()">Voltar</button></div>
+  <div class="advProfile" id="advProfile"></div>
 </main>
+
 <main class="screen" id="perfil">
-<div class="profile"><button class="avatar" id="avatar">C</button>
-<h2 id="userName" style="margin-top:12px">Utilizador</h2><p id="userEmail"></p>
-<p id="premiumTag" style="color:#b8860b;font-weight:900;margin-top:8px"></p>
-<p id="adminTag" style="color:#009e4d;font-weight:900;margin-top:8px"></p><div id="adminPanel"></div></div>
-<button class="btn green" onclick="go('playlist')">Ver Playlist</button>
-<button class="btn" style="background:#e30613;color:#fff;border-radius:999px" onclick="logout()">Sair da conta</button>
+  <div class="profile">
+    <button class="avatar" id="avatar">C</button>
+    <h2 id="userName" style="margin-top:12px">Utilizador</h2>
+    <p id="userEmail"></p>
+    <p id="premiumTag" style="color:#b8860b;font-weight:900;margin-top:8px"></p>
+    <p id="adminTag" style="color:#009e4d;font-weight:900;margin-top:8px"></p>
+    <div id="adminPanel"></div>
+  </div>
+  <button class="btn green" onclick="go('playlist')">Ver Playlist</button>
+  <button class="btn black" onclick="go('meusBilhetes')">Os Meus Bilhetes</button>
+  <button class="btn ghost" onclick="go('meuEspacoPromotor')">Espaço do Promotor</button>
+  <button class="btn ghost" onclick="go('casting')">Modelos e Agências</button>
+  <button class="btn ghost" onclick="toggleLegal()">Política de Privacidade e Termos</button>
+  <div class="legal" id="legalBox" style="display:none">
+    <h3>Política de Privacidade</h3>
+    <p>A Cyborg Play guarda o teu nome, e-mail, playlist, vídeos guardados e bilhetes para a tua conta funcionar, usando o Firebase da Google. O histórico e as pesquisas ficam guardados no teu telemóvel.</p>
+    <p>Os vídeos são apresentados através do YouTube e do TikTok. Ao veres vídeos, aplicam-se também as políticas dessas plataformas.</p>
+    <p>Não vendemos os teus dados pessoais. Podes apagar a tua conta e os teus dados a qualquer momento no botão abaixo.</p>
+    <h3>Termos de Uso</h3>
+    <p>A Cyborg Play é uma plataforma de música, vídeos, eventos e casting profissional. É intermediária: não organiza eventos, não é agência de modelos e não é proprietária das músicas e vídeos mostrados.</p>
+    <p>Os vídeos, músicas, filmes e séries pertencem aos respetivos autores e canais. A Cyborg Play apenas organiza playlists e apresenta vídeos através dos leitores oficiais. Não é permitido descarregar conteúdo de terceiros.</p>
+    <p><b>Eventos e bilhetes:</b> o promotor paga um pacote por cada evento e é o único responsável pelo evento, licenças, segurança e reembolsos em caso de cancelamento. Cada bilhete tem um código QR único. O bilhete só fica válido depois da confirmação do pagamento. Bilhete já utilizado não permite nova entrada. É proibido copiar ou falsificar bilhetes.</p>
+    <p><b>Modelos e agências:</b> apenas maiores de 18 anos. Fotos profissionais e apropriadas. É proibido conteúdo sexual, sugestivo ou de menores. Perfis fora das regras são removidos. Contratos entre modelo e agência são responsabilidade das duas partes.</p>
+    <p>É proibido fraude, assédio, spam, contas falsas e qualquer atividade ilegal. Podes reportar e bloquear utilizadores. Contas que violem estes termos podem ser suspensas ou apagadas. Aplica-se a lei de Moçambique.</p>
+  </div>
+  <button class="btn red" onclick="logout()">Sair da conta</button>
+  <button class="btn" style="background:#fff;color:#e30613;border:1px solid #e30613;border-radius:999px" onclick="apagarConta()">Apagar a minha conta</button>
 </main>
+
 <nav id="nav">
-<button class="act" onclick="go('inicio',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Início</button>
-<button onclick="go('explorar',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/></svg>Explorar</button>
-<button onclick="go('reels',this)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Reels</button>
-<button onclick="go('playlist',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="dot"></span>Playlist</button>
-<button onclick="go('perfil',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg>Perfil</button>
+  <button class="act" onclick="go('inicio',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Início</button>
+  <button onclick="go('eventos',this)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Eventos</button>
+  <button onclick="go('reels',this)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Reels</button>
+  <button onclick="go('playlist',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="dot"></span>Playlist</button>
+  <button onclick="go('perfil',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c2-4 14-4 16 0"/></svg>Perfil</button>
 </nav>
 </div>
-<div id="player"><button class="closeBtn" onclick="voltarUmPasso()">X</button>
-<div id="ytWrap"><div id="ytPlayer"></div></div><h3 id="playerTitle"></h3>
-<button id="addPlay" onclick="addToPlaylist()">Adicionar à Playlist</button>
-<button id="shareBtn" onclick="shareVideo()">Partilhar no WhatsApp</button>
-<button id="nextBtn" onclick="nextSong()">Próxima Música</button></div>
-<div id="reelPlayer"><button class="closeBtn" onclick="voltarUmPasso()">X</button>
-<div id="reelFrame"></div><h3 id="reelPlayerTitle"></h3>
-<button id="nextReel" onclick="nextReel()">Próximo TikTok</button>
-<button class="btn" style="background:#111;color:#fff;border-radius:999px" onclick="openCurrentReel()">Abrir no TikTok</button></div>
-<div id="adOverlay"><div id="adMedia"></div><h2 id="adName"></h2><p id="adDesc"></p>
-<span id="adCount">Anúncio: 30s</span>
-<button id="adVisit" onclick="openAdvertiser(currentAd)">Ver Perfil do Anunciante</button></div><script src="https://www.youtube.com/iframe_api"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<div id="player">
+  <button class="closeBtn" onclick="voltarUmPasso()">X</button>
+  <div id="ytWrap"><div id="ytPlayer"></div></div>
+  <h3 id="playerTitle"></h3>
+  <button id="addPlay" onclick="addToPlaylist()">Adicionar à Playlist</button>
+  <button id="shareBtn" onclick="shareVideo()">Partilhar no WhatsApp</button>
+  <button id="nextBtn" onclick="nextSong()">Próxima Música</button>
+  <button class="btn" style="background:#222;color:#fff;border-radius:999px" onclick="denunciarVideo()">Denunciar este vídeo</button>
+</div>
+
+<div id="reelPlayer">
+  <button class="closeBtn" onclick="voltarUmPasso()">X</button>
+  <div id="reelFrame"></div>
+  <h3 id="reelPlayerTitle"></h3>
+  <button id="nextReel" onclick="nextReel()">Próximo TikTok</button>
+  <button class="btn black" onclick="openCurrentReel()">Abrir no TikTok</button>
+</div>
+
+<div id="sponsor">
+  <span class="tag">ANÚNCIO</span>
+  <div id="sponsorMedia"></div>
+  <h2 id="sponsorName"></h2>
+  <p id="sponsorDesc"></p>
+  <br>
+  <button id="sponsorVisit" onclick="openAdvertiser(currentAd)">Ver Perfil do Anunciante</button>
+  <br>
+  <button id="sponsorSkip" onclick="fecharPatrocinador()">Saltar anúncio</button>
+</div><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-firebase.initializeApp({apiKey:"AIzaSyBmk27oQc0dOIfpmiIE0gq_Q5lt99bT4PA",authDomain:"cyborg-play-1f8bd.firebaseapp.com",projectId:"cyborg-play-1f8bd",storageBucket:"cyborg-play-1f8bd.firebasestorage.app",messagingSenderId:"664963710789",appId:"1:664963710789:web:9b4c2b9bbee06b9b74482c"});
-const auth=firebase.auth(),db=firebase.firestore();
-const ADMIN="tonyalcinda@gmail.com",WHATS="258844785208";
-const YT_KEY="AIzaSyAwWKc9ZpdE5qHen5wSQSC1q8oa7trqtSA";
-let user=null,current=null,extraDestaques=[],anunciantes=[],artistasAdmin=[],currentAd=null,adIndex=0;
-let isPremium=false,premiumUntil=0,queue=[],queuePos=0,songsPlayed=0,inPlaylistMode=false,yt=null,adTimer=null;
-let reelQueue=[],reelPos=0,currentReel=null;
-let lastFound=[],currentCat="tudo",lastSearchTerm="",doramaMode=false,afterAd=null,lastContext="",nextPageToken="";
-let telaAtual="inicio",voltando=false,pilha=[],adminAbaAtual="utilizadores",destaqueDias=7;
-function estado(){return{tela:telaAtual,cat:currentCat,pesquisa:$("searchResults").style.display!=="none",termo:lastSearchTerm}}
-function registrarPasso(){if(voltando)return;const e=estado();const ultimo=pilha[pilha.length-1];if(ultimo&&ultimo.tela===e.tela&&ultimo.cat===e.cat&&ultimo.pesquisa===e.pesquisa&&ultimo.termo===e.termo)return;pilha.push(e);history.pushState({cyborg:1},"")}
-function voltarUmPasso(){history.back()}
-function aplicarEstado(e){
-voltando=true;
-go(e.tela);
-const ordem=["tudo","musicas","karaoke","doramas","filmes","videos","outros"];
-filtrarCategoria(e.cat,document.querySelectorAll(".catBtn")[ordem.indexOf(e.cat)],false);
-if(e.pesquisa){$("homeContent").style.display="none";$("searchResults").style.display="block"}
-else{$("homeContent").style.display="block";$("searchResults").style.display="none";limparBarraPesquisa();renderContinuar()}
-voltando=false}
-window.addEventListener("popstate",function(){
-if($("adOverlay").classList.contains("on")){history.pushState({cyborg:1},"");return}
-if($("player").classList.contains("on")){closePlayer();return}
-if($("reelPlayer").classList.contains("on")){closeReel();return}
-if(pilha.length>1){pilha.pop();aplicarEstado(pilha[pilha.length-1])}
+/* ===== LIGAÇÃO AO FIREBASE: já com os teus dados ===== */
+firebase.initializeApp({
+  apiKey: "AIzaSyBmk27oQc0dOIfpmiIE0gq_Q5lt99bT4PA",
+  authDomain: "cyborg-play-1f8bd.firebaseapp.com",
+  projectId: "cyborg-play-1f8bd",
+  storageBucket: "cyborg-play-1f8bd.firebasestorage.app",
+  messagingSenderId: "664963710789",
+  appId: "1:664963710789:web:9b4c2b9bbee06b9b74482c"
 });
-function pesquisasKey(){return "pesquisas_"+(user?user.email:"guest")}
-function getPesquisas(){return JSON.parse(localStorage.getItem(pesquisasKey())||"[]")}
-function guardarPesquisa(t){t=(t||"").trim();if(t.length<2)return;let p=getPesquisas().filter(x=>x.toLowerCase()!==t.toLowerCase());p.unshift(t);localStorage.setItem(pesquisasKey(),JSON.stringify(p.slice(0,15)))}
-function mostrarSugestoes(campoId,caixaId){
-const texto=$(campoId).value.trim().toLowerCase();
-const lista=getPesquisas().filter(p=>!texto||p.toLowerCase().includes(texto)).slice(0,5);
-const caixa=$(caixaId);
-if(!lista.length){caixa.style.display="none";return}
-caixa.innerHTML=lista.map(p=>'<button onmousedown="usarSugestao(\''+campoId+'\',\''+caixaId+'\',this.dataset.t)" data-t="'+esc(p)+'"><span class="relogio">◷</span>'+esc(p)+'</button>').join("");
-caixa.style.display="block"}
-function esconderSugestoes(){document.querySelectorAll(".sugestoes").forEach(s=>s.style.display="none")}
-function usarSugestao(campoId,caixaId,texto){
-$(campoId).value=texto;$(caixaId).style.display="none";
-if(campoId==="q"){toggleSearchBtn();pesquisarPrincipal()}
-else if(campoId==="catQ"){toggleCatBtn();pesquisarNaCategoria()}
-else{toggleInBtn();pesquisarDentro()}}
-function limparBarraPesquisa(){q.value="";toggleSearchBtn();esconderSugestoes()}
-const videos=[
-{id:"E8ygAuWBQJ4",artist:"Mr Bow",title:"Combination",star:1},
-{id:"i2XzYOVjkiU",artist:"Lizha James",title:"Alida",star:1},
-{id:"gpJEl3vJ788",artist:"Dama do Bling",title:"É Matadouro",star:1},
-{id:"1lDPRpXytD4",artist:"Mr Bow",title:"Mbilu Ya Mina",star:1},
-{id:"dqhkWABanvE",artist:"Lizha James",title:"Quem Te Mandou",star:1},
-{id:"h9HpK2MnhB0",artist:"Mr Bow",title:"Akuna Munwane"},
-{id:"QySl2eQQlV8",artist:"Dama do Bling",title:"Dança do Remexe"}];
-const artistasPadrao=[
-{name:"Mr Bow",image:"https://i.ytimg.com/vi/E8ygAuWBQJ4/hqdefault.jpg"},
-{name:"Dama do Bling",image:"https://i.ytimg.com/vi/gpJEl3vJ788/hqdefault.jpg"},
-{name:"Lizha James",image:"https://i.ytimg.com/vi/i2XzYOVjkiU/hqdefault.jpg"}];
-const categorias=[
-{tipo:"musicas",nome:"Músicas de Moçambique",desc:"Mr Bow, Lizha James, Dama do Bling",busca:"musica mocambique mr bow lizha james dama do bling",cor:"linear-gradient(135deg,#003d22,#00a651)",icone:"MUSICA"},
-{tipo:"karaoke",nome:"Karaokê Português",desc:"Instrumental com letra na tela",busca:"karaoke portugues letra instrumental",cor:"linear-gradient(135deg,#7c2d12,#f97316)",icone:"KARAOKE"},
-{tipo:"karaoke",nome:"Karaokê Gospel",desc:"Canta louvores com letra",busca:"karaoke gospel portugues letra",cor:"linear-gradient(135deg,#713f12,#eab308)",icone:"GOSPEL"},
-{tipo:"karaoke",nome:"Karaokê Moçambique",desc:"Músicas da terra para cantar",busca:"karaoke mocambique musica letra",cor:"linear-gradient(135deg,#052e16,#16a34a)",icone:"KARAOKE MZ"},
-{tipo:"doramas",nome:"CEO Bilionário",desc:"Casamento por contrato",busca:"drama curto chines dublado portugues CEO bilionario completo",cor:"linear-gradient(135deg,#500724,#db2777)",icone:"CEO BILIONARIO"},
-{tipo:"doramas",nome:"Traição e Vingança",desc:"Ela volta por cima",busca:"dorama curto dublado portugues traicao vinganca completo",cor:"linear-gradient(135deg,#450a0a,#dc2626)",icone:"VINGANCA"},
-{tipo:"doramas",nome:"Amor Secreto",desc:"Ele amava ela há anos",busca:"mini dorama dublado portugues amor secreto CEO completo",cor:"linear-gradient(135deg,#4a044e,#c026d3)",icone:"AMOR SECRETO"},
-{tipo:"doramas",nome:"Casamento Forçado",desc:"Casou sem querer, apaixonou-se",busca:"dorama curto dublado portugues casamento forcado CEO completo",cor:"linear-gradient(135deg,#831843,#f472b6)",icone:"CASAMENTO"},
-{tipo:"doramas",nome:"Identidade Secreta",desc:"Ela afinal é rica",busca:"dorama curto dublado portugues identidade secreta herdeira completo",cor:"linear-gradient(135deg,#1e1b4b,#6366f1)",icone:"SEGREDO"},
-{tipo:"doramas",nome:"Grávida Abandonada",desc:"Ele volta arrependido",busca:"dorama curto dublado portugues gravida abandonada CEO completo",cor:"linear-gradient(135deg,#500724,#9d174d)",icone:"GRAVIDA"},
-{tipo:"doramas",nome:"Sogra Má",desc:"Humilhada pela família dele",busca:"dorama curto dublado portugues sogra humilhacao vinganca completo",cor:"linear-gradient(135deg,#3b0764,#9333ea)",icone:"SOGRA MA"},
-{tipo:"doramas",nome:"Mendigo Bilionário",desc:"Parecia pobre, afinal é o dono",busca:"dorama curto dublado portugues mendigo bilionario disfarcado completo",cor:"linear-gradient(135deg,#422006,#d97706)",icone:"MENDIGO RICO"},
-{tipo:"filmes",nome:"Filmes Moçambicanos",desc:"Cinema de Moçambique",busca:"filme mocambicano completo",cor:"linear-gradient(135deg,#111,#444)",icone:"FILME"},
-{tipo:"filmes",nome:"Filmes de Ação",desc:"Filmes completos dublados",busca:"filme de acao completo dublado",cor:"linear-gradient(135deg,#5a0000,#e30613)",icone:"ACAO"},
-{tipo:"videos",nome:"Vídeos em Alta",desc:"Os mais vistos agora",busca:"videos em alta mocambique",cor:"linear-gradient(135deg,#7a3b00,#f59e0b)",icone:"VIDEO"},
-{tipo:"videos",nome:"Comédia Moçambicana",desc:"Vídeos para rir",busca:"comedia mocambicana",cor:"linear-gradient(135deg,#4c1d95,#8b5cf6)",icone:"COMEDIA"},
-{tipo:"outros",nome:"Notícias de Moçambique",desc:"Atualidade",busca:"noticias mocambique hoje",cor:"linear-gradient(135deg,#0c4a6e,#0284c7)",icone:"NOTICIAS"},
-{tipo:"outros",nome:"Desporto",desc:"Futebol e mais",busca:"futebol mocambique mocambola",cor:"linear-gradient(135deg,#14532d,#22c55e)",icone:"DESPORTO"},
-{tipo:"outros",nome:"Novelas",desc:"Capítulos completos",busca:"novela capitulo completo",cor:"linear-gradient(135deg,#831843,#ec4899)",icone:"NOVELA"}];
-const $=id=>document.getElementById(id);
-const thumb=v=>"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";
-const esc=s=>(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-function semRepetidos(lista){const vistos={};return lista.filter(v=>{if(!v.id||vistos[v.id])return false;vistos[v.id]=1;return true})}
-function verSenha(){pass.type=pass.type==="password"?"text":"password"}
-function card(v){return '<article class="card" onclick=\'playVideo('+JSON.stringify(v)+')\'><div class="thumb"><img src="'+thumb(v)+'"><span class="play"><i></i></span></div><h3>'+esc(v.artist)+'</h3><p>'+esc(v.title)+'</p></article>'}
-function miniCard(v){return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'><img loading="lazy" src="'+thumb(v)+'"><h3>'+esc(v.title)+'</h3></article>'}
-function gridItem(v){return '<article onclick=\'playVideo('+JSON.stringify(v)+')\'><img loading="lazy" src="'+thumb(v)+'"><div><h3>'+esc(v.title)+'</h3><p>'+esc(v.artist)+'</p></div></article>'}
-function catItem(c){return '<article onclick="searchTerm(\''+c.busca+'\')"><div class="capa" style="background:'+c.cor+'">'+c.icone+'</div><div><h3>'+c.nome+'</h3><p>'+c.desc+'</p></div></article>'}
-function contextoCategoria(){const m={musicas:"musica mocambique",karaoke:"karaoke portugues letra",doramas:"dorama curto dublado portugues completo",filmes:"filme completo dublado portugues",videos:"video mocambique",outros:"mocambique",tudo:""};return m[currentCat]||""}
-function searchTerm(texto){doramaMode=/dorama|drama curto|filme|novela|noticias|futebol/.test(texto.toLowerCase());lastContext=texto;go("inicio");q.value=texto;searchVideos()}
-function pesquisarPrincipal(){guardarPesquisa(q.value);lastContext="";doramaMode=/dorama|filme|novela/.test(q.value.toLowerCase());searchVideos()}
-function pesquisarNaCategoria(){const t=$("catQ").value.trim();if(!t)return;guardarPesquisa(t);const ctx=contextoCategoria();lastContext=ctx;doramaMode=["doramas","filmes","outros"].includes(currentCat);go("inicio");q.value=t+" "+ctx;searchVideos()}
-function pesquisarDentro(){const t=$("inQ").value.trim();if(!t)return;guardarPesquisa(t);q.value=t+" "+lastContext;searchVideos()}
-function pesquisarShorts(){const t=$("shortQ").value.trim()||"comedia mocambique";guardarPesquisa(t);searchTerm(t+" #shorts")}
-function mostrarCategorias(tipo){const lista=categorias.filter(c=>tipo==="tudo"||c.tipo===tipo);const musica=tipo==="tudo"||tipo==="musicas"?semRepetidos(videos.concat(extraDestaques)).map(gridItem).join(""):"";$("novidades").innerHTML=musica+lista.map(catItem).join("")}
-function filtrarCategoria(tipo,btn,registrar){
-const mudou=currentCat!==tipo;
-currentCat=tipo;document.querySelectorAll(".catBtn").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");$("catQ").value="";toggleCatBtn();esconderSugestoes();const nomes={tudo:"Pesquisar aqui...",musicas:"Pesquisar músicas...",karaoke:"Pesquisar karaokê...",doramas:"Pesquisar doramas...",filmes:"Pesquisar filmes...",videos:"Pesquisar vídeos...",outros:"Pesquisar aqui..."};$("catQ").placeholder=nomes[tipo]||"Pesquisar aqui...";mostrarCategorias(tipo);
-if(mudou&&registrar!==false)registrarPasso()}
-function filtrarGrelha(){const t=$("catQ").value.trim().toLowerCase();if(!t){mostrarCategorias(currentCat);return}const cats=categorias.filter(c=>(currentCat==="tudo"||c.tipo===currentCat)&&(c.nome+" "+c.desc).toLowerCase().includes(t));const vids=(currentCat==="tudo"||currentCat==="musicas")?semRepetidos(videos.concat(extraDestaques)).filter(v=>(v.artist+" "+v.title).toLowerCase().includes(t)):[];$("novidades").innerHTML=vids.map(gridItem).join("")+cats.map(catItem).join("")||'<div class="empty">Clica em Pesquisar para procurar no YouTube.</div>'}
-function adImage(a){if(a.image)return a.image;const id=youtubeId(a.video||"");return id?"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg":""}
-function showTopAd(){if(isPremium||!anunciantes.length){$("adTop").style.display="none";return}currentAd=anunciantes[adIndex%anunciantes.length];$("adTop").style.display="block";$("adTop").innerHTML=(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'')+'<div class="adInfo"><span class="tag">ANUNCIO</span><h3>'+esc(currentAd.name)+'</h3><p>'+esc(currentAd.desc||"")+'</p></div>'}
-setInterval(()=>{if(anunciantes.length){adIndex++;showTopAd();renderArtistas()}},30000);
-function listaArtistas(){return artistasAdmin.length?artistasAdmin:artistasPadrao}
-function miniTV(){
-const a=(!isPremium&&anunciantes.length)?anunciantes[adIndex%anunciantes.length]:null;
-const dentro=a
-?((adImage(a)?'<img src="'+adImage(a)+'">':'')+'<div class="brilho"></div><span class="megafone">📣</span><span class="seta">➤</span><small>'+esc(a.name)+'</small>')
-:'<div class="brilho"></div><span class="linha1">ANUNCIA</span><span class="linha2">AQUI</span><span class="megafone">📣</span><span class="seta">➤</span>';
-const nome=a?esc(a.name):'Anuncia <b>Aqui</b> <span class="megaMini">📣</span>';
-return '<button class="circle tvCircle" onclick="clicarTV()"><span class="tvWrap"><span class="tv"><span class="antenas"><i></i><i></i></span><span class="corpo"><span class="ecra">'+dentro+'</span><span class="ladoTv"><span class="botaoTv"></span><span class="botaoTv"></span><span class="coluna"></span></span></span><span class="pes"><i></i><i></i></span></span></span><span class="tvNome">'+nome+'</span></button>'}
-function clicarTV(){
-if(!isPremium&&anunciantes.length){openAdvertiser(anunciantes[adIndex%anunciantes.length])}
-else anunciarNegocio()}
-function artistaBtn(a,i){
-const vermelho=i%2===1;
-return '<button class="circle'+(vermelho?' anelVermelho':'')+'" onclick="artistSearch(this.dataset.n)" data-n="'+esc(a.name)+'"><img src="'+esc(a.image)+'"><span class="nomeArtista">'+esc(a.name)+'<span class="selo'+(vermelho?' vermelho':'')+'">✓</span></span></button>'}
-function renderArtistas(){
-const lista=listaArtistas().slice(0,2);
-const itens=[];
-if(lista[0])itens.push(artistaBtn(lista[0],0));
-itens.push(miniTV());
-if(lista[1])itens.push(artistaBtn(lista[1],1));
-$("artistas").innerHTML=itens.join("")}
-function render(){$("destaques").innerHTML=semRepetidos(extraDestaques.concat(videos.filter(v=>v.star))).slice(0,4).map(card).join("");renderArtistas();mostrarCategorias(currentCat);showTopAd();atualizarSino();renderContinuar()}
-async function loadData(){
-try{const s1=await db.collection("destaques").orderBy("createdAt","desc").get();extraDestaques=[];s1.forEach(d=>{const v=d.data();v.docId=d.id;if(!v.destaqueUntil||v.destaqueUntil>Date.now())extraDestaques.push(v)})}catch(e){}
-try{const s2=await db.collection("anunciantes").orderBy("createdAt","desc").get();anunciantes=[];s2.forEach(d=>{const v=d.data();v.docId=d.id;anunciantes.push(v)})}catch(e){}
-try{const s3=await db.collection("artistas").orderBy("createdAt","asc").get();artistasAdmin=[];s3.forEach(d=>{const v=d.data();v.docId=d.id;artistasAdmin.push(v)})}catch(e){}
-render()}
-function listaNotificacoes(){const n=[];extraDestaques.forEach(v=>n.push({img:thumb(v),titulo:"Novo nos Destaques",texto:v.artist+" - "+v.title,video:v}));anunciantes.forEach(a=>n.push({img:adImage(a),titulo:"Novo anunciante",texto:a.name,anunciante:a}));videos.filter(v=>v.star).forEach(v=>n.push({img:thumb(v),titulo:"Destaque Cyborg Play",texto:v.artist+" - "+v.title,video:v}));return n}
-function atualizarSino(){const total=listaNotificacoes().length;const visto=Number(localStorage.getItem("notifVistas")||0);$("bellDot").style.display=total>visto?"block":"none"}
-function renderNotificacoes(){const n=listaNotificacoes();$("notifItems").innerHTML=n.length?n.map((x,i)=>'<div class="playItem" onclick="abrirNotificacao('+i+')">'+(x.img?'<img src="'+x.img+'">':'')+'<div><b>'+esc(x.titulo)+'</b><p>'+esc(x.texto)+'</p></div></div>').join(""):'<div class="empty">Sem notificações.</div>';localStorage.setItem("notifVistas",n.length);atualizarSino()}
-function abrirNotificacao(i){const x=listaNotificacoes()[i];if(!x)return;if(x.video)playVideo(x.video);else if(x.anunciante)openAdvertiser(x.anunciante)}
-function openAdvertiser(a){if(!a)return;currentAd=a;clearInterval(adTimer);$("adOverlay").classList.remove("on");closePlayer();$("advProfile").innerHTML=(adImage(a)?'<img src="'+adImage(a)+'">':'')+'<h2>'+esc(a.name)+'</h2><p>'+esc(a.desc||"")+'</p><button class="btn green" onclick="contactAdvertiser()">Falar no WhatsApp</button>'+(a.link?'<button class="btn" style="background:#111;color:#fff;border-radius:999px" onclick="window.open(\''+a.link+'\',\'_blank\')">Abrir Link</button>':'');go("anunciante")}
-function contactAdvertiser(){const num=(currentAd.whats||"").replace(/\D/g,"");const full=num.startsWith("258")?num:"258"+num;window.open("https://wa.me/"+full+"?text="+encodeURIComponent("Olá "+currentAd.name+", vi o teu anúncio no Cyborg Play e quero saber mais."),"_blank")}
-function artistSearch(name){searchTerm(name+" mocambique")}
-function toggleSearchBtn(){const has=q.value.trim().length>0;$("micBtn").style.display=has?"none":"flex";$("searchBtn").style.display=has?"flex":"none"}
-function toggleCatBtn(){const has=$("catQ").value.trim().length>0;$("micCat").style.display=has?"none":"flex";$("btnCat").style.display=has?"flex":"none"}
-function toggleInBtn(){const has=$("inQ").value.trim().length>0;$("micIn").style.display=has?"none":"flex";$("btnIn").style.display=has?"flex":"none"}
-q.addEventListener("input",function(){toggleSearchBtn();mostrarSugestoes("q","sugQ")});
-q.addEventListener("focus",function(){mostrarSugestoes("q","sugQ")});
-q.addEventListener("blur",function(){setTimeout(()=>$("sugQ").style.display="none",200)});
-$("catQ").addEventListener("focus",function(){mostrarSugestoes("catQ","sugCat")});
-$("catQ").addEventListener("blur",function(){setTimeout(()=>$("sugCat").style.display="none",200)});
-$("inQ").addEventListener("focus",function(){mostrarSugestoes("inQ","sugIn")});
-$("inQ").addEventListener("blur",function(){setTimeout(()=>$("sugIn").style.display="none",200)});
-$("catQ").addEventListener("keydown",e=>{if(e.key==="Enter")pesquisarNaCategoria()});
-$("inQ").addEventListener("keydown",e=>{if(e.key==="Enter")pesquisarDentro()});
-async function buscarYouTube(t,token){
-let url="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=24&regionCode=MZ&q="+encodeURIComponent(t)+"&key="+YT_KEY;
-if(token)url+="&pageToken="+token;
-const res=await fetch(url);const data=await res.json();
-if(data.error)throw new Error(data.error.message);
-nextPageToken=data.nextPageToken||"";
-return semRepetidos((data.items||[]).filter(i=>i.id&&i.id.videoId).map(i=>({id:i.id.videoId,artist:i.snippet.channelTitle,title:i.snippet.title})))}
-async function searchVideos(){
-const t=q.value.trim();if(!t)return;
-lastSearchTerm=t;nextPageToken="";
-$("homeContent").style.display="none";$("searchResults").style.display="block";$("inQ").value="";toggleInBtn();$("moreBtn").style.display="none";
-registrarPasso();
-limparBarraPesquisa();
-$("searchTitle").textContent="A pesquisar...";$("results").innerHTML="";$("noResult").innerHTML='<div class="empty">A procurar no YouTube...</div>';
-try{
-lastFound=await buscarYouTube(t,"");
-$("searchTitle").textContent="Resultados: "+lastFound.length;
-$("results").innerHTML=lastFound.map(gridItem).join("");
-$("noResult").innerHTML=lastFound.length?"":'<div class="empty">Nada encontrado. Tenta outro nome.</div>';
-$("moreBtn").style.display=nextPageToken?"block":"none";
-}catch(e){$("searchTitle").textContent="Resultados: 0";$("noResult").innerHTML='<div class="empty">A pesquisa falhou.<br>'+esc(e.message)+'</div>'}}
+const auth = firebase.auth();
+const db = firebase.firestore();
+const $ = id => document.getElementById(id);
+const ADMIN = "tonyalcinda@gmail.com";
+const WHATS_ADMIN = "258844785208";
+const YT_KEY = "AIzaSyAwWKc9ZpdE5qHen5wSQSC1q8oa7trqtSA";
+
+/* ===== ESTADO ===== */
+let user = null, isAdmin = false, isPremium = false;
+let playlist = [], reels = [], historico = [];
+let destaques = [], artistas = [], anunciantes = [], currentAd = null;
+let resultados = [], nextPageToken = "", ultimaPesquisa = "";
+let currentVideo = null, fila = [], filaIndex = 0;
+let currentReelIndex = 0, categoriaAtual = "tudo";
+let historicoEcras = ["inicio"], ecraAtual = "inicio";
+let pesquisasRecentes = JSON.parse(localStorage.getItem("cbp_pesquisas") || "[]");
+let anunciosVistos = 0;
+
+/* ===== CONTEÚDO BASE: a app nunca abre vazia ===== */
+const videosBase = [
+  {videoId:"E8ygAuWBQJ4", channel:"Mr Bow", title:"Combination", categoria:"musicas"},
+  {videoId:"i2XzYOVjkiU", channel:"Lizha James", title:"Alida", categoria:"musicas"},
+  {videoId:"gpJEl3vJ788", channel:"Dama do Bling", title:"É Matadouro", categoria:"musicas"},
+  {videoId:"1lDPRpXytD4", channel:"Mr Bow", title:"Mbilu Ya Mina", categoria:"musicas"},
+  {videoId:"dqhkWABanvE", channel:"Lizha James", title:"Quem Te Mandou", categoria:"musicas"},
+  {videoId:"h9HpK2MnhB0", channel:"Mr Bow", title:"Akuna Munwane", categoria:"musicas"},
+  {videoId:"QySl2eQQlV8", channel:"Dama do Bling", title:"Dança do Remexe", categoria:"musicas"}
+].map(v => ({...v, id:"base_"+v.videoId, thumb:"https://i.ytimg.com/vi/"+v.videoId+"/hqdefault.jpg"}));
+
+const artistasBase = [
+  {nome:"Mr Bow", foto:"https://i.ytimg.com/vi/E8ygAuWBQJ4/hqdefault.jpg"},
+  {nome:"Dama do Bling", foto:"https://i.ytimg.com/vi/gpJEl3vJ788/hqdefault.jpg"},
+  {nome:"Lizha James", foto:"https://i.ytimg.com/vi/i2XzYOVjkiU/hqdefault.jpg"}
+];
+
+const categoriasBase = [
+  {tipo:"musicas", nome:"Músicas de Moçambique", desc:"Mr Bow, Lizha James, Dama do Bling", busca:"musica mocambique mr bow lizha james dama do bling", cor:"linear-gradient(135deg,#003d22,#00a651)", icone:"MUSICA"},
+  {tipo:"karaoke", nome:"Karaokê Português", desc:"Instrumental com letra na tela", busca:"karaoke portugues letra instrumental", cor:"linear-gradient(135deg,#7c2d12,#f97316)", icone:"KARAOKE"},
+  {tipo:"karaoke", nome:"Karaokê Gospel", desc:"Canta louvores com letra", busca:"karaoke gospel portugues letra", cor:"linear-gradient(135deg,#713f12,#eab308)", icone:"GOSPEL"},
+  {tipo:"karaoke", nome:"Karaokê Moçambique", desc:"Músicas da terra para cantar", busca:"karaoke mocambique musica letra", cor:"linear-gradient(135deg,#052e16,#16a34a)", icone:"KARAOKE MZ"},
+  {tipo:"doramas", nome:"CEO Bilionário", desc:"Histórias curtas de amor e poder", busca:"mini drama CEO bilionario portugues", cor:"linear-gradient(135deg,#500724,#db2777)", icone:"CEO BILIONARIO"},
+  {tipo:"doramas", nome:"Traição e Vingança", desc:"Ela volta por cima", busca:"mini drama traicao vinganca portugues", cor:"linear-gradient(135deg,#450a0a,#dc2626)", icone:"VINGANCA"},
+  {tipo:"doramas", nome:"Amor Secreto", desc:"Ele amava ela há anos", busca:"mini dorama amor secreto portugues", cor:"linear-gradient(135deg,#4a044e,#c026d3)", icone:"AMOR SECRETO"},
+  {tipo:"doramas", nome:"Casamento Forçado", desc:"Casou sem querer, apaixonou-se", busca:"mini drama casamento portugues", cor:"linear-gradient(135deg,#831843,#f472b6)", icone:"CASAMENTO"},
+  {tipo:"doramas", nome:"Identidade Secreta", desc:"Ela afinal é rica", busca:"mini drama identidade secreta portugues", cor:"linear-gradient(135deg,#1e1b4b,#6366f1)", icone:"SEGREDO"},
+  {tipo:"doramas", nome:"Sogra Má", desc:"Conflitos de família", busca:"mini drama sogra familia portugues", cor:"linear-gradient(135deg,#3b0764,#9333ea)", icone:"SOGRA MA"},
+  {tipo:"filmes", nome:"Cinema Moçambicano", desc:"Filmes e criadores de Moçambique", busca:"cinema mocambicano filme mocambique", cor:"linear-gradient(135deg,#111,#444)", icone:"CINEMA MZ"},
+  {tipo:"filmes", nome:"Trailers e Cinema", desc:"Trailers, estreias e bastidores", busca:"trailer filme portugues estreia cinema", cor:"linear-gradient(135deg,#5a0000,#e30613)", icone:"CINEMA"},
+  {tipo:"videos", nome:"Vídeos em Alta", desc:"Os mais vistos agora", busca:"videos em alta mocambique", cor:"linear-gradient(135deg,#7a3b00,#f59e0b)", icone:"VIDEO"},
+  {tipo:"videos", nome:"Comédia Moçambicana", desc:"Vídeos para rir", busca:"comedia mocambicana", cor:"linear-gradient(135deg,#4c1d95,#8b5cf6)", icone:"COMEDIA"},
+  {tipo:"outros", nome:"Notícias de Moçambique", desc:"Atualidade", busca:"noticias mocambique hoje", cor:"linear-gradient(135deg,#0c4a6e,#0284c7)", icone:"NOTICIAS"},
+  {tipo:"outros", nome:"Desporto", desc:"Futebol e mais", busca:"futebol mocambique mocambola", cor:"linear-gradient(135deg,#14532d,#22c55e)", icone:"DESPORTO"},
+  {tipo:"outros", nome:"Novelas e Resumos", desc:"Resumos, cenas e novidades", busca:"novela resumo cena portugues", cor:"linear-gradient(135deg,#831843,#ec4899)", icone:"NOVELAS"}
+];
+
+/* ===== UTILIDADES ===== */
+function esc(t){
+  return String(t ?? "").replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function imgSegura(u){
+  u = String(u || "");
+  return /^https:\/\//.test(u) ? u : "";
+}
+function toast(t){ alert(t); }
+function abrirWhats(numero, texto){
+  let n = String(numero || WHATS_ADMIN).replace(/\D/g,"");
+  if(!n.startsWith("258")) n = "258" + n;
+  window.open("https://wa.me/" + n + "?text=" + encodeURIComponent(texto), "_blank");
+}
+function anunciarMusica(){ abrirWhats(WHATS_ADMIN, "Olá! Quero pôr a minha música/vídeo nos Destaques da Cyborg Play."); }
+function anunciarNegocio(){ abrirWhats(WHATS_ADMIN, "Olá! Quero anunciar o meu negócio na Cyborg Play."); }
+
+/* ===== NAVEGAÇÃO COM BOTÃO VOLTAR ===== */
+const NAV_ECRAS = ["inicio","eventos","reels","playlist","perfil"];
+function go(id, btn){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
+  const el = $(id);
+  if(el) el.classList.add("on");
+  if(ecraAtual !== id) historicoEcras.push(id);
+  ecraAtual = id;
+  document.querySelectorAll("#nav button").forEach((b,i) => {
+    b.classList.toggle("act", NAV_ECRAS[i] === id);
+  });
+  window.scrollTo(0,0);
+  if(id === "eventos" && typeof carregarEventos === "function") carregarEventos();
+  if(id === "meusBilhetes" && typeof carregarMeusBilhetes === "function") carregarMeusBilhetes();
+  if(id === "meuEspacoPromotor" && typeof carregarEspacoPromotor === "function") carregarEspacoPromotor();
+  if(id === "casting" && typeof carregarCasting === "function") carregarCasting();
+  if(id === "notificacoes") renderNotificacoes();
+}
+function voltarUmPasso(){
+  fecharPlayer(); fecharReel(); fecharPatrocinador(true);
+  if(historicoEcras.length > 1) historicoEcras.pop();
+  const anterior = historicoEcras[historicoEcras.length - 1] || "inicio";
+  ecraAtual = "";
+  go(anterior);
+  historicoEcras.pop();
+  historicoEcras.push(anterior);
+}
+window.addEventListener("popstate", () => { voltarUmPasso(); history.pushState(null,""); });
+history.pushState(null,"");
+
+/* ===== LOGIN ===== */
+function verSenha(){
+  const p = $("pass");
+  p.type = p.type === "password" ? "text" : "password";
+}
+function msgErro(e){
+  const mapa = {
+    "auth/invalid-email":"E-mail inválido.",
+    "auth/user-not-found":"Conta não encontrada. Cria conta nova.",
+    "auth/wrong-password":"Senha errada.",
+    "auth/invalid-credential":"E-mail ou senha errados.",
+    "auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.",
+    "auth/weak-password":"Senha fraca. Usa 6 ou mais letras.",
+    "auth/popup-closed-by-user":"Fechaste a janela do Google.",
+    "auth/network-request-failed":"Sem internet. Tenta outra vez."
+  };
+  $("msg").textContent = mapa[e.code] || "Algo correu mal. Tenta outra vez.";
+}
+function loginGoogle(){
+  const provider = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider).catch(msgErro);
+}
+function loginEmail(){
+  auth.signInWithEmailAndPassword($("email").value.trim(), $("pass").value).catch(msgErro);
+}
+function createEmail(){
+  auth.createUserWithEmailAndPassword($("email").value.trim(), $("pass").value).catch(msgErro);
+}
+function forgotPass(){
+  const email = $("email").value.trim();
+  if(!email){ $("msg").textContent = "Escreve primeiro o teu e-mail."; return; }
+  auth.sendPasswordResetEmail(email)
+    .then(() => $("msg").textContent = "Enviámos um e-mail para recuperares a senha.")
+    .catch(msgErro);
+}
+function logout(){ auth.signOut(); }
+function apagarConta(){
+  if(!confirm("Apagar a conta e todos os teus dados para sempre?")) return;
+  if(!confirm("Tens a certeza? Isto não tem volta.")) return;
+  db.collection("users").doc(user.uid).delete()
+    .then(() => user.delete())
+    .catch(() => toast("Por segurança, sai e entra outra vez na conta, depois tenta apagar."));
+}
+
+auth.onAuthStateChanged(async u => {
+  user = u;
+  setTimeout(() => $("splash").style.display = "none", 900);
+  if(!u){
+    $("login").classList.add("on");
+    $("app").style.display = "none";
+    $("nav").classList.remove("on");
+    return;
+  }
+  $("login").classList.remove("on");
+  $("app").style.display = "block";
+  $("nav").classList.add("on");
+  isAdmin = (u.email === ADMIN);
+
+  const ref = db.collection("users").doc(u.uid);
+  const snap = await ref.get().catch(() => null);
+  const dados = snap && snap.exists ? snap.data() : {};
+  await ref.set({ name: u.displayName || dados.name || "", email: u.email }, { merge:true }).catch(()=>{});
+
+  isPremium = dados.premium === true && (!dados.premiumUntil || dados.premiumUntil > Date.now());
+  playlist = Array.isArray(dados.playlist) ? dados.playlist : [];
+  reels = Array.isArray(dados.reels) ? dados.reels : [];
+  historico = JSON.parse(localStorage.getItem("cbp_historico_" + u.uid) || "[]");
+
+  $("userName").textContent = u.displayName || "Utilizador";
+  $("userEmail").textContent = u.email;
+  $("avatar").textContent = (u.displayName || u.email || "C").charAt(0).toUpperCase();
+  $("premiumTag").textContent = isPremium ? "PREMIUM ATIVO" : "";
+  $("adminTag").textContent = isAdmin ? "ADMINISTRADOR" : "";
+  if(isAdmin && typeof renderAdmin === "function") renderAdmin();
+
+  renderPlaylist(); renderReels(); renderContinuar();
+  carregarDestaques(); carregarArtistas(); carregarAnunciantes();
+  if(typeof carregarEventosDestaque === "function") carregarEventosDestaque();
+  go("inicio");
+});
+
+/* ===== GUARDAR DADOS DO UTILIZADOR ===== */
+function guardarPlaylist(){
+  if(!user) return;
+  db.collection("users").doc(user.uid).set({ playlist }, { merge:true }).catch(()=>{});
+  renderPlaylist();
+}
+function guardarReels(){
+  if(!user) return;
+  db.collection("users").doc(user.uid).set({ reels }, { merge:true }).catch(()=>{});
+  renderReels();
+}
+
+/* ===== DESTAQUES, ARTISTAS, ANUNCIANTES ===== */
+async function carregarDestaques(){
+  const s = await db.collection("destaques").get().catch(() => null);
+  const doBanco = s ? s.docs.map(d => ({ id:d.id, ...d.data() }))
+    .filter(d => !d.destaqueUntil || d.destaqueUntil > Date.now()) : [];
+  const vistos = {};
+  destaques = doBanco.concat(videosBase).filter(d => {
+    if(!d.videoId || vistos[d.videoId]) return false;
+    vistos[d.videoId] = 1;
+    return true;
+  });
+  $("destaques").innerHTML = destaques.slice(0,4).map(d => `
+    <article class="card" onclick="tocarDestaque('${esc(d.id)}')">
+      <div class="thumb"><img src="${esc(imgSegura(d.thumb))}" alt=""><span class="play"><i></i></span></div>
+      <h3>${esc(d.channel || d.title)}</h3>
+    </article>`).join("");
+  renderNovidades();
+}
+function tocarDestaque(id){
+  const d = destaques.find(x => x.id === id);
+  if(d) playVideo({ videoId:d.videoId, title:d.title, thumb:d.thumb, channel:d.channel || "" });
+}
+async function carregarArtistas(){
+  const s = await db.collection("artistas").get().catch(() => null);
+  const doBanco = s ? s.docs.map(d => ({ id:d.id, ...d.data() })) : [];
+  artistas = doBanco.length ? doBanco : artistasBase;
+  const classes = ["", "anelVermelho", ""];
+  $("artistas").innerHTML = artistas.slice(0,3).map((a,i) => `
+    <button class="circle ${classes[i] || ""}" onclick="pesquisarTexto('${esc(a.nome)} mocambique')">
+      <img src="${esc(imgSegura(a.foto))}" alt="">
+      <span class="nomeArtista">${esc(a.nome)}</span>
+    </button>`).join("");
+}
+async function carregarAnunciantes(){
+  const s = await db.collection("anunciantes").get().catch(() => null);
+  anunciantes = s ? s.docs.map(d => {
+    const a = d.data();
+    return { id:d.id, nome:a.nome || a.name || "", descricao:a.descricao || a.desc || "",
+             imagem:a.imagem || a.image || "", whats:a.whats || "", link:a.link || "" };
+  }) : [];
+  if(anunciantes.length && !isPremium){
+    currentAd = anunciantes[Math.floor(Math.random() * anunciantes.length)];
+    $("adTop").style.display = "block";
+    $("adTop").innerHTML = `
+      ${imgSegura(currentAd.imagem) ? `<img src="${esc(imgSegura(currentAd.imagem))}" alt="">` : ""}
+      <div class="adInfo"><span class="tag">ANÚNCIO</span>
+      <h3>${esc(currentAd.nome)}</h3><p>${esc(currentAd.descricao)}</p></div>`;
+  } else {
+    $("adTop").style.display = "none";
+  }
+}
+function openAdvertiser(ad){
+  if(!ad) return;
+  currentAd = ad;
+  fecharPatrocinador(true);
+  $("advProfile").innerHTML = `
+    ${imgSegura(ad.imagem) ? `<img src="${esc(imgSegura(ad.imagem))}" alt="">` : ""}
+    <span class="tag">ANÚNCIO</span>
+    <h2>${esc(ad.nome)}</h2><p>${esc(ad.descricao)}</p>
+    ${ad.whats ? `<button class="btn green" onclick="abrirWhats('${esc(ad.whats)}','Olá! Vi o teu anúncio na Cyborg Play.')">Falar no WhatsApp</button>` : ""}
+    ${ad.link && ad.link.startsWith("https://") ? `<button class="btn black" onclick="window.open('${esc(ad.link)}','_blank')">Abrir Página</button>` : ""}`;
+  go("anunciante");
+}
+
+/* ===== EXPLORAR ===== */
+function filtrarCategoria(cat, btn){
+  categoriaAtual = cat;
+  document.querySelectorAll("#explorar .catBtn").forEach(b => b.classList.remove("act"));
+  if(btn) btn.classList.add("act");
+  renderNovidades();
+}
+function renderNovidades(){
+  const vids = destaques.filter(d => categoriaAtual === "tudo" || (d.categoria || "musicas") === categoriaAtual);
+  const cats = categoriasBase.filter(c => categoriaAtual === "tudo" || c.tipo === categoriaAtual);
+  $("novidades").innerHTML =
+    vids.map(d => `
+      <article onclick="tocarDestaque('${esc(d.id)}')">
+        <img src="${esc(imgSegura(d.thumb))}" alt="">
+        <div><h3>${esc(d.title)}</h3><p>${esc(d.channel || "")}</p></div>
+      </article>`).join("") +
+    cats.map(c => `
+      <article onclick="pesquisarTexto('${esc(c.busca)}')">
+        <div class="capa" style="background:${c.cor}">${esc(c.icone)}</div>
+        <div><h3>${esc(c.nome)}</h3><p>${esc(c.desc)}</p></div>
+      </article>`).join("");
+}
+function filtrarGrelha(){
+  const termo = $("catQ").value.toLowerCase();
+  document.querySelectorAll("#novidades article").forEach(a => {
+    a.style.display = a.textContent.toLowerCase().includes(termo) ? "" : "none";
+  });
+}
+
+/* ===== PESQUISA YOUTUBE ===== */
+async function buscarYouTube(termo, pageToken){
+  const url = "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video" +
+    "&videoEmbeddable=true&maxResults=24&regionCode=MZ&q=" + encodeURIComponent(termo) +
+    (pageToken ? "&pageToken=" + pageToken : "") + "&key=" + YT_KEY;
+  const r = await fetch(url);
+  if(!r.ok) throw new Error("youtube");
+  const j = await r.json();
+  if(j.error) throw new Error(j.error.message);
+  nextPageToken = j.nextPageToken || "";
+  const vistos = {};
+  return (j.items || []).map(i => ({
+    videoId: i.id.videoId,
+    title: i.snippet.title,
+    channel: i.snippet.channelTitle,
+    thumb: (i.snippet.thumbnails.medium || i.snippet.thumbnails.default || {}).url || ""
+  })).filter(v => v.videoId && !vistos[v.videoId] && (vistos[v.videoId] = 1));
+}
+async function pesquisarTexto(termo){
+  termo = String(termo || "").trim();
+  if(!termo) return;
+  ultimaPesquisa = termo;
+  guardarPesquisa(termo);
+  esconderSugestoes();
+  $("homeContent").style.display = "none";
+  $("searchResults").style.display = "block";
+  go("inicio");
+  $("searchTitle").textContent = "A pesquisar...";
+  $("results").innerHTML = "";
+  $("noResult").innerHTML = '<p class="empty">A procurar vídeos...</p>';
+  try{
+    resultados = await buscarYouTube(termo);
+    renderResultados();
+  }catch(e){
+    $("searchTitle").textContent = "Resultados: 0";
+    $("results").innerHTML = "";
+    $("noResult").innerHTML = '<p class="empty">A pesquisa falhou. Tenta outra vez daqui a pouco.</p>';
+  }
+}
+function renderResultados(){
+  $("searchTitle").textContent = "Resultados: " + resultados.length;
+  $("results").innerHTML = resultados.map((v,i) => `
+    <article onclick="tocarResultado(${i})">
+      <img src="${esc(imgSegura(v.thumb))}" alt="">
+      <div><h3>${esc(v.title)}</h3><p>${esc(v.channel)}</p></div>
+    </article>`).join("");
+  $("noResult").innerHTML = resultados.length ? "" : '<p class="empty">Nada encontrado. Tenta outro nome.</p>';
+  $("moreBtn").style.display = nextPageToken ? "block" : "none";
+}
 async function verMais(){
-if(!nextPageToken)return;
-$("moreBtn").textContent="A carregar mais...";
-try{
-const mais=await buscarYouTube(lastSearchTerm,nextPageToken);
-lastFound=semRepetidos(lastFound.concat(mais));
-$("searchTitle").textContent="Resultados: "+lastFound.length;
-$("results").innerHTML=lastFound.map(gridItem).join("");
-$("moreBtn").style.display=nextPageToken?"block":"none";
-}catch(e){alert("Não foi possível carregar mais.")}
-$("moreBtn").textContent="Ver Mais"}
-function clearSearch(){limparBarraPesquisa();$("homeContent").style.display="block";$("searchResults").style.display="none";renderContinuar()}
-q.addEventListener("keydown",e=>{if(e.key==="Enter")pesquisarPrincipal()});
-function voiceSearch(id){const campo=$(id);const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){campo.focus();alert("Escreve o nome do que queres pesquisar.");return}const r=new R();r.lang="pt-PT";r.onresult=e=>{campo.value=e.results[0][0].transcript;if(id==="q"){toggleSearchBtn();pesquisarPrincipal()}else if(id==="catQ"){filtrarGrelha();toggleCatBtn();pesquisarNaCategoria()}else{toggleInBtn();pesquisarDentro()}};r.start()}
-function historyKey(){return "historico_"+(user?user.email:"guest")}
-function getHistory(){return JSON.parse(localStorage.getItem(historyKey())||"[]")}
-function addHistory(v){let h=getHistory().filter(x=>x.id!==v.id);h.unshift({id:v.id,artist:v.artist,title:v.title});localStorage.setItem(historyKey(),JSON.stringify(h.slice(0,10)));renderContinuar()}
-function limparHistorico(){localStorage.removeItem(historyKey());renderContinuar()}
-function renderContinuar(){const h=getHistory();$("continuarBox").style.display=h.length?"block":"none";$("continuar").innerHTML=h.slice(0,4).map(miniCard).join("")}
-function shareVideo(){if(!current)return;const texto="Estou a ver na Cyborg Play: "+current.artist+" - "+current.title+"\nhttps://www.youtube.com/watch?v="+current.id+"\n\nBaixa a Cyborg Play: músicas, doramas, filmes, karaokê e muito mais num só aplicativo!";window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank")}
+  if(!nextPageToken) return;
+  $("moreBtn").textContent = "A carregar mais...";
+  try{
+    const mais = await buscarYouTube(ultimaPesquisa, nextPageToken);
+    const vistos = {};
+    resultados = resultados.concat(mais).filter(v => !vistos[v.videoId] && (vistos[v.videoId] = 1));
+    renderResultados();
+  }catch(e){ toast("Não foi possível carregar mais."); }
+  $("moreBtn").textContent = "Ver Mais";
+}
+function tocarResultado(i){
+  fila = resultados.slice();
+  filaIndex = i;
+  playVideo(resultados[i]);
+}
+function pesquisarPrincipal(){ pesquisarTexto($("q").value); }
+function pesquisarDentro(){ pesquisarTexto($("inQ").value); }
+function pesquisarNaCategoria(){
+  const t = $("catQ").value.trim();
+  if(t) pesquisarTexto(t);
+}
+function pesquisarShorts(){
+  const t = $("shortQ").value.trim() || "comedia mocambique";
+  pesquisarTexto(t + " #shorts");
+}
+function guardarPesquisa(t){
+  pesquisasRecentes = [t, ...pesquisasRecentes.filter(x => x.toLowerCase() !== t.toLowerCase())].slice(0,8);
+  localStorage.setItem("cbp_pesquisas", JSON.stringify(pesquisasRecentes));
+}
+function mostrarSugestoes(inputId, boxId){
+  const termo = $(inputId).value.toLowerCase();
+  const lista = pesquisasRecentes.filter(x => x.toLowerCase().includes(termo));
+  const box = $(boxId);
+  if(!lista.length){ box.style.display = "none"; return; }
+  box.innerHTML = lista.map(x =>
+    `<button onclick="pesquisarTexto('${esc(x)}')">${esc(x)}</button>`).join("");
+  box.style.display = "block";
+}
+function esconderSugestoes(){
+  ["sugQ","sugIn","sugCat"].forEach(id => { if($(id)) $(id).style.display = "none"; });
+}
+function ligarPesquisa(inputId, micId, btnId, sugId){
+  const input = $(inputId);
+  if(!input) return;
+  input.addEventListener("input", () => {
+    const tem = input.value.trim().length > 0;
+    $(micId).style.display = tem ? "none" : "flex";
+    $(btnId).style.display = tem ? "flex" : "none";
+    mostrarSugestoes(inputId, sugId);
+  });
+  input.addEventListener("keydown", e => {
+    if(e.key === "Enter") pesquisarTexto(input.value);
+  });
+}
+ligarPesquisa("q","micBtn","searchBtn","sugQ");
+ligarPesquisa("inQ","micIn","btnIn","sugIn");
+ligarPesquisa("catQ","micCat","btnCat","sugCat");
+function voiceSearch(inputId){
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Rec){ $(inputId).focus(); toast("Escreve o nome do que queres pesquisar."); return; }
+  const rec = new Rec();
+  rec.lang = "pt-PT";
+  rec.onresult = e => {
+    const texto = e.results[0][0].transcript;
+    $(inputId).value = texto;
+    pesquisarTexto(texto);
+  };
+  rec.start();
+}
+
+/* ===== PLAYER ===== */
+let ytPlayer = null;
 function onYouTubeIframeAPIReady(){}
-function episodioNumero(v){const t=(v.title||"").toLowerCase();const m=t.match(/(?:episodio|episódio|ep|capitulo|capítulo|parte)\.?\s*(\d+)/);return m?parseInt(m[1]):0}
-function doramasKey(){return "doramas_"+(user?user.email:"guest")}
-function doramasVistos(){return JSON.parse(localStorage.getItem(doramasKey())||"[]")}
-function marcarDoramaVisto(v){let d=doramasVistos();if(!d.includes(v.id)){d.push(v.id);localStorage.setItem(doramasKey(),JSON.stringify(d))}}
-function doramaPrecisaAnuncio(v){if(isPremium||!anunciantes.length)return false;const ep=episodioNumero(v);if(ep===1)return false;if(ep>1)return true;return doramasVistos().length>0&&!doramasVistos().includes(v.id)}
-function playVideo(v){if(doramaMode&&doramaPrecisaAnuncio(v)){showAd(()=>{marcarDoramaVisto(v);abrirVideo(v)});return}if(doramaMode)marcarDoramaVisto(v);abrirVideo(v)}
-function abrirVideo(v){current=v;addHistory(v);inPlaylistMode=false;$("nextBtn").style.display="none";$("playerTitle").textContent=v.artist+" - "+v.title;if(!$("player").classList.contains("on"))history.pushState({cyborg:1},"");$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
-function onPlayerState(e){if(e.data===YT.PlayerState.ENDED&&inPlaylistMode)nextSong()}
-function playPlaylist(){queue=getPlaylist();if(!queue.length){alert("A Playlist está vazia. Adiciona músicas primeiro.");return}queuePos=0;songsPlayed=0;inPlaylistMode=true;playQueueSong()}
-function playQueueSong(){const v=queue[queuePos];if(!v){closePlayer();alert("Fim da Playlist.");return}current=v;addHistory(v);$("nextBtn").style.display="block";$("playerTitle").textContent=(queuePos+1)+"/"+queue.length+" - "+v.artist+" - "+v.title;if(!$("player").classList.contains("on"))history.pushState({cyborg:1},"");$("player").classList.add("on");if(yt&&yt.loadVideoById){yt.loadVideoById(v.id)}else{yt=new YT.Player("ytPlayer",{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,fs:1},events:{onStateChange:onPlayerState}})}}
-function nextSong(){songsPlayed++;queuePos++;if(queuePos>=queue.length){closePlayer();alert("Fim da Playlist.");return}if(!isPremium&&anunciantes.length&&songsPlayed%3===0){showAd()}else playQueueSong()}
-function showAd(cb){afterAd=cb||null;currentAd=anunciantes[Math.floor(Math.random()*anunciantes.length)];if(yt&&yt.pauseVideo)yt.pauseVideo();const vid=youtubeId(currentAd.video||"");$("adMedia").innerHTML=vid?'<iframe src="https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0&playsinline=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>':(adImage(currentAd)?'<img src="'+adImage(currentAd)+'">':'');$("adName").textContent=currentAd.name;$("adDesc").textContent=currentAd.desc||"";$("adOverlay").classList.add("on");let sec=30;$("adCount").textContent="Anúncio: "+sec+"s";clearInterval(adTimer);adTimer=setInterval(()=>{sec--;$("adCount").textContent="Anúncio: "+sec+"s";if(sec<=0){clearInterval(adTimer);$("adOverlay").classList.remove("on");$("adMedia").innerHTML="";(afterAd?afterAd():playQueueSong());afterAd=null}},1000)}
-function closePlayer(){inPlaylistMode=false;clearInterval(adTimer);$("adOverlay").classList.remove("on");if(yt&&yt.stopVideo)yt.stopVideo();$("player").classList.remove("on");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
-window.addEventListener("orientationchange",()=>{setTimeout(()=>{if(!$("player").classList.contains("on"))return;const horizontal=window.innerWidth>window.innerHeight;if(horizontal&&!document.fullscreenElement){const el=$("ytWrap");if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})}else if(!horizontal&&document.fullscreenElement){document.exitFullscreen().catch(()=>{})}},300)});
-function playlistKey(){return "playlist_"+(user?user.email:"guest")}
-function getPlaylist(){return JSON.parse(localStorage.getItem(playlistKey())||"[]")}
-function savePlaylist(p){localStorage.setItem(playlistKey(),JSON.stringify(p));if(user)db.collection("users").doc(user.uid).set({playlist:p},{merge:true}).catch(()=>{});renderPlaylist()}
-function addToPlaylist(){let p=getPlaylist();if(!p.find(v=>v.id===current.id))p.unshift(current);savePlaylist(p);$("addPlay").textContent="Guardado na Playlist";setTimeout(()=>$("addPlay").textContent="Adicionar à Playlist",1500)}
-function removeVideo(id){savePlaylist(getPlaylist().filter(v=>v.id!==id))}
-function renderPlaylist(){const p=getPlaylist();$("playlistCount").textContent=p.length+" vídeos - Atualizada hoje";$("playlistItems").innerHTML=p.length?p.map(v=>'<div class="playItem" onclick=\'playVideo('+JSON.stringify(v)+')\'><img src="'+thumb(v)+'"><div><b>'+esc(v.title)+'</b><p>'+esc(v.artist)+'</p></div><button onclick="event.stopPropagation();removeVideo(\''+v.id+'\')">Remover</button></div>').join(""):'<div class="empty">A Playlist está vazia. Abre um vídeo e adiciona.</div>'}
-function reelsKey(){return "reels_"+(user?user.email:"guest")}
-function getReels(){return JSON.parse(localStorage.getItem(reelsKey())||"[]")}
-function saveReels(p){localStorage.setItem(reelsKey(),JSON.stringify(p));if(user)db.collection("users").doc(user.uid).set({reels:p},{merge:true}).catch(()=>{});renderReels()}
-function addReel(){const link=$("reelLink").value.trim();if(!link.includes("tiktok.com")){alert("Cola um link válido do TikTok.");return}let p=getReels();p.unshift({link:link,title:$("reelTitle").value.trim()||"Vídeo do TikTok",tipo:"TikTok"});saveReels(p);$("reelLink").value="";$("reelTitle").value="";alert("Guardado na Playlist de TikToks.")}
-function removeReel(i){let p=getReels();p.splice(i,1);saveReels(p)}
-function renderReels(){const p=getReels();$("reelItems").innerHTML=p.length?p.map((r,i)=>'<div class="playItem" onclick="playReelAt('+i+')"><div class="reelCover">TikTok</div><div><b>'+esc(r.title)+'</b><p>TikTok</p></div><button onclick="event.stopPropagation();removeReel('+i+')">Remover</button></div>').join(""):'<div class="empty">Ainda não tens TikToks guardados. Cola um link do TikTok acima.</div>'}
-function reelEmbed(r){const m=r.link.match(/video\/(\d+)/);if(m)return "https://www.tiktok.com/embed/v2/"+m[1];return ""}
-function playReels(){reelQueue=getReels();if(!reelQueue.length){alert("A Playlist de TikToks está vazia.");return}reelPos=0;showReel()}
-function playReelAt(i){reelQueue=getReels();reelPos=i;showReel()}
-function showReel(){currentReel=reelQueue[reelPos];if(!currentReel){closeReel();alert("Fim dos TikToks.");return}const emb=reelEmbed(currentReel);$("reelPlayerTitle").textContent=(reelPos+1)+"/"+reelQueue.length+" - "+currentReel.title;$("reelFrame").innerHTML=emb?'<iframe src="'+emb+'" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen scrolling="no"></iframe>':'<div class="empty" style="color:#fff">Este link curto do TikTok não abre dentro da app.<br>Clica em Abrir no TikTok, copia o link completo do vídeo e cola outra vez.</div>';if(!$("reelPlayer").classList.contains("on"))history.pushState({cyborg:1},"");$("reelPlayer").classList.add("on")}
-function nextReel(){reelPos++;showReel()}
-function openCurrentReel(){if(currentReel)window.open(currentReel.link,"_blank")}
-function closeReel(){$("reelFrame").innerHTML="";$("reelPlayer").classList.remove("on")}
-function go(id,btn){
-telaAtual=id;esconderSugestoes();
-document.querySelectorAll("main.screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");else{const map={inicio:0,explorar:1,reels:2,playlist:3,perfil:4,anunciante:0,notificacoes:0};document.querySelectorAll("nav button")[map[id]].classList.add("act")}window.scrollTo({top:0,behavior:"smooth"});if(id==="playlist")renderPlaylist();if(id==="reels")renderReels();if(id==="notificacoes")renderNotificacoes();if(id==="inicio")renderContinuar();
-registrarPasso()}
-let pullStartY=0,pulling=false;
-document.addEventListener("touchstart",e=>{pullStartY=e.touches[0].clientY;pulling=window.scrollY<=0},{passive:true});
-document.addEventListener("touchend",async e=>{if(!pulling)return;pulling=false;const dy=e.changedTouches[0].clientY-pullStartY;if(dy<90||window.scrollY>0)return;if($("player").classList.contains("on")||$("reelPlayer").classList.contains("on"))return;$("pullRefresh").style.display="block";try{await loadData();renderPlaylist();renderReels()}catch(err){}setTimeout(()=>$("pullRefresh").style.display="none",600)},{passive:true});
-function whats(texto){window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto),"_blank")}
-function premium(){whats("Olá António Sitoe, quero aderir ao Cyborg Premium de 80 MT por dia, assistir sem anúncios, pago por M-Pesa +258 84 478 5208. O meu e-mail é "+(user?user.email:""))}
-function anunciarMusica(){whats("Olá, quero pôr a minha música/vídeo nos Destaques do Cyborg Play.\n\nNome do artista:\nNome da música/vídeo:\nLink da música/vídeo:")}
-function anunciarNegocio(){whats("Olá, quero anunciar o meu negócio no Cyborg Play, na mini TV dos Artistas.\n\nNome do negócio:\nO que vendo:\nLink ou foto do anúncio:")}
-function erro(e){const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"Senha incorreta.","auth/user-not-found":"Este e-mail não tem conta. Clica em Criar conta nova.","auth/email-already-in-use":"Este e-mail já tem conta. Clica em Entrar.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-email":"Escreve um e-mail válido.","auth/popup-closed-by-user":"Fechaste a janela do Google.","auth/unauthorized-domain":"Domínio não autorizado no Firebase."};$("msg").textContent=(m[e.code]||"Não foi possível entrar.")+" ("+e.code+")"}
-function loginGoogle(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(erro)}
-function loginEmail(){auth.signInWithEmailAndPassword(email.value.trim(),pass.value).catch(erro)}
-function createEmail(){auth.createUserWithEmailAndPassword(email.value.trim(),pass.value).catch(erro)}
-function forgotPass(){if(!email.value.trim()){$("msg").textContent="Escreve o teu e-mail primeiro.";return}auth.sendPasswordResetEmail(email.value.trim()).then(()=>$("msg").textContent="Enviámos um e-mail para recuperares a senha.").catch(erro)}
-function logout(){auth.signOut()}
-function youtubeId(link){const m=(link||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);return m?m[1]:((link||"").trim().length===11?link.trim():"")}
-function escolherDuracao(dias,btn){destaqueDias=dias;document.querySelectorAll(".duracaoBtn").forEach(b=>b.classList.remove("act"));btn.classList.add("act")}
-async function addDestaque(){const id=youtubeId($("dLink").value);if(!id){alert("Link do YouTube inválido.");return}const ate=destaqueDias>0?Date.now()+destaqueDias*24*60*60*1000:0;try{await db.collection("destaques").add({id:id,artist:$("dArtist").value.trim()||"Artista",title:$("dTitle").value.trim()||"Sem título",destaqueUntil:ate,createdAt:new Date()});await loadData();loadAdmin();alert(destaqueDias>0?"Adicionado aos Destaques por "+destaqueDias+" dias. Sai sozinho no fim do prazo.":"Adicionado aos Destaques sem fim.")}catch(e){alert("Sem permissão. Publica as Rules no Firestore.")}}
-async function removeDestaque(docId){if(!confirm("Remover dos Destaques?"))return;try{await db.collection("destaques").doc(docId).delete();await loadData();loadAdmin()}catch(e){alert("Sem permissão.")}}
-async function addArtista(){
-const nome=$("artName").value.trim();
-if(!nome){alert("Escreve o nome do artista.");return}
-let foto=$("artImage").value.trim();
-const vid=youtubeId($("artVideo").value);
-if(!foto&&vid)foto="https://i.ytimg.com/vi/"+vid+"/hqdefault.jpg";
-if(!foto){alert("Cola o link de uma foto do artista, ou o link de um vídeo dele no YouTube.");return}
-try{await db.collection("artistas").add({name:nome,image:foto,createdAt:new Date()});await loadData();loadAdmin();alert(nome+" adicionado aos Artistas.")}catch(e){alert("Sem permissão. No Firestore, as Rules precisam de permitir a coleção artistas igual aos destaques.")}}
-async function removeArtista(docId){if(!confirm("Remover este artista?"))return;try{await db.collection("artistas").doc(docId).delete();await loadData();loadAdmin()}catch(e){alert("Sem permissão.")}}
-async function addAnunciante(){if(!$("aName").value.trim()||!$("aWhats").value.trim()){alert("Preenche nome e WhatsApp do anunciante.");return}try{await db.collection("anunciantes").add({name:$("aName").value.trim(),desc:$("aDesc").value.trim(),whats:$("aWhats").value.trim(),image:$("aImage").value.trim(),video:$("aVideo").value.trim(),link:$("aLink").value.trim(),createdAt:new Date()});await loadData();loadAdmin();alert("Anunciante adicionado.")}catch(e){alert("Sem permissão. Publica as Rules dos anunciantes no Firestore.")}}
-async function removeAnunciante(docId){if(!confirm("Remover este anunciante?"))return;try{await db.collection("anunciantes").doc(docId).delete();await loadData();loadAdmin()}catch(e){alert("Sem permissão.")}}
-async function darPremium(uid){try{await db.collection("users").doc(uid).set({premium:true,premiumUntil:Date.now()+24*60*60*1000},{merge:true});loadAdmin();alert("Premium de 1 dia ativado. Desliga sozinho amanhã a esta hora.")}catch(e){alert("Sem permissão.")}}
-async function tirarPremium(uid){try{await db.collection("users").doc(uid).set({premium:false,premiumUntil:0},{merge:true});loadAdmin();alert("Premium removido.")}catch(e){alert("Sem permissão.")}}
-function trocarAbaAdmin(aba,btn){adminAbaAtual=aba;document.querySelectorAll(".adminTab").forEach(b=>b.classList.remove("act"));if(btn)btn.classList.add("act");document.querySelectorAll(".adminSection").forEach(s=>s.classList.remove("on"));const sec=$("admin-"+aba);if(sec)sec.classList.add("on")}
-async function loadAdmin(){
-if(!user||user.email!==ADMIN){$("adminPanel").innerHTML="";return}
-let utilizadores=[];
-try{const s=await db.collection("users").get();s.forEach(d=>{const v=d.data();v.uid=d.id;utilizadores.push(v)})}catch(e){}
-const premiumAtivos=utilizadores.filter(u=>u.premium&&(!u.premiumUntil||u.premiumUntil>Date.now())).length;
-let h='<div class="adminWrap"><div class="adminHead"><h2>Painel do Administrador</h2><p>Controla utilizadores, Destaques, Artistas e Anunciantes.</p>';
-h+='<div class="adminStats"><div><b>'+utilizadores.length+'</b><span>Utilizadores</span></div><div><b>'+premiumAtivos+'</b><span>Premium</span></div><div><b>'+anunciantes.length+'</b><span>Anunciantes</span></div></div></div>';
-h+='<div class="adminTabs">';
-[["utilizadores","Utilizadores"],["destaques","Destaques"],["artistas","Artistas"],["anunciantes","Anunciantes"]].forEach(function(a){h+='<button class="adminTab'+(adminAbaAtual===a[0]?' act':'')+'" onclick="trocarAbaAdmin(\''+a[0]+'\',this)">'+a[1]+'</button>'});
-h+='</div>';
-h+='<div class="adminSection'+(adminAbaAtual==="utilizadores"?' on':'')+'" id="admin-utilizadores"><div class="adminBox"><h3>Utilizadores</h3>';
-h+=utilizadores.length?utilizadores.map(function(u){
-const ativo=u.premium&&(!u.premiumUntil||u.premiumUntil>Date.now());
-return '<div class="playItem"><div><b>'+esc(u.name||u.email||u.uid)+'</b><p>'+esc(u.email||"")+(ativo?' - Premium ativo':'')+'</p></div>'+(ativo?'<button onclick="tirarPremium(\''+u.uid+'\')">Tirar Premium</button>':'<button style="background:#009e4d" onclick="darPremium(\''+u.uid+'\')">Dar Premium 1 dia</button>')+'</div>'}).join(""):'<div class="empty">Ainda sem utilizadores registados.</div>';
-h+='</div></div>';
-h+='<div class="adminSection'+(adminAbaAtual==="destaques"?' on':'')+'" id="admin-destaques"><div class="adminBox"><h3>Adicionar aos Destaques</h3>';
-h+='<label>Link do vídeo no YouTube</label><input id="dLink" placeholder="Cola o link do vídeo">';
-h+='<label>Nome do artista</label><input id="dArtist" placeholder="Ex: Mr Bow">';
-h+='<label>Nome da música</label><input id="dTitle" placeholder="Ex: Combination">';
-h+='<label>Durante quanto tempo?</label><div class="duracaoBtns">';
-[[1,"1 dia"],[7,"7 dias"],[30,"30 dias"],[0,"Sem fim"]].forEach(function(d){h+='<button class="duracaoBtn'+(destaqueDias===d[0]?' act':'')+'" onclick="escolherDuracao('+d[0]+',this)">'+d[1]+'</button>'});
-h+='</div><button class="addBtn" onclick="addDestaque()">Adicionar Destaque</button>';
-h+=extraDestaques.map(function(v){return '<div class="playItem"><img src="'+thumb(v)+'"><div><b>'+esc(v.artist)+'</b><p>'+esc(v.title)+'</p></div><button onclick="removeDestaque(\''+v.docId+'\')">Remover</button></div>'}).join("");
-h+='</div></div>';
-h+='<div class="adminSection'+(adminAbaAtual==="artistas"?' on':'')+'" id="admin-artistas"><div class="adminBox"><h3>Adicionar Artista</h3>';
-h+='<label>Nome do artista</label><input id="artName" placeholder="Ex: Lizha James">';
-h+='<label>Link da foto</label><input id="artImage" placeholder="Cola o link da foto">';
-h+='<label>Ou link de um vídeo dele</label><input id="artVideo" placeholder="Cola o link do YouTube">';
-h+='<button class="addBtn" onclick="addArtista()">Adicionar Artista</button>';
-h+=artistasAdmin.map(function(a){return '<div class="playItem"><img class="fotoRedonda" src="'+esc(a.image)+'"><div><b>'+esc(a.name)+'</b></div><button onclick="removeArtista(\''+a.docId+'\')">Remover</button></div>'}).join("");
-h+='</div></div>';
-h+='<div class="adminSection'+(adminAbaAtual==="anunciantes"?' on':'')+'" id="admin-anunciantes"><div class="adminBox"><h3>Adicionar Anunciante</h3>';
-h+='<label>Nome do negócio</label><input id="aName" placeholder="Ex: Loja do João">';
-h+='<label>Descrição</label><input id="aDesc" placeholder="O que vende">';
-h+='<label>WhatsApp</label><input id="aWhats" placeholder="Ex: 84 123 4567">';
-h+='<label>Link da foto</label><input id="aImage" placeholder="Cola o link da foto">';
-h+='<label>Link do vídeo</label><input id="aVideo" placeholder="Cola o link do YouTube">';
-h+='<label>Link do negócio</label><input id="aLink" placeholder="Cola o link, se tiver">';
-h+='<button class="addBtn" onclick="addAnunciante()">Adicionar Anunciante</button>';
-h+=anunciantes.map(function(a){return '<div class="playItem">'+(adImage(a)?'<img src="'+adImage(a)+'">':'')+'<div><b>'+esc(a.name)+'</b><p>'+esc(a.desc||"")+'</p></div><button onclick="removeAnunciante(\''+a.docId+'\')">Remover</button></div>'}).join("");
-h+='</div></div></div>';
-$("adminPanel").innerHTML=h}
-auth.onAuthStateChanged(async function(u){
-user=u;
-setTimeout(function(){$("splash").style.display="none"},1200);
-if(!u){
-isPremium=false;
-$("app").style.display="none";
-$("nav").classList.remove("on");
-$("login").classList.add("on");
-return}
-$("login").classList.remove("on");
-$("app").style.display="block";
-$("nav").classList.add("on");
-$("userName").textContent=u.displayName||"Utilizador";
-$("userEmail").textContent=u.email||"";
-$("avatar").textContent=(u.displayName||u.email||"C").charAt(0).toUpperCase();
-$("adminTag").textContent=u.email===ADMIN?"Administrador":"";
-try{
-const doc=await db.collection("users").doc(u.uid).get();
-const dados=doc.exists?doc.data():{};
-premiumUntil=dados.premiumUntil||0;
-isPremium=!!dados.premium&&(!premiumUntil||premiumUntil>Date.now());
-if(dados.playlist&&dados.playlist.length&&!getPlaylist().length)localStorage.setItem(playlistKey(),JSON.stringify(dados.playlist));
-if(dados.reels&&dados.reels.length&&!getReels().length)localStorage.setItem(reelsKey(),JSON.stringify(dados.reels));
-await db.collection("users").doc(u.uid).set({name:u.displayName||"",email:u.email||""},{merge:true});
-}catch(e){}
-$("premiumTag").textContent=isPremium?"PREMIUM ativo":"";
-await loadData();
-renderPlaylist();
-renderReels();
-loadAdmin();
-if(!pilha.length)registrarPasso();
-});
-render();
+function playVideo(v){
+  if(!v || !v.videoId) return;
+  currentVideo = v;
+  $("player").classList.add("on");
+  $("playerTitle").textContent = (v.channel ? v.channel + " - " : "") + v.title;
+  $("nextBtn").style.display = fila.length > 1 ? "block" : "none";
+  registarHistorico(v);
+  const criar = () => {
+    if(ytPlayer && ytPlayer.loadVideoById){ ytPlayer.loadVideoById(v.videoId); return; }
+    ytPlayer = new YT.Player("ytPlayer", {
+      videoId: v.videoId,
+      playerVars: { autoplay:1, rel:0, playsinline:1 },
+      events: { onStateChange: e => {
+        if(e.data === YT.PlayerState.ENDED) fimDoVideo();
+      }}
+    });
+  };
+  if(window.YT && YT.Player) criar();
+  else setTimeout(() => { if(window.YT && YT.Player) criar(); }, 800);
+}
+function fimDoVideo(){
+  anunciosVistos++;
+  if(!isPremium && anunciantes.length && anunciosVistos % 3 === 0){
+    mostrarPatrocinador(() => avancarFila());
+  } else {
+    avancarFila();
+  }
+}
+function avancarFila(){
+  if(fila.length && filaIndex < fila.length - 1){
+    filaIndex++;
+    playVideo(fila[filaIndex]);
+  }
+}
+function nextSong(){ avancarFila(); }
+function fecharPlayer(){
+  $("player").classList.remove("on");
+  if(ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo();
+}
+function addToPlaylist(){
+  if(!currentVideo) return;
+  if(playlist.some(v => v.videoId === currentVideo.videoId)){
+    toast("Este vídeo já está na tua playlist.");
+    return;
+  }
+  playlist.unshift(currentVideo);
+  guardarPlaylist();
+  toast("Adicionado à playlist.");
+}
+function shareVideo(){
+  if(!currentVideo) return;
+  const texto = currentVideo.title + "\nhttps://youtu.be/" + currentVideo.videoId + "\nVê na Cyborg Play";
+  window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+}
+function denunciarVideo(){
+  if(!currentVideo || !user) return;
+  db.collection("denuncias").add({
+    autorUid: user.uid, tipo:"video",
+    alvo: currentVideo.videoId, titulo: currentVideo.title,
+    criadoEm: Date.now()
+  }).then(() => toast("Denúncia enviada. Obrigado."))
+    .catch(() => toast("Não foi possível enviar a denúncia."));
+}
+
+/* ===== HISTÓRICO: CONTINUAR A VER ===== */
+function registarHistorico(v){
+  historico = [v, ...historico.filter(x => x.videoId !== v.videoId)].slice(0,8);
+  if(user) localStorage.setItem("cbp_historico_" + user.uid, JSON.stringify(historico));
+  renderContinuar();
+}
+function renderContinuar(){
+  $("continuarBox").style.display = historico.length ? "block" : "none";
+  $("continuar").innerHTML = historico.slice(0,4).map((v,i) => `
+    <article onclick="tocarHistorico(${i})">
+      <img src="${esc(imgSegura(v.thumb))}" alt=""><h3>${esc(v.title)}</h3>
+    </article>`).join("");
+}
+function tocarHistorico(i){ fila = historico.slice(); filaIndex = i; playVideo(historico[i]); }
+function limparHistorico(){
+  historico = [];
+  if(user) localStorage.removeItem("cbp_historico_" + user.uid);
+  renderContinuar();
+}
+
+/* ===== ANÚNCIO PATROCINADOR: identificado e saltável ===== */
+let depoisDoAnuncio = null;
+function mostrarPatrocinador(depois){
+  if(!anunciantes.length || isPremium){ if(depois) depois(); return; }
+  currentAd = anunciantes[Math.floor(Math.random() * anunciantes.length)];
+  depoisDoAnuncio = depois || null;
+  $("sponsorMedia").innerHTML = imgSegura(currentAd.imagem)
+    ? `<img src="${esc(imgSegura(currentAd.imagem))}" alt="">` : "";
+  $("sponsorName").textContent = currentAd.nome || "";
+  $("sponsorDesc").textContent = currentAd.descricao || "";
+  const skip = $("sponsorSkip");
+  skip.disabled = true;
+  let segundos = 5;
+  skip.textContent = "Saltar em " + segundos + "...";
+  const timer = setInterval(() => {
+    segundos--;
+    if(segundos <= 0){
+      clearInterval(timer);
+      skip.disabled = false;
+      skip.textContent = "Saltar anúncio";
+    } else {
+      skip.textContent = "Saltar em " + segundos + "...";
+    }
+  }, 1000);
+  $("sponsor").classList.add("on");
+}
+function fecharPatrocinador(semContinuar){
+  const estavaAberto = $("sponsor").classList.contains("on");
+  $("sponsor").classList.remove("on");
+  if(estavaAberto && !semContinuar && depoisDoAnuncio){
+    const f = depoisDoAnuncio;
+    depoisDoAnuncio = null;
+    f();
+  }
+}
+
+/* ===== NOTIFICAÇÕES E LEGAL ===== */
+function renderNotificacoes(){
+  const items = [];
+  destaques.slice(0,5).forEach(d => items.push(["Novo nos Destaques", (d.channel || "") + " - " + d.title]));
+  anunciantes.forEach(a => items.push(["Novo anunciante", a.nome]));
+  if(isPremium) items.push(["Premium ativo","Estás sem anúncios de patrocinador."]);
+  if(isAdmin) items.push(["Administrador","Tens pedidos para rever no painel do Perfil."]);
+  items.push(["Eventos","Vê os eventos e compra o teu bilhete com QR."]);
+  $("notifItems").innerHTML = items.map(n => `
+    <div class="playItem"><div><h3>${esc(n[0])}</h3><p>${esc(n[1])}</p></div></div>`).join("");
+  $("bellDot").style.display = "none";
+}
+function toggleLegal(){
+  const b = $("legalBox");
+  b.style.display = b.style.display === "none" ? "block" : "none";
+}/* ===== PLAYLIST ===== */
+function renderPlaylist(){
+  $("playlistCount").textContent = playlist.length + " vídeos - Atualizada hoje";
+  $("playlistItems").innerHTML = playlist.map((v,i) => `
+    <div class="playItem" onclick="tocarPlaylist(${i})">
+      <img src="${esc(imgSegura(v.thumb))}" alt="">
+      <div><h3>${esc(v.title)}</h3><p>${esc(v.channel || "")}</p></div>
+      <button class="acao" onclick="event.stopPropagation();removerPlaylist(${i})">Remover</button>
+    </div>`).join("") || '<p class="empty">A tua playlist está vazia.<br>Pesquisa um vídeo e clica em Adicionar à Playlist.</p>';
+}
+function tocarPlaylist(i){
+  fila = playlist.slice();
+  filaIndex = i;
+  playVideo(playlist[i]);
+}
+function playPlaylist(){
+  if(!playlist.length){ toast("A tua playlist está vazia."); return; }
+  tocarPlaylist(0);
+}
+function removerPlaylist(i){
+  playlist.splice(i,1);
+  guardarPlaylist();
+}
+
+/* ===== TIKTOKS / REELS ===== */
+function extrairTikTokId(link){
+  const m = String(link || "").match(/video\/(\d+)/);
+  return m ? m[1] : "";
+}
+function addReel(){
+  const link = $("reelLink").value.trim();
+  const titulo = $("reelTitle").value.trim() || "Vídeo do TikTok";
+  const id = extrairTikTokId(link);
+  if(!id){
+    toast("Esse link não parece ser de um vídeo do TikTok. Abre o vídeo no TikTok, clica em Partilhar e copia o link completo.");
+    return;
+  }
+  if(reels.some(r => r.id === id)){ toast("Este TikTok já está guardado."); return; }
+  reels.unshift({ id, titulo, link });
+  guardarReels();
+  $("reelLink").value = "";
+  $("reelTitle").value = "";
+  toast("TikTok guardado na tua playlist.");
+}
+function renderReels(){
+  $("reelItems").innerHTML = reels.map((r,i) => `
+    <div class="playItem" onclick="tocarReel(${i})">
+      <span class="reelCover">TikTok</span>
+      <div><h3>${esc(r.titulo)}</h3><p>Toca para ver</p></div>
+      <button class="acao" onclick="event.stopPropagation();removerReel(${i})">Remover</button>
+    </div>`).join("") || '<p class="empty">Ainda não guardaste nenhum TikTok.</p>';
+}
+function tocarReel(i){
+  if(!reels[i]) return;
+  currentReelIndex = i;
+  $("reelPlayer").classList.add("on");
+  $("reelPlayerTitle").textContent = reels[i].titulo;
+  $("reelFrame").innerHTML =
+    `<iframe src="https://www.tiktok.com/embed/v2/${esc(reels[i].id)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}
+function playReels(){
+  if(!reels.length){ toast("Ainda não guardaste nenhum TikTok."); return; }
+  tocarReel(0);
+}
+function nextReel(){
+  if(currentReelIndex < reels.length - 1) tocarReel(currentReelIndex + 1);
+  else toast("Chegaste ao fim dos teus TikToks.");
+}
+function openCurrentReel(){
+  const r = reels[currentReelIndex];
+  if(r) window.open(r.link, "_blank");
+}
+function removerReel(i){
+  reels.splice(i,1);
+  guardarReels();
+}
+function fecharReel(){
+  $("reelPlayer").classList.remove("on");
+  $("reelFrame").innerHTML = "";
+}
+
+/* ===== PAINEL DE ADMIN ===== */
+let duracaoPremium = 30;
+function extrairYouTubeId(link){
+  const s = String(link || "");
+  const m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+  if(m) return m[1];
+  return /^[A-Za-z0-9_-]{11}$/.test(s.trim()) ? s.trim() : "";
+}
+function renderAdmin(){
+  $("adminPanel").innerHTML = `
+  <div class="adminWrap">
+    <div class="adminHead">
+      <h2>Painel do Administrador</h2>
+      <p>Só tu vês isto, patrão.</p>
+      <div class="adminStats">
+        <div><b id="stUsers">-</b><span>Utilizadores</span></div>
+        <div><b id="stEventos">-</b><span>Eventos pendentes</span></div>
+        <div><b id="stBilhetes">-</b><span>Bilhetes por confirmar</span></div>
+      </div>
+    </div>
+    <div class="adminTabs">
+      <button class="adminTab act" onclick="adminTab('admConteudo',this)">Conteúdo</button>
+      <button class="adminTab" onclick="adminTab('admPremium',this)">Premium</button>
+      <button class="adminTab" onclick="adminTab('admEventos',this)">Eventos</button>
+      <button class="adminTab" onclick="adminTab('admCasting',this)">Modelos</button>
+    </div>
+    <div class="adminSection on" id="admConteudo">
+      <div class="adminBox">
+        <h3>Adicionar Destaque</h3>
+        <label>Link do vídeo do YouTube</label>
+        <input id="adLink" placeholder="Cola o link do vídeo">
+        <label>Nome do artista ou canal</label>
+        <input id="adCanal" placeholder="Ex: Mr Bow">
+        <label>Título</label>
+        <input id="adTitulo" placeholder="Nome da música ou vídeo">
+        <label>Categoria</label>
+        <select id="adCategoria">
+          <option value="musicas">Músicas</option>
+          <option value="karaoke">Karaokê</option>
+          <option value="doramas">Doramas</option>
+          <option value="filmes">Filmes</option>
+          <option value="videos">Vídeos</option>
+          <option value="outros">Outros</option>
+        </select>
+        <button class="addBtn" onclick="adminAddDestaque()">Adicionar Destaque</button>
+        <div id="admListaDestaques"></div>
+      </div>
+      <div class="adminBox" style="margin-top:14px">
+        <h3>Adicionar Artista</h3>
+        <label>Nome do artista</label>
+        <input id="arNome" placeholder="Ex: Mr Bow">
+        <label>Link da foto</label>
+        <input id="arFoto" placeholder="Cola o link da foto">
+        <button class="addBtn" onclick="adminAddArtista()">Adicionar Artista</button>
+        <div id="admListaArtistas"></div>
+      </div>
+      <div class="adminBox" style="margin-top:14px">
+        <h3>Adicionar Anunciante</h3>
+        <label>Nome do negócio</label>
+        <input id="anNome" placeholder="Ex: Loja XYZ">
+        <label>Descrição</label>
+        <textarea id="anDesc" placeholder="O que vende, onde fica..."></textarea>
+        <label>Link da imagem</label>
+        <input id="anImagem" placeholder="Cola o link da imagem">
+        <label>WhatsApp do anunciante</label>
+        <input id="anWhats" placeholder="Ex: 258841234567">
+        <label>Link da página, se tiver</label>
+        <input id="anLink" placeholder="https://...">
+        <button class="addBtn" onclick="adminAddAnunciante()">Adicionar Anunciante</button>
+        <div id="admListaAnunciantes"></div>
+      </div>
+    </div>
+    <div class="adminSection" id="admPremium">
+      <div class="adminBox">
+        <h3>Dar Premium</h3>
+        <p>Escreve o e-mail da pessoa, escolhe os dias e confirma depois de receberes o pagamento.</p>
+        <label>E-mail do utilizador</label>
+        <input id="prEmail" type="email" placeholder="exemplo@gmail.com">
+        <label>Duração</label>
+        <div class="duracaoBtns">
+          <button class="duracaoBtn" onclick="escolherDuracao(7,this)">7 dias</button>
+          <button class="duracaoBtn act" onclick="escolherDuracao(30,this)">30 dias</button>
+          <button class="duracaoBtn" onclick="escolherDuracao(90,this)">90 dias</button>
+          <button class="duracaoBtn" onclick="escolherDuracao(365,this)">1 ano</button>
+        </div>
+        <button class="addBtn" onclick="adminDarPremium()">Ativar Premium</button>
+        <button class="btn red" onclick="adminTirarPremium()">Tirar Premium</button>
+      </div>
+      <div class="adminBox" style="margin-top:14px">
+        <h3>Utilizadores</h3>
+        <div id="admListaUsers"></div>
+      </div>
+    </div>
+    <div class="adminSection" id="admEventos">
+      <div class="adminBox">
+        <h3>Eventos pendentes</h3>
+        <p>Ativa só depois de o promotor pagar o pacote.</p>
+        <div id="admListaEventos"></div>
+      </div>
+      <div class="adminBox" style="margin-top:14px">
+        <h3>Bilhetes aguardando pagamento</h3>
+        <p>Confirma só depois de veres o M-Pesa ou e-Mola.</p>
+        <div id="admListaBilhetes"></div>
+      </div>
+    </div>
+    <div class="adminSection" id="admCasting">
+      <div class="adminBox">
+        <h3>Modelos pendentes</h3>
+        <p>Confirma a idade e a foto antes de aprovar.</p>
+        <div id="admListaModelos"></div>
+      </div>
+      <div class="adminBox" style="margin-top:14px">
+        <h3>Agências pendentes</h3>
+        <div id="admListaCasting"></div>
+      </div>
+      <div class="adminBox" style="margin-top:14px">
+        <h3>Denúncias</h3>
+        <div id="admListaDenuncias"></div>
+      </div>
+    </div>
+  </div>`;
+  adminCarregarTudo();
+}
+function adminTab(id, btn){
+  document.querySelectorAll(".adminSection").forEach(s => s.classList.remove("on"));
+  document.querySelectorAll(".adminTab").forEach(b => b.classList.remove("act"));
+  $(id).classList.add("on");
+  if(btn) btn.classList.add("act");
+}
+function escolherDuracao(dias, btn){
+  duracaoPremium = dias;
+  document.querySelectorAll(".duracaoBtn").forEach(b => b.classList.remove("act"));
+  if(btn) btn.classList.add("act");
+}
+async function adminCarregarTudo(){
+  const users = await db.collection("users").get().catch(() => null);
+  if(users && $("stUsers")){
+    $("stUsers").textContent = users.size;
+    $("admListaUsers").innerHTML = users.docs.map(d => {
+      const u = d.data();
+      const prem = u.premium && (!u.premiumUntil || u.premiumUntil > Date.now());
+      return `<div class="playItem"><div>
+        <h3>${esc(u.name || "Sem nome")}</h3>
+        <p>${esc(u.email || "")}${prem ? " - PREMIUM" : ""}</p></div>
+        <button class="acao verde" onclick="document.getElementById('prEmail').value='${esc(u.email || "")}'">Escolher</button>
+      </div>`;
+    }).join("") || '<p class="empty">Sem utilizadores.</p>';
+  }
+  adminListarSimples("destaques", "admListaDestaques", d => (d.channel || d.artist || "") + " - " + (d.title || ""));
+  adminListarSimples("artistas", "admListaArtistas", d => d.nome || d.name || "");
+  adminListarSimples("anunciantes", "admListaAnunciantes", d => d.nome || d.name || "");
+  if(typeof adminCarregarEventos === "function") adminCarregarEventos();
+  if(typeof adminCarregarCasting === "function") adminCarregarCasting();
+}
+async function adminListarSimples(colecao, boxId, titulo){
+  const s = await db.collection(colecao).get().catch(() => null);
+  if(!s || !$(boxId)) return;
+  $(boxId).innerHTML = s.docs.map(d => `
+    <div class="playItem"><div><h3>${esc(titulo(d.data()))}</h3></div>
+    <button class="acao" onclick="adminApagar('${colecao}','${esc(d.id)}')">Apagar</button></div>`
+  ).join("") || '<p class="empty">Nada aqui ainda.</p>';
+}
+function adminApagar(colecao, id){
+  if(!confirm("Apagar mesmo?")) return;
+  db.collection(colecao).doc(id).delete().then(() => {
+    toast("Apagado.");
+    adminCarregarTudo();
+    carregarDestaques(); carregarArtistas(); carregarAnunciantes();
+  }).catch(() => toast("Não foi possível apagar."));
+}
+function adminAddDestaque(){
+  const videoId = extrairYouTubeId($("adLink").value);
+  const title = $("adTitulo").value.trim();
+  if(!videoId || !title){ toast("Preenche o link do vídeo e o título."); return; }
+  db.collection("destaques").add({
+    videoId, title,
+    channel: $("adCanal").value.trim(),
+    categoria: $("adCategoria").value,
+    thumb: "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg",
+    criadoEm: Date.now(), createdAt: Date.now()
+  }).then(() => {
+    toast("Destaque adicionado.");
+    $("adLink").value = ""; $("adTitulo").value = ""; $("adCanal").value = "";
+    adminCarregarTudo(); carregarDestaques();
+  }).catch(() => toast("Sem permissão. Confirma que entraste com o e-mail de admin."));
+}
+function adminAddArtista(){
+  const nome = $("arNome").value.trim();
+  const foto = $("arFoto").value.trim();
+  if(!nome || !imgSegura(foto)){ toast("Preenche o nome e um link de foto válido, a começar por https."); return; }
+  db.collection("artistas").add({ nome, foto, name:nome, image:foto, criadoEm: Date.now(), createdAt: Date.now() })
+    .then(() => {
+      toast("Artista adicionado.");
+      $("arNome").value = ""; $("arFoto").value = "";
+      adminCarregarTudo(); carregarArtistas();
+    }).catch(() => toast("Sem permissão. Confirma o e-mail de admin."));
+}
+function adminAddAnunciante(){
+  const nome = $("anNome").value.trim();
+  if(!nome){ toast("Preenche pelo menos o nome do negócio."); return; }
+  const descricao = $("anDesc").value.trim();
+  const imagem = $("anImagem").value.trim();
+  db.collection("anunciantes").add({
+    nome, descricao, imagem,
+    name:nome, desc:descricao, image:imagem,
+    whats: $("anWhats").value.replace(/\D/g,""),
+    link: $("anLink").value.trim(),
+    criadoEm: Date.now(), createdAt: Date.now()
+  }).then(() => {
+    toast("Anunciante adicionado.");
+    ["anNome","anDesc","anImagem","anWhats","anLink"].forEach(id => $(id).value = "");
+    adminCarregarTudo(); carregarAnunciantes();
+  }).catch(() => toast("Sem permissão. Confirma o e-mail de admin."));
+}
+async function adminAcharUser(email){
+  const s = await db.collection("users").where("email","==",email).limit(1).get().catch(() => null);
+  return s && !s.empty ? s.docs[0] : null;
+}
+async function adminDarPremium(){
+  const email = $("prEmail").value.trim().toLowerCase();
+  if(!email){ toast("Escreve o e-mail da pessoa."); return; }
+  const doc = await adminAcharUser(email);
+  if(!doc){ toast("Não encontrei esse e-mail. A pessoa tem de entrar na app pelo menos uma vez."); return; }
+  const ate = Date.now() + duracaoPremium * 24 * 60 * 60 * 1000;
+  doc.ref.update({ premium:true, premiumUntil:ate })
+    .then(() => { toast("Premium ativado por " + duracaoPremium + " dias."); adminCarregarTudo(); })
+    .catch(() => toast("Não foi possível ativar."));
+}
+async function adminTirarPremium(){
+  const email = $("prEmail").value.trim().toLowerCase();
+  if(!email){ toast("Escreve o e-mail da pessoa."); return; }
+  const doc = await adminAcharUser(email);
+  if(!doc){ toast("Não encontrei esse e-mail."); return; }
+  doc.ref.update({ premium:false, premiumUntil:0 })
+    .then(() => { toast("Premium retirado."); adminCarregarTudo(); })
+    .catch(() => toast("Não foi possível retirar."));
+}/* ===== EVENTOS ===== */
+let pacoteAtual = "basico";
+let eventos = [], filtroEvento = "todos", eventoAtual = null;
+const PACOTES = {
+  basico:   { nome:"Básico",   limite:50,   preco:500 },
+  destaque: { nome:"Destaque", limite:200,  preco:1500 },
+  premium:  { nome:"Premium",  limite:1000, preco:3500 }
+};
+function escolherPacote(p, btn){
+  pacoteAtual = p;
+  document.querySelectorAll(".pacote").forEach(b => b.classList.remove("act"));
+  if(btn) btn.classList.add("act");
+}
+function formatarData(ms){
+  if(!ms) return "";
+  return new Date(ms).toLocaleString("pt-PT", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" });
+}
+function criarEvento(){
+  const nome = $("evNome").value.trim();
+  const data = $("evData").value;
+  const local = $("evLocal").value.trim();
+  const preco = Number($("evPreco").value || 0);
+  if(!nome || !data || !local){ toast("Preenche nome, data e local do evento."); return; }
+  if(!$("evAceito").checked){ toast("Tens de aceitar a responsabilidade pelo evento."); return; }
+  const pacote = PACOTES[pacoteAtual];
+  db.collection("eventos").add({
+    nome,
+    categoria: $("evCategoria").value,
+    data: new Date(data).getTime(),
+    local, preco,
+    imagem: $("evImagem").value.trim(),
+    descricao: $("evDescricao").value.trim(),
+    whats: $("evWhats").value.replace(/\D/g,""),
+    promotorUid: user.uid,
+    promotorEmail: user.email,
+    pacote: pacoteAtual,
+    limiteBilhetes: pacote.limite,
+    vendidos: 0,
+    estado: "pendente",
+    criadoEm: Date.now()
+  }).then(() => {
+    toast("Evento enviado. Fica pendente até confirmarmos o pagamento do pacote " + pacote.nome + " (" + pacote.preco + " MT).");
+    abrirWhats(WHATS_ADMIN, "Olá! Enviei o evento " + nome + " na Cyborg Play, pacote " + pacote.nome + " (" + pacote.preco + " MT). Quero pagar para ativar.");
+    go("meuEspacoPromotor");
+  }).catch(() => toast("Não foi possível enviar o evento. Tenta outra vez."));
+}
+function cartaoEvento(e){
+  const restantes = Math.max(0, (e.limiteBilhetes || 0) - (e.vendidos || 0));
+  const percent = e.limiteBilhetes ? Math.min(100, (e.vendidos || 0) * 100 / e.limiteBilhetes) : 0;
+  return `
+  <article class="eventCard" onclick="abrirEvento('${esc(e.id)}')">
+    ${imgSegura(e.imagem) ? `<img src="${esc(imgSegura(e.imagem))}" alt="">` : ""}
+    <div class="eventInfo">
+      <span class="tag greenTag">${esc(e.categoria || "evento")}</span>
+      <h3>${esc(e.nome)}</h3>
+      <p>${esc(formatarData(e.data))}<br>${esc(e.local || "")}</p>
+      <div class="progresso"><i style="width:${percent}%"></i></div>
+      <p>${restantes > 0 ? restantes + " bilhetes restantes" : "Esgotado"}</p>
+      <p class="preco">${Number(e.preco || 0)} MT</p>
+    </div>
+  </article>`;
+}
+async function carregarEventos(){
+  const s = await db.collection("eventos").where("estado","==","ativo").get().catch(() => null);
+  eventos = s ? s.docs.map(d => ({ id:d.id, ...d.data() }))
+    .filter(e => !e.data || e.data > Date.now() - 86400000)
+    .sort((a,b) => (a.data || 0) - (b.data || 0)) : [];
+  renderEventos();
+  renderEventosDestaque();
+}
+function renderEventos(){
+  const lista = eventos.filter(e => filtroEvento === "todos" || e.categoria === filtroEvento);
+  $("listaEventos").innerHTML = lista.map(cartaoEvento).join("")
+    || '<p class="empty">Ainda não há eventos aqui.<br>Sê o primeiro a anunciar o teu.</p>';
+}
+function filtrarEventos(cat, btn){
+  filtroEvento = cat;
+  document.querySelectorAll("#eventos .catBtn").forEach(b => b.classList.remove("act"));
+  if(btn) btn.classList.add("act");
+  renderEventos();
+}
+function renderEventosDestaque(){
+  $("eventosDestaque").innerHTML = eventos.slice(0,2).map(cartaoEvento).join("")
+    || '<p class="empty">Sem eventos de momento.</p>';
+}
+async function carregarEventosDestaque(){ carregarEventos(); }
+function abrirEvento(id){
+  const e = eventos.find(x => x.id === id);
+  if(!e) return;
+  eventoAtual = e;
+  const restantes = Math.max(0, (e.limiteBilhetes || 0) - (e.vendidos || 0));
+  $("eventoInfo").innerHTML = `
+    <article class="eventCard">
+      ${imgSegura(e.imagem) ? `<img src="${esc(imgSegura(e.imagem))}" alt="">` : ""}
+      <div class="eventInfo">
+        <span class="tag greenTag">${esc(e.categoria || "evento")}</span>
+        <h3>${esc(e.nome)}</h3>
+        <p>${esc(formatarData(e.data))}<br>${esc(e.local || "")}</p>
+        <p style="margin-top:10px">${esc(e.descricao || "")}</p>
+        <p class="preco">${Number(e.preco || 0)} MT</p>
+        <p>${restantes > 0 ? restantes + " bilhetes restantes" : "Esgotado"}</p>
+      </div>
+    </article>
+    ${restantes > 0
+      ? '<button class="btn green" onclick="comprarBilhete()">Comprar Bilhete</button>'
+      : '<button class="btn ghost" disabled>Esgotado</button>'}
+    <p class="helpText">Ao comprar, o bilhete aparece logo em <b>Os Meus Bilhetes</b> como Aguardando pagamento. Pagas por M-Pesa ou e-Mola e confirmamos. O mesmo QR fica válido.</p>
+    <button class="btn ghost" onclick="denunciarEvento()">Denunciar este evento</button>`;
+  go("eventoDetalhe");
+}
+function denunciarEvento(){
+  if(!eventoAtual || !user) return;
+  db.collection("denuncias").add({
+    autorUid: user.uid, tipo:"evento",
+    alvo: eventoAtual.id, titulo: eventoAtual.nome,
+    criadoEm: Date.now()
+  }).then(() => toast("Denúncia enviada. Obrigado."))
+    .catch(() => toast("Não foi possível enviar a denúncia."));
+}
+
+/* ===== BILHETES ===== */
+function gerarCodigo(){
+  const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let c = "";
+  for(let i = 0; i < 5; i++) c += letras[Math.floor(Math.random() * letras.length)];
+  return "CBP-" + c;
+}
+async function comprarBilhete(){
+  if(!eventoAtual || !user) return;
+  if((eventoAtual.vendidos || 0) >= (eventoAtual.limiteBilhetes || 0)){
+    toast("Este evento está esgotado.");
+    return;
+  }
+  const codigo = gerarCodigo();
+  try{
+    await db.collection("bilhetes").add({
+      eventoId: eventoAtual.id,
+      eventoNome: eventoAtual.nome,
+      eventoData: eventoAtual.data || 0,
+      eventoLocal: eventoAtual.local || "",
+      preco: Number(eventoAtual.preco || 0),
+      compradorUid: user.uid,
+      compradorEmail: user.email,
+      compradorNome: user.displayName || "",
+      promotorUid: eventoAtual.promotorUid,
+      codigo,
+      estado: "aguardando",
+      criadoEm: Date.now()
+    });
+    toast("Bilhete criado: " + codigo + ". Agora paga e envia o comprovativo.");
+    abrirWhats(WHATS_ADMIN, "Olá! Comprei bilhete para " + eventoAtual.nome + " (" + Number(eventoAtual.preco || 0) + " MT). Código: " + codigo + ". Quero pagar por M-Pesa/e-Mola.");
+    go("meusBilhetes");
+  }catch(e){
+    toast("Não foi possível criar o bilhete. Tenta outra vez.");
+  }
+}
+function qrUrl(codigo){
+  return "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(codigo);
+}
+async function carregarMeusBilhetes(){
+  const s = await db.collection("bilhetes").where("compradorUid","==",user.uid).get().catch(() => null);
+  const lista = s ? s.docs.map(d => ({ id:d.id, ...d.data() }))
+    .sort((a,b) => (b.criadoEm || 0) - (a.criadoEm || 0)) : [];
+  $("listaBilhetes").innerHTML = lista.map(b => {
+    const estado = b.estado === "valido"
+      ? '<span class="tag greenTag">VÁLIDO</span>'
+      : b.estado === "usado"
+        ? '<span class="tag greyTag">JÁ UTILIZADO</span>'
+        : '<span class="tag goldTag">AGUARDANDO PAGAMENTO</span>';
+    return `
+    <div class="ticket ${b.estado === "aguardando" ? "aguardando" : b.estado === "usado" ? "usado" : ""}">
+      ${estado}
+      <h3>${esc(b.eventoNome)}</h3>
+      <p>${esc(formatarData(b.eventoData))}<br>${esc(b.eventoLocal || "")}</p>
+      <img class="qr" src="${qrUrl(b.codigo)}" alt="QR do bilhete">
+      <p class="codigo">${esc(b.codigo)}</p>
+      <p>${Number(b.preco || 0)} MT</p>
+      ${b.estado === "aguardando"
+        ? `<button class="btn green" onclick="abrirWhats('${WHATS_ADMIN}','Olá! Quero pagar o bilhete ${esc(b.codigo)} do evento ${esc(b.eventoNome)}.')">Pagar / Enviar Comprovativo</button>`
+        : ""}
+    </div>`;
+  }).join("") || '<p class="empty">Ainda não tens bilhetes.<br>Vai a Eventos e escolhe um.</p>';
+}
+
+/* ===== ESPAÇO DO PROMOTOR ===== */
+let promotorEventos = [];
+async function carregarEspacoPromotor(){
+  const s = await db.collection("eventos").where("promotorUid","==",user.uid).get().catch(() => null);
+  promotorEventos = s ? s.docs.map(d => ({ id:d.id, ...d.data() }))
+    .sort((a,b) => (b.criadoEm || 0) - (a.criadoEm || 0)) : [];
+  const b = await db.collection("bilhetes").where("promotorUid","==",user.uid).get().catch(() => null);
+  const bilhetes = b ? b.docs.map(d => ({ id:d.id, ...d.data() })) : [];
+  const validos = bilhetes.filter(x => x.estado === "valido" || x.estado === "usado");
+  const receita = validos.reduce((t,x) => t + Number(x.preco || 0), 0);
+
+  $("promotorConteudo").innerHTML = `
+    <div class="stats">
+      <div><b>${promotorEventos.length}</b><span>Eventos</span></div>
+      <div><b>${validos.length}</b><span>Bilhetes pagos</span></div>
+      <div><b>${receita} MT</b><span>Receita</span></div>
+    </div>
+    <button class="btn green" onclick="go('promoverEvento')">Anunciar Novo Evento</button>
+    ${promotorEventos.map(e => {
+      const doEvento = bilhetes.filter(x => x.eventoId === e.id);
+      const pagos = doEvento.filter(x => x.estado === "valido" || x.estado === "usado").length;
+      const usados = doEvento.filter(x => x.estado === "usado").length;
+      return `
+      <article class="eventCard">
+        <div class="eventInfo">
+          ${e.estado === "ativo"
+            ? '<span class="tag greenTag">ATIVO</span>'
+            : '<span class="tag goldTag">PENDENTE - falta pagar o pacote</span>'}
+          <h3>${esc(e.nome)}</h3>
+          <p>${esc(formatarData(e.data))}<br>${esc(e.local || "")}</p>
+          <p>Pacote ${esc((PACOTES[e.pacote] || {}).nome || e.pacote)} - limite ${e.limiteBilhetes} bilhetes</p>
+          <p>Pagos: ${pagos} - Entraram: ${usados} - Aguardando: ${doEvento.filter(x => x.estado === "aguardando").length}</p>
+          ${e.estado === "pendente"
+            ? `<button class="btn green" onclick="abrirWhats('${WHATS_ADMIN}','Olá! Quero pagar o pacote do evento ${esc(e.nome)}.')">Pagar Pacote</button>`
+            : `<button class="btn black" onclick="abrirPorta('${esc(e.id)}')">Abrir Porta - Ler QR</button>`}
+          ${doEvento.length ? "<p style='margin-top:12px'><b>Compradores:</b></p>" + doEvento.map(x =>
+            `<p>${esc(x.compradorNome || x.compradorEmail)} - ${esc(x.codigo)} - ${esc(x.estado)}</p>`).join("") : ""}
+        </div>
+      </article>`;
+    }).join("") || '<p class="empty">Ainda não tens eventos.<br>Clica em Anunciar Novo Evento.</p>'}`;
+}
+
+/* ===== PORTA DO EVENTO ===== */
+let eventoPorta = null, scannerStream = null, scannerAtivo = false;
+function abrirPorta(eventoId){
+  eventoPorta = promotorEventos.find(e => e.id === eventoId) || null;
+  $("portaInfo").innerHTML = eventoPorta
+    ? `<div class="formBox"><h3>${esc(eventoPorta.nome)}</h3><p>${esc(formatarData(eventoPorta.data))} - ${esc(eventoPorta.local || "")}</p><p>Aponta a câmara ao QR do bilhete. Cada bilhete só entra uma vez.</p></div>`
+    : "";
+  $("scanResult").className = "scanResult";
+  go("portaEvento");
+}
+async function iniciarScanner(){
+  if(!("BarcodeDetector" in window)){
+    toast("Este telemóvel não lê QR pela câmara aqui. Escreve o código à mão em baixo.");
+    return;
+  }
+  try{
+    scannerStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"environment" } });
+    const video = $("scannerVideo");
+    video.srcObject = scannerStream;
+    await video.play();
+    $("scannerBox").style.display = "block";
+    scannerAtivo = true;
+    const detector = new BarcodeDetector({ formats:["qr_code"] });
+    const ler = async () => {
+      if(!scannerAtivo) return;
+      try{
+        const codigos = await detector.detect(video);
+        if(codigos.length){
+          pararScanner();
+          validarCodigo(codigos[0].rawValue);
+          return;
+        }
+      }catch(e){}
+      requestAnimationFrame(ler);
+    };
+    ler();
+  }catch(e){
+    toast("Não foi possível abrir a câmara. Escreve o código à mão.");
+  }
+}
+function pararScanner(){
+  scannerAtivo = false;
+  if(scannerStream) scannerStream.getTracks().forEach(t => t.stop());
+  scannerStream = null;
+  if($("scannerBox")) $("scannerBox").style.display = "none";
+}
+async function validarCodigo(codigo){
+  codigo = String(codigo || "").trim().toUpperCase();
+  const box = $("scanResult");
+  if(!codigo) return;
+  const s = await db.collection("bilhetes").where("codigo","==",codigo).limit(1).get().catch(() => null);
+  if(!s || s.empty){
+    box.className = "scanResult erro";
+    box.textContent = "BILHETE NÃO ENCONTRADO: " + codigo;
+    return;
+  }
+  const doc = s.docs[0];
+  const b = doc.data();
+  if(eventoPorta && b.eventoId !== eventoPorta.id){
+    box.className = "scanResult erro";
+    box.textContent = "ESTE BILHETE É DE OUTRO EVENTO: " + b.eventoNome;
+    return;
+  }
+  if(b.estado === "aguardando"){
+    box.className = "scanResult erro";
+    box.textContent = "PAGAMENTO NÃO CONFIRMADO: " + codigo;
+    return;
+  }
+  if(b.estado === "usado"){
+    box.className = "scanResult erro";
+    box.textContent = "JÁ UTILIZADO: " + codigo + " - não deixar entrar outra vez";
+    return;
+  }
+  try{
+    await doc.ref.update({ estado:"usado", usadoEm: Date.now() });
+    box.className = "scanResult ok";
+    box.textContent = "ENTRADA LIBERADA: " + (b.compradorNome || b.compradorEmail) + " - " + codigo;
+  }catch(e){
+    box.className = "scanResult erro";
+    box.textContent = "SEM PERMISSÃO PARA VALIDAR. Só o promotor deste evento pode validar.";
+  }
+}
+
+/* ===== MODELOS E AGÊNCIAS ===== */
+async function carregarCasting(){
+  const m = await db.collection("modelos").where("estado","==","ativo").get().catch(() => null);
+  const modelos = m ? m.docs.map(d => ({ id:d.id, ...d.data() })) : [];
+  $("listaModelos").innerHTML = modelos.map(x => `
+    <article class="modeloCard">
+      ${imgSegura(x.foto) ? `<img src="${esc(imgSegura(x.foto))}" alt="">` : ""}
+      <div>
+        <h3>${esc(x.nome)}, ${Number(x.idade || 0)}</h3>
+        <p>${esc(x.cidade || "")}${x.altura ? " - " + Number(x.altura) + " cm" : ""}</p>
+        <p>${esc(x.tipo || "")}</p>
+        <p>${esc(x.bio || "")}</p>
+        ${x.whats ? `<button class="btn green" onclick="abrirWhats('${esc(x.whats)}','Olá ${esc(x.nome)}! Vi o teu perfil na Cyborg Play e tenho um trabalho de casting.')">Falar no WhatsApp</button>` : ""}
+        <button class="btn ghost" onclick="denunciarItem('modelo','${esc(x.id)}','${esc(x.nome)}')">Denunciar</button>
+      </div>
+    </article>`).join("") || '<p class="empty">Ainda não há modelos aprovados.</p>';
+
+  const c = await db.collection("casting").where("estado","==","ativo").get().catch(() => null);
+  const anuncios = c ? c.docs.map(d => ({ id:d.id, ...d.data() })) : [];
+  $("listaCasting").innerHTML = anuncios.map(x => `
+    <div class="formBox">
+      <span class="tag greenTag">AGÊNCIA</span>
+      <h3 style="margin-top:8px">${esc(x.titulo)}</h3>
+      <p><b>${esc(x.nome)}</b> - ${esc(x.cidade || "")}</p>
+      <p>Data: ${esc(x.data || "")} - Pagamento: ${esc(x.pagamento || "")}</p>
+      <p>${esc(x.descricao || "")}</p>
+      ${x.whats ? `<button class="btn green" onclick="abrirWhats('${esc(x.whats)}','Olá! Vi o anúncio ${esc(x.titulo)} na Cyborg Play e quero candidatar-me.')">Candidatar-me no WhatsApp</button>` : ""}
+      <button class="btn ghost" onclick="denunciarItem('casting','${esc(x.id)}','${esc(x.titulo)}')">Denunciar</button>
+    </div>`).join("") || '<p class="empty">Ainda não há anúncios de agências aprovados.</p>';
+}
+function denunciarItem(tipo, id, titulo){
+  if(!user) return;
+  db.collection("denuncias").add({
+    autorUid: user.uid, tipo, alvo:id, titulo, criadoEm: Date.now()
+  }).then(() => toast("Denúncia enviada. Obrigado."))
+    .catch(() => toast("Não foi possível enviar a denúncia."));
+}
+function criarModelo(){
+  const nome = $("moNome").value.trim();
+  const idade = Number($("moIdade").value || 0);
+  if(!nome){ toast("Escreve o teu nome profissional."); return; }
+  if(idade < 18){ toast("Só maiores de 18 anos podem criar perfil de modelo."); return; }
+  if(!$("moAceito").checked){ toast("Tens de confirmar que tens 18 anos ou mais."); return; }
+  db.collection("modelos").add({
+    nome, idade,
+    cidade: $("moCidade").value.trim(),
+    altura: Number($("moAltura").value || 0),
+    tipo: $("moTipo").value,
+    foto: $("moFoto").value.trim(),
+    whats: $("moWhats").value.replace(/\D/g,""),
+    bio: $("moBio").value.trim(),
+    donoUid: user.uid,
+    donoEmail: user.email,
+    estado: "pendente",
+    criadoEm: Date.now()
+  }).then(() => {
+    toast("Perfil enviado. Fica pendente até aprovação.");
+    go("casting");
+  }).catch(() => toast("Não foi possível enviar. Confirma a idade e tenta outra vez."));
+}
+function criarCasting(){
+  const nome = $("caNome").value.trim();
+  const titulo = $("caTitulo").value.trim();
+  if(!nome || !titulo){ toast("Preenche o nome da agência e o título do trabalho."); return; }
+  if(!$("caAceito").checked){ toast("Tens de confirmar que é trabalho profissional para maiores de 18 anos."); return; }
+  db.collection("casting").add({
+    nome, titulo,
+    cidade: $("caCidade").value.trim(),
+    data: $("caData").value,
+    pagamento: $("caPagamento").value.trim(),
+    whats: $("caWhats").value.replace(/\D/g,""),
+    descricao: $("caDescricao").value.trim(),
+    donoUid: user.uid,
+    donoEmail: user.email,
+    estado: "pendente",
+    criadoEm: Date.now()
+  }).then(() => {
+    toast("Anúncio enviado. Fica pendente até aprovação.");
+    go("casting");
+  }).catch(() => toast("Não foi possível enviar. Tenta outra vez."));
+}
+
+/* ===== ADMIN: EVENTOS, BILHETES, MODELOS ===== */
+async function adminCarregarEventos(){
+  const e = await db.collection("eventos").where("estado","==","pendente").get().catch(() => null);
+  const pendentes = e ? e.docs.map(d => ({ id:d.id, ...d.data() })) : [];
+  if($("stEventos")) $("stEventos").textContent = pendentes.length;
+  if($("admListaEventos")) $("admListaEventos").innerHTML = pendentes.map(x => `
+    <div class="playItem"><div>
+      <h3>${esc(x.nome)}</h3>
+      <p>${esc(formatarData(x.data))} - ${esc(x.local || "")}</p>
+      <p>Promotor: ${esc(x.promotorEmail || "")} - Pacote ${esc((PACOTES[x.pacote] || {}).nome || x.pacote)} (${(PACOTES[x.pacote] || {}).preco || 0} MT) - Bilhete ${Number(x.preco || 0)} MT</p>
+    </div>
+    <button class="acao verde" onclick="adminAtivarEvento('${esc(x.id)}')">Ativar</button>
+    <button class="acao" onclick="adminApagar('eventos','${esc(x.id)}')">Apagar</button></div>`
+  ).join("") || '<p class="empty">Sem eventos pendentes.</p>';
+
+  const b = await db.collection("bilhetes").where("estado","==","aguardando").get().catch(() => null);
+  const aguardando = b ? b.docs.map(d => ({ id:d.id, ...d.data() })) : [];
+  if($("stBilhetes")) $("stBilhetes").textContent = aguardando.length;
+  if($("admListaBilhetes")) $("admListaBilhetes").innerHTML = aguardando.map(x => `
+    <div class="playItem"><div>
+      <h3>${esc(x.codigo)} - ${esc(x.eventoNome)}</h3>
+      <p>${esc(x.compradorNome || "")} ${esc(x.compradorEmail || "")} - ${Number(x.preco || 0)} MT</p>
+    </div>
+    <button class="acao verde" onclick="adminConfirmarBilhete('${esc(x.id)}','${esc(x.eventoId)}')">Confirmar Pagamento</button></div>`
+  ).join("") || '<p class="empty">Sem bilhetes aguardando.</p>';
+}
+function adminAtivarEvento(id){
+  if(!confirm("O promotor já pagou o pacote? Ativar o evento?")) return;
+  db.collection("eventos").doc(id).update({ estado:"ativo" })
+    .then(() => { toast("Evento ativo."); adminCarregarTudo(); carregarEventos(); })
+    .catch(() => toast("Não foi possível ativar."));
+}
+async function adminConfirmarBilhete(bilheteId, eventoId){
+  if(!confirm("Já viste o pagamento deste bilhete?")) return;
+  try{
+    await db.collection("bilhetes").doc(bilheteId).update({ estado:"valido", confirmadoEm: Date.now() });
+    const evRef = db.collection("eventos").doc(eventoId);
+    const ev = await evRef.get();
+    if(ev.exists) await evRef.update({ vendidos: (ev.data().vendidos || 0) + 1 });
+    toast("Bilhete válido. O QR do comprador já funciona.");
+    adminCarregarTudo();
+  }catch(e){
+    toast("Não foi possível confirmar.");
+  }
+}
+async function adminCarregarCasting(){
+  const m = await db.collection("modelos").where("estado","==","pendente").get().catch(() => null);
+  const modelos = m ? m.docs.map(d => ({ id:d.id, ...d.data() })) : [];
+  if($("admListaModelos")) $("admListaModelos").innerHTML = modelos.map(x => `
+    <div class="playItem">
+      ${imgSegura(x.foto) ? `<img class="fotoRedonda" src="${esc(imgSegura(x.foto))}" alt="">` : ""}
+      <div><h3>${esc(x.nome)}, ${Number(x.idade || 0)} anos</h3>
+      <p>${esc(x.cidade || "")} - ${esc(x.tipo || "")} - ${esc(x.donoEmail || "")}</p></div>
+      <button class="acao verde" onclick="adminAprovar('modelos','${esc(x.id)}')">Aprovar</button>
+      <button class="acao" onclick="adminApagar('modelos','${esc(x.id)}')">Apagar</button></div>`
+  ).join("") || '<p class="empty">Sem modelos pendentes.</p>';
+
+  const c = await db.collection("casting").where("estado","==","pendente").get().catch(() => null);
+  const anuncios = c ? c.docs.map(d => ({ id:d.id, ...d.data() })) : [];
+  if($("admListaCasting")) $("admListaCasting").innerHTML = anuncios.map(x => `
+    <div class="playItem"><div>
+      <h3>${esc(x.titulo)}</h3>
+      <p>${esc(x.nome)} - ${esc(x.cidade || "")} - ${esc(x.pagamento || "")}</p>
+      <p>${esc(x.descricao || "")}</p></div>
+      <button class="acao verde" onclick="adminAprovar('casting','${esc(x.id)}')">Aprovar</button>
+      <button class="acao" onclick="adminApagar('casting','${esc(x.id)}')">Apagar</button></div>`
+  ).join("") || '<p class="empty">Sem agências pendentes.</p>';
+
+  const d = await db.collection("denuncias").get().catch(() => null);
+  const denuncias = d ? d.docs.map(x => ({ id:x.id, ...x.data() })) : [];
+  if($("admListaDenuncias")) $("admListaDenuncias").innerHTML = denuncias.map(x => `
+    <div class="playItem"><div>
+      <h3>${esc(x.tipo)}: ${esc(x.titulo || x.alvo)}</h3>
+      <p>${esc(formatarData(x.criadoEm))}</p></div>
+      <button class="acao" onclick="adminApagar('denuncias','${esc(x.id)}')">Resolver</button></div>`
+  ).join("") || '<p class="empty">Sem denúncias.</p>';
+}
+function adminAprovar(colecao, id){
+  db.collection(colecao).doc(id).update({ estado:"ativo" })
+    .then(() => { toast("Aprovado."); adminCarregarTudo(); })
+    .catch(() => toast("Não foi possível aprovar."));
+}
 </script>
 </body>
 </html>
