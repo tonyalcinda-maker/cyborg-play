@@ -117,6 +117,27 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
 .circle img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:5px solid #00a651;box-shadow:0 5px 16px #0002}
 .circle.anelVermelho img{border-color:#e30613}
 .circle .nomeArtista{display:block;margin-top:8px;font-weight:800;font-size:14px}
+.tvCircle{margin-top:8px}
+.tvWrap{display:flex;justify-content:center}
+.tv{display:block;width:104px}
+.antenas{display:flex;justify-content:center;gap:26px;height:22px}
+.antenas i{display:block;width:3px;height:26px;background:#333;border-radius:99px;transform-origin:bottom}
+.antenas i:first-child{transform:rotate(-28deg)}
+.antenas i:last-child{transform:rotate(28deg)}
+.corpo{display:flex;gap:6px;background:linear-gradient(135deg,#3a3a3a,#111);border-radius:14px;padding:7px;box-shadow:0 6px 16px #0004}
+.ecra{flex:1;position:relative;overflow:hidden;border-radius:9px;background:linear-gradient(135deg,#003d22,#00a651 60%,#e30613);aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.ecra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ecra .brilho{position:absolute;inset:0;background:linear-gradient(115deg,#ffffff55 0%,transparent 45%)}
+.ecra small{position:absolute;left:4px;top:4px;background:#e30613;color:#fff;font-size:8px;font-weight:900;padding:2px 6px;border-radius:99px;letter-spacing:1px}
+.ecra .linha1{font-size:15px;font-weight:900;letter-spacing:1px}
+.ecra .linha2{font-size:19px;font-weight:900;letter-spacing:2px}
+.ladoTv{display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:2px}
+.botaoTv{width:9px;height:9px;border-radius:50%;background:#ddd}
+.coluna{width:12px;flex:1;border-radius:4px;background:repeating-linear-gradient(#555 0 2px,transparent 2px 5px)}
+.pes{display:flex;justify-content:space-between;padding:0 14px}
+.pes i{display:block;width:4px;height:12px;background:#333;border-radius:99px}
+.tvNome{display:block;margin-top:8px;font-weight:800;font-size:14px}
+.tvNome b{color:#009e4d}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid article{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #0001;cursor:pointer}
 .grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
@@ -289,6 +310,16 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
     <button id="adTop" onclick="openAdvertiser(currentAd)"></button>
     <div class="sec"><h2>Artistas</h2><button onclick="go('explorar')">Ver mais &gt;</button></div>
     <div class="circles" id="artistas"></div>
+    <div class="sec"><h2>Categorias</h2><button onclick="go('explorar')">Ver mais</button></div>
+    <div class="cats">
+      <button class="catBtn" onclick="abrirCategoria('musicas')">Músicas</button>
+      <button class="catBtn" onclick="abrirCategoria('karaoke')">Karaokê</button>
+      <button class="catBtn" onclick="abrirCategoria('doramas')">Doramas</button>
+      <button class="catBtn" onclick="abrirCategoria('filmes')">Filmes</button>
+      <button class="catBtn" onclick="abrirCategoria('videos')">Vídeos</button>
+      <button class="catBtn" onclick="abrirCategoria('outros')">Notícias e Outros</button>
+    </div>
+    <div class="grid" id="categoriasHome"></div>
     <div class="sec"><h2>Eventos em destaque</h2><button onclick="go('eventos')">Ver todos</button></div>
     <div id="eventosDestaque"></div>
     <button class="playCard" onclick="go('playlist')">
@@ -337,7 +368,7 @@ nav .dot{position:absolute;top:6px;left:56%;width:8px;height:8px;border-radius:5
     <button class="catBtn" onclick="filtrarCategoria('doramas',this)">Doramas</button>
     <button class="catBtn" onclick="filtrarCategoria('filmes',this)">Filmes</button>
     <button class="catBtn" onclick="filtrarCategoria('videos',this)">Vídeos</button>
-    <button class="catBtn" onclick="filtrarCategoria('outros',this)">Outros</button>
+    <button class="catBtn" onclick="filtrarCategoria('outros',this)">Notícias e Outros</button>
   </div>
   <div class="grid" id="novidades"></div>
 </main>
@@ -638,6 +669,8 @@ const artistasBase = [
   {nome:"Lizha James", foto:"https://i.ytimg.com/vi/i2XzYOVjkiU/hqdefault.jpg"}
 ];
 
+/* Categorias limpas: trailers, resumos e mini dramas.
+   Nada de prometer filme, novela ou dorama completo. */
 const categoriasBase = [
   {tipo:"musicas", nome:"Músicas de Moçambique", desc:"Mr Bow, Lizha James, Dama do Bling", busca:"musica mocambique mr bow lizha james dama do bling", cor:"linear-gradient(135deg,#003d22,#00a651)", icone:"MUSICA"},
   {tipo:"karaoke", nome:"Karaokê Português", desc:"Instrumental com letra na tela", busca:"karaoke portugues letra instrumental", cor:"linear-gradient(135deg,#7c2d12,#f97316)", icone:"KARAOKE"},
@@ -781,8 +814,9 @@ auth.onAuthStateChanged(async u => {
   $("adminTag").textContent = isAdmin ? "ADMINISTRADOR" : "";
   if(isAdmin && typeof renderAdmin === "function") renderAdmin();
 
-  renderPlaylist(); renderReels(); renderContinuar();
-  carregarDestaques(); carregarArtistas(); carregarAnunciantes();
+  renderPlaylist(); renderReels(); renderContinuar(); renderCategoriasHome();
+  carregarAnunciantes().then(() => carregarArtistas());
+  carregarDestaques();
   if(typeof carregarEventosDestaque === "function") carregarEventosDestaque();
   go("inicio");
 });
@@ -799,14 +833,19 @@ function guardarReels(){
   renderReels();
 }
 
-/* ===== DESTAQUES, ARTISTAS, ANUNCIANTES ===== */
+/* ===== DESTAQUES ===== */
 async function carregarDestaques(){
   const s = await db.collection("destaques").get().catch(() => null);
-  const doBanco = s ? s.docs.map(d => ({ id:d.id, ...d.data() }))
-    .filter(d => !d.destaqueUntil || d.destaqueUntil > Date.now()) : [];
+  const doBanco = s ? s.docs.map(d => {
+    const v = d.data();
+    return { id:d.id, videoId:v.videoId || v.id, title:v.title || "",
+             channel:v.channel || v.artist || "", categoria:v.categoria || "musicas",
+             thumb:v.thumb || ("https://i.ytimg.com/vi/" + (v.videoId || v.id) + "/hqdefault.jpg"),
+             destaqueUntil:v.destaqueUntil };
+  }).filter(d => d.videoId && (!d.destaqueUntil || d.destaqueUntil > Date.now())) : [];
   const vistos = {};
   destaques = doBanco.concat(videosBase).filter(d => {
-    if(!d.videoId || vistos[d.videoId]) return false;
+    if(vistos[d.videoId]) return false;
     vistos[d.videoId] = 1;
     return true;
   });
@@ -821,23 +860,64 @@ function tocarDestaque(id){
   const d = destaques.find(x => x.id === id);
   if(d) playVideo({ videoId:d.videoId, title:d.title, thumb:d.thumb, channel:d.channel || "" });
 }
+
+/* ===== ARTISTAS E TELEVISÃO ===== */
+function miniTV(){
+  const a = (!isPremium && anunciantes.length) ? currentAd : null;
+  const dentro = a
+    ? ((imgSegura(a.imagem) ? `<img src="${esc(imgSegura(a.imagem))}" alt="">` : "") +
+       '<span class="brilho"></span><small>ANÚNCIO</small>')
+    : '<span class="brilho"></span><span class="linha1">ANUNCIA</span><span class="linha2">AQUI</span>';
+  const nome = a ? esc(a.nome) : 'Anuncia <b>Aqui</b>';
+  return `
+  <button class="circle tvCircle" onclick="clicarTV()">
+    <span class="tvWrap"><span class="tv">
+      <span class="antenas"><i></i><i></i></span>
+      <span class="corpo">
+        <span class="ecra">${dentro}</span>
+        <span class="ladoTv"><span class="botaoTv"></span><span class="botaoTv"></span><span class="coluna"></span></span>
+      </span>
+      <span class="pes"><i></i><i></i></span>
+    </span></span>
+    <span class="tvNome">${nome}</span>
+  </button>`;
+}
+function clicarTV(){
+  if(!isPremium && anunciantes.length) openAdvertiser(currentAd || anunciantes[0]);
+  else anunciarNegocio();
+}
 async function carregarArtistas(){
   const s = await db.collection("artistas").get().catch(() => null);
-  const doBanco = s ? s.docs.map(d => ({ id:d.id, ...d.data() })) : [];
+  const doBanco = s ? s.docs.map(d => {
+    const a = d.data();
+    return { id:d.id, nome:a.nome || a.name || "", foto:a.foto || a.image || "" };
+  }).filter(a => a.nome) : [];
   artistas = doBanco.length ? doBanco : artistasBase;
-  const classes = ["", "anelVermelho", ""];
-  $("artistas").innerHTML = artistas.slice(0,3).map((a,i) => `
-    <button class="circle ${classes[i] || ""}" onclick="pesquisarTexto('${esc(a.nome)} mocambique')">
-      <img src="${esc(imgSegura(a.foto))}" alt="">
-      <span class="nomeArtista">${esc(a.nome)}</span>
-    </button>`).join("");
+  const lista = artistas.slice(0,2);
+  const itens = [];
+  if(lista[0]) itens.push(`
+    <button class="circle" onclick="pesquisarTexto('${esc(lista[0].nome)} mocambique')">
+      <img src="${esc(imgSegura(lista[0].foto))}" alt="">
+      <span class="nomeArtista">${esc(lista[0].nome)}</span>
+    </button>`);
+  itens.push(miniTV());
+  if(lista[1]) itens.push(`
+    <button class="circle anelVermelho" onclick="pesquisarTexto('${esc(lista[1].nome)} mocambique')">
+      <img src="${esc(imgSegura(lista[1].foto))}" alt="">
+      <span class="nomeArtista">${esc(lista[1].nome)}</span>
+    </button>`);
+  $("artistas").innerHTML = itens.join("");
 }
+
+/* ===== ANUNCIANTES ===== */
 async function carregarAnunciantes(){
   const s = await db.collection("anunciantes").get().catch(() => null);
   anunciantes = s ? s.docs.map(d => {
     const a = d.data();
+    const videoId = extrairYouTubeId(a.video || "");
     return { id:d.id, nome:a.nome || a.name || "", descricao:a.descricao || a.desc || "",
-             imagem:a.imagem || a.image || "", whats:a.whats || "", link:a.link || "" };
+             imagem:a.imagem || a.image || (videoId ? "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg" : ""),
+             whats:a.whats || "", link:a.link || "" };
   }) : [];
   if(anunciantes.length && !isPremium){
     currentAd = anunciantes[Math.floor(Math.random() * anunciantes.length)];
@@ -847,6 +927,7 @@ async function carregarAnunciantes(){
       <div class="adInfo"><span class="tag">ANÚNCIO</span>
       <h3>${esc(currentAd.nome)}</h3><p>${esc(currentAd.descricao)}</p></div>`;
   } else {
+    currentAd = null;
     $("adTop").style.display = "none";
   }
 }
@@ -863,7 +944,22 @@ function openAdvertiser(ad){
   go("anunciante");
 }
 
-/* ===== EXPLORAR ===== */
+/* ===== CATEGORIAS E EXPLORAR ===== */
+function abrirCategoria(cat){
+  const ordem = ["tudo","musicas","karaoke","doramas","filmes","videos","outros"];
+  go("explorar");
+  filtrarCategoria(cat, document.querySelectorAll("#explorar .catBtn")[ordem.indexOf(cat)]);
+}
+function renderCategoriasHome(){
+  const escolhidas = ["Músicas de Moçambique","CEO Bilionário","Cinema Moçambicano","Novelas e Resumos","Notícias de Moçambique","Comédia Moçambicana"];
+  $("categoriasHome").innerHTML = categoriasBase
+    .filter(c => escolhidas.includes(c.nome))
+    .map(c => `
+      <article onclick="pesquisarTexto('${esc(c.busca)}')">
+        <div class="capa" style="background:${c.cor}">${esc(c.icone)}</div>
+        <div><h3>${esc(c.nome)}</h3><p>${esc(c.desc)}</p></div>
+      </article>`).join("");
+}
 function filtrarCategoria(cat, btn){
   categoriaAtual = cat;
   document.querySelectorAll("#explorar .catBtn").forEach(b => b.classList.remove("act"));
@@ -1273,7 +1369,7 @@ function renderAdmin(){
           <option value="doramas">Doramas</option>
           <option value="filmes">Filmes</option>
           <option value="videos">Vídeos</option>
-          <option value="outros">Outros</option>
+          <option value="outros">Notícias e Outros</option>
         </select>
         <button class="addBtn" onclick="adminAddDestaque()">Adicionar Destaque</button>
         <div id="admListaDestaques"></div>
@@ -1442,7 +1538,7 @@ function adminAddAnunciante(){
   }).then(() => {
     toast("Anunciante adicionado.");
     ["anNome","anDesc","anImagem","anWhats","anLink"].forEach(id => $(id).value = "");
-    adminCarregarTudo(); carregarAnunciantes();
+    adminCarregarTudo(); carregarAnunciantes().then(() => carregarArtistas());
   }).catch(() => toast("Sem permissão. Confirma o e-mail de admin."));
 }
 async function adminAcharUser(email){
