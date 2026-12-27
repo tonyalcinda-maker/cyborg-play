@@ -29,7 +29,7 @@ jobs:
         run: |
           echo "$B64" | base64 -d > android/app/release.jks
           python3 - << 'PY'
-          import os
+          import os, re
           p='android/app/build.gradle'
           s=open(p).read()
           pw=os.environ['PASS']
@@ -45,6 +45,9 @@ jobs:
           """
           s=s.replace('android {','android {'+cfg,1)
           s=s.replace('release {','release {\n            signingConfig signingConfigs.release',1)
+          s=re.sub(r'compileSdkVersion.*','compileSdk 35',s)
+          s=re.sub(r'minSdkVersion.*','minSdk 24',s)
+          s=re.sub(r'targetSdkVersion.*','targetSdk 35',s)
           open(p,'w').write(s)
           PY
       - name: Build AAB
