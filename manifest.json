@@ -1,0 +1,11 @@
+{
+  "name": "Cyborg Play",
+  "short_name": "Cyborg Play",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "orientation": "portrait",
+  "icons": []
+}
