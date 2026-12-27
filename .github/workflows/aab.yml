@@ -22,7 +22,6 @@ jobs:
           npm install -D @capacitor/cli
           npx cap add android
           npx cap sync android
-          cat android/app/build.gradle
       - name: Assinar
         env:
           B64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -41,7 +40,7 @@ jobs:
                   targetSdk 35
               }}
               signingConfigs {{
-                  release {{
+                  upload {{
                       storeFile file('release.jks')
                       storePassword '{pw}'
                       keyAlias 'cyborg'
@@ -50,7 +49,7 @@ jobs:
               }}
           """
           s=s.replace('android {','android {'+cfg,1)
-          s=s.replace('release {','release {\n            signingConfig signingConfigs.release',1)
+          s=s.replace('release {','release {\n            signingConfig signingConfigs.upload',1)
           s=re.sub(r'.*(compileSdkVersion|minSdkVersion|targetSdkVersion).*\n','',s)
           open(p,'w').write(s)
           print(s)
