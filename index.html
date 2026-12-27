@@ -671,8 +671,6 @@ const artistasBase = [
   {nome:"Lizha James", foto:"https://i.ytimg.com/vi/i2XzYOVjkiU/hqdefault.jpg"}
 ];
 
-/* Categorias das abas do Explorar.
-   Trailers, resumos e mini dramas. Nada de filme completo. */
 const categoriasBase = [
   {tipo:"musicas", nome:"Músicas de Moçambique", desc:"Mr Bow, Lizha James, Dama do Bling", busca:"musica mocambique mr bow lizha james dama do bling", cor:"linear-gradient(135deg,#003d22,#00a651)", icone:"MUSICA"},
   {tipo:"karaoke", nome:"Karaokê Português", desc:"Instrumental com letra na tela", busca:"karaoke portugues letra instrumental", cor:"linear-gradient(135deg,#7c2d12,#f97316)", icone:"KARAOKE"},
@@ -1062,14 +1060,24 @@ function guardarPesquisa(t){
   pesquisasRecentes = [t, ...pesquisasRecentes.filter(x => x.toLowerCase() !== t.toLowerCase())].slice(0,8);
   localStorage.setItem("cbp_pesquisas", JSON.stringify(pesquisasRecentes));
 }
+/* Histórico: só sai quando escreves, máximo 4 */
 function mostrarSugestoes(inputId, boxId){
-  const termo = $(inputId).value.toLowerCase();
-  const lista = pesquisasRecentes.filter(x => x.toLowerCase().includes(termo));
+  const termo = $(inputId).value.trim().toLowerCase();
   const box = $(boxId);
+  if(!termo){ box.style.display = "none"; return; }
+  const lista = pesquisasRecentes
+    .filter(x => x.toLowerCase().includes(termo) && x.toLowerCase() !== termo)
+    .slice(0,4);
   if(!lista.length){ box.style.display = "none"; return; }
   box.innerHTML = lista.map(x =>
-    `<button onclick="pesquisarTexto('${esc(x)}')">${esc(x)}</button>`).join("");
+    `<button onclick="pesquisarTexto('${esc(x)}')">${esc(x)}</button>`).join("") +
+    `<button onclick="limparPesquisas()" style="color:#e30613;font-weight:800">Limpar histórico de pesquisas</button>`;
   box.style.display = "block";
+}
+function limparPesquisas(){
+  pesquisasRecentes = [];
+  localStorage.removeItem("cbp_pesquisas");
+  esconderSugestoes();
 }
 function esconderSugestoes(){
   ["sugQ","sugIn","sugCat"].forEach(id => { if($(id)) $(id).style.display = "none"; });
@@ -1090,6 +1098,9 @@ function ligarPesquisa(inputId, micId, btnId, sugId){
 ligarPesquisa("q","micBtn","searchBtn","sugQ");
 ligarPesquisa("inQ","micIn","btnIn","sugIn");
 ligarPesquisa("catQ","micCat","btnCat","sugCat");
+document.addEventListener("click", e => {
+  if(!e.target.closest(".searchWrap")) esconderSugestoes();
+});
 function voiceSearch(inputId){
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!Rec){ $(inputId).focus(); toast("Escreve o nome do que queres pesquisar."); return; }
@@ -1190,7 +1201,7 @@ function limparHistorico(){
   renderContinuar();
 }
 
-/* ===== ANÚNCIO PATROCINADOR: identificado e saltável ===== */
+/* ===== ANÚNCIO PATROCINADOR ===== */
 let depoisDoAnuncio = null;
 function mostrarPatrocinador(depois){
   if(!anunciantes.length || isPremium){ if(depois) depois(); return; }
