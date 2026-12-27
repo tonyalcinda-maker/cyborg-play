@@ -7,5 +7,5 @@
   "background_color": "#0a0a0f",
   "theme_color": "#0a0a0f",
   "orientation": "portrait",
-  "icons": []
+  "icons": [{"src": "./79821c39-3457-4124-0f59-86b269c67768.jpeg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any"}]
 }
