@@ -34,7 +34,7 @@ jobs:
           s=open(p).read()
           pw=os.environ['PASS']
           cfg=f"""
-              compileSdk 36
+              compileSdk 37
               defaultConfig {{
                   minSdk 26
                   targetSdk 36
