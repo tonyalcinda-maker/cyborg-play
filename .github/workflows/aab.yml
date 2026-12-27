@@ -22,6 +22,7 @@ jobs:
           npm install -D @capacitor/cli
           npx cap add android
           npx cap sync android
+          cat android/app/build.gradle
       - name: Assinar
         env:
           B64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -34,6 +35,11 @@ jobs:
           s=open(p).read()
           pw=os.environ['PASS']
           cfg=f"""
+              compileSdk 35
+              defaultConfig {{
+                  minSdk 24
+                  targetSdk 35
+              }}
               signingConfigs {{
                   release {{
                       storeFile file('release.jks')
@@ -45,10 +51,9 @@ jobs:
           """
           s=s.replace('android {','android {'+cfg,1)
           s=s.replace('release {','release {\n            signingConfig signingConfigs.release',1)
-          s=re.sub(r'compileSdkVersion.*','compileSdk 35',s)
-          s=re.sub(r'minSdkVersion.*','minSdk 24',s)
-          s=re.sub(r'targetSdkVersion.*','targetSdk 35',s)
+          s=re.sub(r'.*(compileSdkVersion|minSdkVersion|targetSdkVersion).*\n','',s)
           open(p,'w').write(s)
+          print(s)
           PY
       - name: Build AAB
         run: cd android && ./gradlew bundleRelease
