@@ -1,0 +1,22 @@
+name: Criar Chave
+on: workflow_dispatch
+jobs:
+  chave:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: |
+          PASS=$(openssl rand -base64 24)
+          echo "$PASS" > senha.txt
+          keytool -genkeypair -v -keystore cyborg.keystore -alias cyborg -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=Cyborg Play, O=Tony, C=MZ"
+          base64 -w0 cyborg.keystore > base64.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chave-backup
+          path: |
+            cyborg.keystore
+            base64.txt
+            senha.txt
