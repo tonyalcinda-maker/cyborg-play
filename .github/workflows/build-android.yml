@@ -23,11 +23,20 @@ jobs:
       - run: npx cap add android
       - run: |
           mkdir -p assets
-                    sudo apt-get install -y imagemagick
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
           convert *.jpeg -crop 512x348+261+230 +repage -resize 880x880 -background white -gravity center -extent 1024x1024 assets/logo.png
           npx -y @capacitor/assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff' --splashBackgroundColor '#ffffff' --splashBackgroundColorDark '#ffffff'
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew bundleRelease assembleDebug
+      - name: Assinar AAB
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > cyborg.keystore
+          jarsigner -keystore cyborg.keystore -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" android/app/build/outputs/bundle/release/app-release.aab cyborg
+          jarsigner -verify android/app/build/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         with:
           name: cyborg-play-app
