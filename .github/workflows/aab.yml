@@ -1,61 +1,82 @@
 name: AAB
-on:
-  workflow_dispatch:
+on: [workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 24
+        with: {node-version: 20}
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-      - name: Preparar
+        with: {distribution: temurin, java-version: 17}
+      - run: npm i
+      - run: npx cap add android || true
+      - run: npx cap sync android
+      - name: Icone
         run: |
-          mkdir -p www
-          cp index.html manifest.json www/ || true
-          cp *.png www/ || true
-          npm install @capacitor/core @capacitor/android
-          npm install -D @capacitor/cli
-          npx cap add android
-          npx cap sync android
-      - name: Assinar
-        env:
-          B64: ${{ secrets.KEYSTORE_BASE64 }}
-          PASS: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: |
-          echo "$B64" | base64 -d > android/app/release.jks
+          pip install Pillow -q
           python3 - << 'PY'
-          import os, re
+          from PIL import Image
+          import glob, os
+          src='www/icon-512.png'
+          sizes={'mipmap-mdpi':48,'mipmap-hdpi':72,'mipmap-xhdpi':96,'mipmap-xxhdpi':144,'mipmap-xxxhdpi':192}
+          for d,s in sizes.items():
+              folder=f'android/app/src/main/res/{d}'
+              os.makedirs(folder,exist_ok=True)
+              im=Image.open(src).convert('RGBA').resize((s,s))
+              im.save(f'{folder}/ic_launcher.png')
+              im.save(f'{folder}/ic_launcher_round.png')
+              fg=int(s*1.5)
+              Image.open(src).convert('RGBA').resize((fg,fg)).save(f'{folder}/ic_launcher_foreground.png')
+          for f in glob.glob('android/app/src/main/res/mipmap-anydpi-v26/*.xml'):
+              os.remove(f)
+          print('icone ok')
+          PY
+      - name: Permissoes
+        run: |
+          python3 - << 'PY'
+          import re
+          p='android/app/src/main/AndroidManifest.xml'
+          s=open(p).read()
+          for perm in ['android.permission.CAMERA','android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.READ_MEDIA_IMAGES','android.permission.READ_MEDIA_VIDEO','android.permission.READ_EXTERNAL_STORAGE']:
+              if perm not in s:
+                  s=s.replace('</manifest>',f' <uses-permission android:name="{perm}" />\n</manifest>')
+          s=s.replace('<application','<application android:usesCleartextTraffic="true"',1)
+          open(p,'w').write(s)
+          print('permissoes ok')
+          PY
+      - name: Versao
+        run: |
+          python3 - << 'PY'
+          import re
           p='android/app/build.gradle'
           s=open(p).read()
-          pw=os.environ['PASS']
-          cfg=f"""
-              compileSdk 37
-              defaultConfig {{
-                  minSdk 26
-                  targetSdk 36
-              }}
-              signingConfigs {{
-                  upload {{
-                      storeFile file('release.jks')
-                      storePassword '{pw}'
-                      keyAlias 'cyborg'
-                      keyPassword '{pw}'
-                  }}
-              }}
-          """
-          s=s.replace('android {','android {'+cfg,1)
-          s=s.replace('release {','release {\n            signingConfig signingConfigs.upload',1)
-          s=re.sub(r'.*(compileSdkVersion|minSdkVersion|targetSdkVersion).*\n','',s)
+          s=re.sub(r'versionName ".*?"','versionName "1.0.1"',s)
+          s=re.sub(r'versionCode \d+','versionCode 2',s)
           open(p,'w').write(s)
-          print(s)
+          print('versao ok')
           PY
-      - name: Build AAB
-        run: cd android && ./gradlew bundleRelease
+      - name: Assinatura
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/release.keystore
+          cat >> android/app/build.gradle << 'EOF'
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file('release.keystore')
+                      storePassword '${{ secrets.KEYSTORE_PASSWORD }}'
+                      keyAlias '${{ secrets.KEY_ALIAS }}'
+                      keyPassword '${{ secrets.KEY_PASSWORD }}'
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          EOF
+      - run: cd android && ./gradlew bundleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: cyborg-aab
