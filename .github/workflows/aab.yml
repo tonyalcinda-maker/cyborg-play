@@ -64,14 +64,16 @@ jobs:
       - name: Assinatura
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/release.keystore
-          cat >> android/app/build.gradle << 'EOF'
+          ALIAS=$(keytool -list -keystore android/app/release.keystore -storepass '${{ secrets.KEYSTORE_PASSWORD }}' | grep -i PrivateKeyEntry | head -1 | cut -d, -f1)
+          echo "Alias encontrado: $ALIAS"
+          cat >> android/app/build.gradle <<EOF
           android {
               signingConfigs {
                   release {
                       storeFile file('release.keystore')
                       storePassword '${{ secrets.KEYSTORE_PASSWORD }}'
-                      keyAlias '${{ secrets.KEY_ALIAS }}'
-                      keyPassword '${{ secrets.KEY_PASSWORD }}'
+                      keyAlias '$ALIAS'
+                      keyPassword '${{ secrets.KEYSTORE_PASSWORD }}'
                   }
               }
               buildTypes {
