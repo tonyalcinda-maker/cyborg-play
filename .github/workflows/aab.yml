@@ -10,6 +10,12 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 21}
       - run: npm i
+      - name: Preparar www
+        run: |
+          mkdir -p www
+          cp index.html privacy.html manifest.json www/ || true
+          cp *.jpeg www/icon-512.png || true
+          ls -la www
       - run: npx cap add android || true
       - run: npx cap sync android
       - name: Icone
@@ -35,7 +41,6 @@ jobs:
       - name: Permissoes
         run: |
           python3 - << 'PY'
-          import re
           p='android/app/src/main/AndroidManifest.xml'
           s=open(p).read()
           for perm in ['android.permission.CAMERA','android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.READ_MEDIA_IMAGES','android.permission.READ_MEDIA_VIDEO','android.permission.READ_EXTERNAL_STORAGE']:
